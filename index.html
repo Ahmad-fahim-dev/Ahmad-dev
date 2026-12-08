@@ -13,25 +13,26 @@
     <meta name="keywords"
         content="Ahmad Fahim, AI Engineer, Machine Learning, Python Developer, Data Science, Backend Developer">
     <meta name="author" content="Ahmad Fahim">
+    <meta name="theme-color" content="#f4f1ea">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ahmad-dev-mtwo.vercel.app/">
+    <meta property="og:url" content="https://ahmad-dev-two.vercel.app/">
     <meta property="og:title" content="Ahmad Fahim | AI Engineer & Python Developer">
     <meta property="og:description"
         content="Portfolio of Ahmad Fahim, an AI Engineer and Python Developer specializing in Machine Learning, robust backend systems, and data-driven solutions.">
-    <meta property="og:image" content="https://ahmad-dev-mtwo.vercel.app/AA.jpg">
+    <meta property="og:image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://ahmad-dev-mtwo.vercel.app/">
+    <meta property="twitter:url" content="https://ahmad-dev-two.vercel.app/">
     <meta property="twitter:title" content="Ahmad Fahim | AI Engineer & Python Developer">
     <meta property="twitter:description"
         content="Portfolio of Ahmad Fahim, an AI Engineer and Python Developer specializing in Machine Learning, robust backend systems, and data-driven solutions.">
-    <meta property="twitter:image" content="https://ahmad-dev-mtwo.vercel.app/AA.jpg">
+    <meta property="twitter:image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://ahmad-dev-mtwo.vercel.app/">
+    <link rel="canonical" href="https://ahmad-dev-two.vercel.app/">
 
     <link rel="stylesheet" href="style.css">
     <!-- Vercel Web Analytics -->
@@ -62,16 +63,14 @@
         <!-- Hero Section / Cover Page -->
         <section class="hero" id="home">
             <div class="hero-content">
-                <div class="subtitle">Issue No. 01 — Portfolio 2025</div>
+                <div class="subtitle">Issue No. 02 — Portfolio 2026</div>
                 <h1 class="huge-title">AHMAD<br>FAHIM</h1>
                 <div class="tagline-box">
                     AI ENGINEER / ML DEVELOPER / PYTHON EXPERT
                 </div>
-                <div style="margin-top: 40px;">
+                <div class="hero-buttons">
                     <a href="projects.html" class="btn-label">Explore Projects</a>
-                    <a href="blog.html" class="btn-label"
-                        style="background: transparent; color: black; border: 1px solid black; margin-left: 10px;">Read
-                        Articles</a>
+                    <a href="blog.html" class="btn-label btn-outline">Read Articles</a>
                 </div>
             </div>
             <div class="hero-image">
@@ -184,23 +183,25 @@
                         FORM OR REACH OUT VIA SOCIAL CHANNELS.</p>
                     <div style="display: flex; gap: 20px;">
                         <a href="https://linkedin.com/in/ahmad-fahim-594188350" target="_blank"
-                            class="read-more">LinkedIn</a>
-                        <a href="https://github.com/Ahmad-fahim-dev" target="_blank" class="read-more">GitHub</a>
-                        <a href="https://x.com/AhmadFahim64754" target="_blank" class="read-more">X</a>
+                            rel="noopener noreferrer" class="read-more">LinkedIn</a>
+                        <a href="https://github.com/Ahmad-fahim-dev" target="_blank" rel="noopener noreferrer"
+                            class="read-more">GitHub</a>
+                        <a href="https://x.com/AhmadFahim64754" target="_blank" rel="noopener noreferrer"
+                            class="read-more">X</a>
                     </div>
                 </div>
                 <form class="contact-form">
                     <div class="form-group">
-                        <label>Sender Name</label>
-                        <input type="text" placeholder="John Doe">
+                        <label for="sender-name">Sender Name</label>
+                        <input type="text" id="sender-name" placeholder="John Doe">
                     </div>
                     <div class="form-group">
-                        <label>Electronic Mail</label>
-                        <input type="email" placeholder="john@example.com">
+                        <label for="sender-email">Electronic Mail</label>
+                        <input type="email" id="sender-email" placeholder="john@example.com">
                     </div>
                     <div class="form-group">
-                        <label>Message Content</label>
-                        <textarea rows="4" placeholder="Your message here..."></textarea>
+                        <label for="sender-message">Message Content</label>
+                        <textarea id="sender-message" rows="4" placeholder="Your message here..."></textarea>
                     </div>
                     <button type="submit" class="btn-label">Send Dispatch</button>
                     <p style="font-family: 'Special Elite'; font-size: 0.7rem; color: #888;">* NOTE: THIS FORM IS FOR
@@ -210,7 +211,7 @@
         </section>
 
         <footer>
-            <div>&copy; 1925-2025 AHMAD FAHIM</div>
+            <div>&copy; 1925-2026 AHMAD FAHIM</div>
             <div>PRINTED IN GLOBAL NETWORK</div>
             <div>VOL. VIII</div>
         </footer>
@@ -230,7 +231,7 @@
 
                 container.innerHTML = blogs.map(blog => `
                     <div class="editorial-block" style="display: flex; flex-direction: column; gap: 15px; height: 100%;">
-                        ${blog.image ? `<img src="${blog.image}" alt="${blog.title}" onerror="this.style.display='none'">` : ''}
+                        ${blog.image ? `<img src="${blog.image}" alt="${blog.title}" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ''}
                         <div class="meta" style="margin-bottom: 0;">${new Date(blog.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }).toUpperCase()}</div>
                         <h3 style="margin-bottom: 0; line-height: 1.3; flex-grow: 1;">${blog.title}</h3>
                         <a href="blog-detail.html?id=${blog.id}" class="read-more" style="margin-top: auto;">Continue Reading →</a>
@@ -253,7 +254,7 @@
 
                 container.innerHTML = projects.map(project => `
                     <div class="editorial-block" style="display: flex; flex-direction: column; gap: 15px; height: 100%;">
-                        ${project.image ? `<img src="${project.image}" alt="${project.title}" onerror="this.style.display='none'">` : ''}
+                        ${project.image ? `<img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ''}
                         <div class="meta" style="margin-bottom: 0;">
                             ${project.technologies && project.technologies.length > 0
                         ? project.technologies.join(' / ').toUpperCase()
