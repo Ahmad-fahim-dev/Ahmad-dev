@@ -13,25 +13,26 @@
     <meta name="keywords"
         content="Ahmad Fahim Blog, AI Articles, Machine Learning Blog, Python Tutorials, Software Engineering Thoughts">
     <meta name="author" content="Ahmad Fahim">
+    <meta name="theme-color" content="#f4f1ea">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ahmad-dev-mtwo.vercel.app/blog.html">
+    <meta property="og:url" content="https://ahmad-dev-two.vercel.app/blog.html">
     <meta property="og:title" content="The Editorial Feed — Ahmad Fahim">
     <meta property="og:description"
         content="Read dispatches from Ahmad Fahim on Artificial Intelligence, Python development, modern computing, and software engineering.">
-    <meta property="og:image" content="https://ahmad-dev-mtwo.vercel.app/AA.jpg">
+    <meta property="og:image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://ahmad-dev-mtwo.vercel.app/blog.html">
+    <meta property="twitter:url" content="https://ahmad-dev-two.vercel.app/blog.html">
     <meta property="twitter:title" content="The Editorial Feed — Ahmad Fahim">
     <meta property="twitter:description"
         content="Read dispatches from Ahmad Fahim on Artificial Intelligence, Python development, modern computing, and software engineering.">
-    <meta property="twitter:image" content="https://ahmad-dev-mtwo.vercel.app/AA.jpg">
+    <meta property="twitter:image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://ahmad-dev-mtwo.vercel.app/blog.html">
+    <link rel="canonical" href="https://ahmad-dev-two.vercel.app/blog.html">
 
     <link rel="stylesheet" href="style.css">
     <!-- Vercel Web Analytics -->
@@ -73,7 +74,7 @@
         </div>
 
         <footer>
-            <div>&copy; 1925-2025 AHMAD FAHIM</div>
+            <div>&copy; 1925-2026 AHMAD FAHIM</div>
             <div>PRINTED IN GLOBAL NETWORK</div>
             <div>VOL. VIII</div>
         </footer>
@@ -102,7 +103,7 @@
                 container.innerHTML = blogs.map(blog => `
                     <div class="editorial-block">
                         <a href="blog-detail.html?id=${blog.id}" style="text-decoration: none; color: inherit;">
-                            ${blog.image ? `<img src="${blog.image}" alt="${blog.title}" onerror="this.style.display='none'">` : ''}
+                            ${blog.image ? `<img src="${blog.image}" alt="${blog.title}" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ''}
                             <div class="meta">
                                 ${new Date(blog.createdAt).toLocaleDateString('en-US', {
                     year: 'numeric',

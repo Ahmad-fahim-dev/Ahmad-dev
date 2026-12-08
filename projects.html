@@ -13,25 +13,26 @@
     <meta name="keywords"
         content="Ahmad Fahim Projects, AI Portfolio, Machine Learning Projects, Python Backend Portfolio">
     <meta name="author" content="Ahmad Fahim">
+    <meta name="theme-color" content="#f4f1ea">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ahmad-dev-mtwo.vercel.app/projects.html">
+    <meta property="og:url" content="https://ahmad-dev-two.vercel.app/projects.html">
     <meta property="og:title" content="Work Archive — Ahmad Fahim">
     <meta property="og:description"
         content="Explore the portfolio and technical implementations of Ahmad Fahim, featuring Machine Learning models, robust backend APIs, and data science projects.">
-    <meta property="og:image" content="https://ahmad-dev-mtwo.vercel.app/AA.jpg">
+    <meta property="og:image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://ahmad-dev-mtwo.vercel.app/projects.html">
+    <meta property="twitter:url" content="https://ahmad-dev-two.vercel.app/projects.html">
     <meta property="twitter:title" content="Work Archive — Ahmad Fahim">
     <meta property="twitter:description"
         content="Explore the portfolio and technical implementations of Ahmad Fahim, featuring Machine Learning models, robust backend APIs, and data science projects.">
-    <meta property="twitter:image" content="https://ahmad-dev-mtwo.vercel.app/AA.jpg">
+    <meta property="twitter:image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://ahmad-dev-mtwo.vercel.app/projects.html">
+    <link rel="canonical" href="https://ahmad-dev-two.vercel.app/projects.html">
 
     <link rel="stylesheet" href="style.css">
     <!-- Vercel Web Analytics -->
@@ -73,7 +74,7 @@
         </div>
 
         <footer>
-            <div>&copy; 1925-2025 AHMAD FAHIM</div>
+            <div>&copy; 1925-2026 AHMAD FAHIM</div>
             <div>PRINTED IN GLOBAL NETWORK</div>
             <div>VOL. VIII</div>
         </footer>
@@ -101,13 +102,13 @@
 
                 container.innerHTML = projects.map(project => `
                     <div class="editorial-block">
-                        ${project.image ? `<img src="${project.image}" alt="${project.title}" onerror="this.style.display='none'">` : ''}
+                        ${project.image ? `<img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ''}
                         <div class="meta">${project.technologies ? project.technologies.join(' / ') : 'GENERAL'}</div>
                         <h3>${project.title}</h3>
                         <p>${project.description}</p>
                         <div style="display: flex; gap: 15px;">
-                            ${project.githubLink ? `<a href="${project.githubLink}" target="_blank" class="read-more">SOURCE CODE</a>` : ''}
-                            ${project.liveLink ? `<a href="${project.liveLink}" target="_blank" class="read-more">LIVE DEMO</a>` : ''}
+                            ${project.githubLink ? `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="read-more">SOURCE CODE</a>` : ''}
+                            ${project.liveLink ? `<a href="${project.liveLink}" target="_blank" rel="noopener noreferrer" class="read-more">LIVE DEMO</a>` : ''}
                         </div>
                     </div>
                 `).join('');

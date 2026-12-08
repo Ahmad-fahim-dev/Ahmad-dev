@@ -13,12 +13,10 @@ pids
 # Coverage directory used by tools like istanbul
 coverage/
 
-# Environment variables
+# Environment variables — never commit any variant
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env*
+!.env.example
 
 # Local env file (contains passwords)
 .env.local
@@ -46,4 +44,3 @@ Thumbs.db
 *.temp
 
 .vercel
-.env*.local
