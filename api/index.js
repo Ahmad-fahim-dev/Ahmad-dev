@@ -15,6 +15,12 @@ const xss = require('xss-clean');
 const hpp = require('hpp');
 
 const app = express();
+
+// Trust the first proxy hop: this app runs behind Vercel's reverse proxy, so
+// req.ip must be resolved from X-Forwarded-For. Without this, express-rate-limit
+// throws ERR_ERL_UNEXPECTED_X_FORWARDED_FOR and miscounts users per IP.
+app.set('trust proxy', 1);
+
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
