@@ -11,22 +11,23 @@
     <meta name="description" id="meta-desc"
         content="Read this article by Ahmad Fahim regarding Artificial Intelligence and Python development.">
     <meta name="author" id="meta-author" content="Ahmad Fahim">
+    <meta name="theme-color" content="#f4f1ea">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article">
-    <meta property="og:url" id="meta-og-url" content="https://ahmad-dev-mtwo.vercel.app/blog-detail.html">
+    <meta property="og:url" id="meta-og-url" content="https://ahmad-dev-two.vercel.app/blog-detail.html">
     <meta property="og:title" id="meta-og-title" content="Article Detail — Ahmad Fahim">
     <meta property="og:description" id="meta-og-desc"
         content="Read this article by Ahmad Fahim regarding Artificial Intelligence and Python development.">
-    <meta property="og:image" id="meta-og-image" content="https://ahmad-dev-mtwo.vercel.app/AA.jpg">
+    <meta property="og:image" id="meta-og-image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" id="meta-twitter-url" content="https://ahmad-dev-mtwo.vercel.app/blog-detail.html">
+    <meta property="twitter:url" id="meta-twitter-url" content="https://ahmad-dev-two.vercel.app/blog-detail.html">
     <meta property="twitter:title" id="meta-twitter-title" content="Article Detail — Ahmad Fahim">
     <meta property="twitter:description" id="meta-twitter-desc"
         content="Read this article by Ahmad Fahim regarding Artificial Intelligence and Python development.">
-    <meta property="twitter:image" id="meta-twitter-image" content="https://ahmad-dev-mtwo.vercel.app/AA.jpg">
+    <meta property="twitter:image" id="meta-twitter-image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
 
     <link rel="stylesheet" href="style.css">
     <!-- Vercel Web Analytics -->
@@ -227,7 +228,7 @@
         </div>
 
         <footer>
-            <div>&copy; 1925-2025 AHMAD FAHIM</div>
+            <div>&copy; 1925-2026 AHMAD FAHIM</div>
             <div>PRINTED IN GLOBAL NETWORK</div>
             <div>VOL. VIII</div>
         </footer>
@@ -287,7 +288,7 @@
 
                 container.innerHTML = `
                     <article>
-                        ${blog.image ? `<img src="${blog.image}" alt="${blog.title}" class="article-img" onerror="this.style.display='none'">` : ''}
+                        ${blog.image ? `<img src="${blog.image}" alt="${blog.title}" class="article-img" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.display='none'">` : ''}
                         <h1 class="huge-title" style="font-size: 4rem; margin-bottom: 20px;">${blog.title}</h1>
                         <div class="meta" style="font-family: 'Special Elite'; color: var(--accent); margin-bottom: 40px; padding-bottom: 20px; border-bottom: var(--border-thin);">
                             ${new Date(blog.createdAt).toLocaleDateString('en-US', {
