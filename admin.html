@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel - Ahmad Fahim</title>
+    <meta name="robots" content="noindex, nofollow">
     <style>
         * {
             margin: 0;
@@ -111,6 +112,236 @@
         .form-group textarea {
             min-height: 150px;
             resize: vertical;
+        }
+
+        /* Content Mode Tabs */
+        .content-mode-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 0;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+            border: 1px solid #444;
+            border-bottom: none;
+        }
+
+        .content-mode-tab {
+            flex: 1;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #888;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: 'Segoe UI', sans-serif;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .content-mode-tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+
+        .content-mode-tab.active {
+            background: rgba(255, 255, 255, 0.12);
+            color: #00ff00;
+            font-weight: 600;
+        }
+
+        .content-mode-tab .tab-icon {
+            margin-right: 6px;
+        }
+
+        /* Rich Text Editor */
+        .editor-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 8px 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid #444;
+            border-bottom: none;
+        }
+
+        .editor-toolbar button {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ccc;
+            border: 1px solid #555;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-family: 'Segoe UI', sans-serif;
+            transition: all 0.2s ease;
+            line-height: 1.3;
+        }
+
+        .editor-toolbar button:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border-color: #888;
+        }
+
+        .editor-toolbar .sep {
+            width: 1px;
+            background: #444;
+            margin: 0 6px;
+            align-self: stretch;
+        }
+
+        .content-editor {
+            width: 100%;
+            min-height: 250px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #444;
+            border-radius: 0 0 8px 8px;
+            color: #fff;
+            font-size: 0.95rem;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.7;
+            outline: none;
+        }
+
+        .content-editor:focus {
+            border-color: #888;
+        }
+
+        .content-editor h2 {
+            font-size: 1.4rem;
+            margin: 18px 0 10px;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .content-editor h3 {
+            font-size: 1.15rem;
+            margin: 14px 0 8px;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .content-editor p {
+            margin-bottom: 12px;
+        }
+
+        .content-editor blockquote {
+            border-left: 3px solid #888;
+            padding-left: 15px;
+            margin: 15px 0;
+            color: #aaa;
+            font-style: italic;
+        }
+
+        .content-editor ul,
+        .content-editor ol {
+            padding-left: 25px;
+            margin-bottom: 12px;
+        }
+
+        .content-editor li {
+            margin-bottom: 4px;
+        }
+
+        .content-editor:empty::before {
+            content: 'Write your article or paste content from any source...';
+            color: #666;
+            pointer-events: none;
+        }
+
+        .content-editor img {
+            max-width: 100%;
+            height: auto;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .content-editor table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .content-editor table th,
+        .content-editor table td {
+            padding: 10px;
+            border: 1px solid #444;
+            text-align: left;
+        }
+
+        .content-editor table th {
+            background: rgba(255, 255, 255, 0.08);
+            font-weight: 600;
+        }
+
+        .content-editor pre {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.9rem;
+        }
+
+        .content-editor code {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.9rem;
+        }
+
+        /* HTML Source Editor */
+        .html-source-editor {
+            width: 100%;
+            min-height: 250px;
+            max-height: 500px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #444;
+            border-radius: 0 0 8px 8px;
+            color: #00ff00;
+            font-size: 0.85rem;
+            font-family: 'Courier New', Consolas, monospace;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+        }
+
+        .html-source-editor:focus {
+            border-color: #00ff00;
+        }
+
+        .editor-toggle-btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ccc;
+            border: 1px solid #555;
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-family: 'Segoe UI', sans-serif;
+            transition: all 0.2s ease;
+            margin-left: auto;
+        }
+
+        .editor-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border-color: #888;
+        }
+
+        .editor-toggle-btn.active {
+            background: rgba(0, 255, 0, 0.15);
+            color: #00ff00;
+            border-color: #00ff00;
         }
 
         .submit-btn {
@@ -390,7 +621,43 @@
                         </div>
                         <div class="form-group">
                             <label>Content *</label>
-                            <textarea id="blog-content" required></textarea>
+                            <div class="content-mode-tabs">
+                                <button type="button" class="content-mode-tab active" onclick="switchContentMode('writing')">
+                                    <span class="tab-icon">✏️</span> Writing
+                                </button>
+                                <button type="button" class="content-mode-tab" onclick="switchContentMode('html')">
+                                    <span class="tab-icon">&lt;/&gt;</span> HTML Code
+                                </button>
+                            </div>
+                            
+                            <!-- Writing Mode: Rich Text Editor -->
+                            <div id="writing-mode">
+                                <div class="editor-toolbar">
+                                    <button type="button" onclick="execCmd('bold')" title="Bold"><b>B</b></button>
+                                    <button type="button" onclick="execCmd('italic')" title="Italic"><i>I</i></button>
+                                    <button type="button" onclick="execCmd('underline')" title="Underline"><u>U</u></button>
+                                    <div class="sep"></div>
+                                    <button type="button" onclick="execBlock('h2')" title="Heading 2">H2</button>
+                                    <button type="button" onclick="execBlock('h3')" title="Heading 3">H3</button>
+                                    <button type="button" onclick="execBlock('p')" title="Paragraph">P</button>
+                                    <div class="sep"></div>
+                                    <button type="button" onclick="execCmd('insertUnorderedList')" title="Bullet List">•
+                                        List</button>
+                                    <button type="button" onclick="execCmd('insertOrderedList')" title="Numbered List">1.
+                                        List</button>
+                                    <button type="button" onclick="execBlock('blockquote')" title="Blockquote">❝
+                                        Quote</button>
+                                    <div class="sep"></div>
+                                    <button type="button" onclick="clearFormatting()" title="Clear Formatting">✕
+                                        Clear</button>
+                                </div>
+                                <div id="blog-content" class="content-editor" contenteditable="true"></div>
+                            </div>
+                            
+                            <!-- HTML Mode: Raw Code Editor -->
+                            <div id="html-mode" style="display: none;">
+                                <textarea id="blog-content-html" class="html-source-editor" placeholder="Paste your complete HTML code here...&#10;&#10;Supports:&#10;• Images (<img>)&#10;• Tables&#10;• Graphs & Charts&#10;• Videos&#10;• Any HTML elements"></textarea>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label>Excerpt</label>
@@ -563,11 +830,118 @@
             }
         }
 
+        // Rich Text Editor Commands
+        function execCmd(command) {
+            document.execCommand(command, false, null);
+            document.getElementById('blog-content').focus();
+        }
+
+        function execBlock(tag) {
+            document.execCommand('formatBlock', false, '<' + tag + '>');
+            document.getElementById('blog-content').focus();
+        }
+
+        function clearFormatting() {
+            document.execCommand('removeFormat', false, null);
+            document.execCommand('formatBlock', false, '<p>');
+            document.getElementById('blog-content').focus();
+        }
+
+        // Content Mode Switching
+        let currentContentMode = 'writing'; // 'writing' or 'html'
+
+        function switchContentMode(mode) {
+            const writingMode = document.getElementById('writing-mode');
+            const htmlMode = document.getElementById('html-mode');
+            const tabs = document.querySelectorAll('.content-mode-tab');
+
+            currentContentMode = mode;
+
+            if (mode === 'writing') {
+                // Switch to visual writing mode
+                writingMode.style.display = 'block';
+                htmlMode.style.display = 'none';
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+            } else {
+                // Switch to HTML code mode
+                writingMode.style.display = 'none';
+                htmlMode.style.display = 'block';
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+            }
+        }
+
+        // Paste handler — cleans HTML while keeping semantic tags
+        document.getElementById('blog-content').addEventListener('paste', function (e) {
+            e.preventDefault();
+            const html = e.clipboardData.getData('text/html');
+            const text = e.clipboardData.getData('text/plain');
+
+            if (html) {
+                // Parse and clean the pasted HTML
+                const temp = document.createElement('div');
+                temp.innerHTML = html;
+
+                // Remove scripts, styles, and unwanted elements
+                temp.querySelectorAll('script, style, link, meta, noscript, iframe, object, embed, svg').forEach(el => el.remove());
+
+                // Remove all attributes except href on links
+                temp.querySelectorAll('*').forEach(el => {
+                    const tagName = el.tagName.toLowerCase();
+                    const allowedTags = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'br', 'strong', 'b', 'em', 'i', 'u',
+                        'ul', 'ol', 'li', 'blockquote', 'a', 'sub', 'sup'];
+                    if (!allowedTags.includes(tagName)) {
+                        // Convert unknown tags to their content
+                        const span = document.createTextNode(el.textContent);
+                        if (el.parentNode) el.parentNode.replaceChild(span, el);
+                        return;
+                    }
+                    // Strip all attributes except href on <a>
+                    [...el.attributes].forEach(attr => {
+                        if (!(tagName === 'a' && attr.name === 'href')) {
+                            el.removeAttribute(attr.name);
+                        }
+                    });
+                    // Convert h1 to h2 (articles shouldn't have h1, that's the title)
+                    if (tagName === 'h1') {
+                        const h2 = document.createElement('h2');
+                        h2.innerHTML = el.innerHTML;
+                        if (el.parentNode) el.parentNode.replaceChild(h2, el);
+                    }
+                });
+
+                // Insert cleaned HTML
+                document.execCommand('insertHTML', false, temp.innerHTML);
+            } else if (text) {
+                // Plain text — wrap paragraphs
+                const paragraphs = text.split(/\n\n+/).filter(p => p.trim());
+                const formatted = paragraphs.map(p => '<p>' + p.replace(/\n/g, '<br>') + '</p>').join('');
+                document.execCommand('insertHTML', false, formatted || text);
+            }
+        });
+
         document.getElementById('blog-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            
+            // Get content from the active mode
+            let content;
+            if (currentContentMode === 'html') {
+                content = document.getElementById('blog-content-html').value.trim();
+            } else {
+                const contentEl = document.getElementById('blog-content');
+                content = contentEl.innerHTML.trim();
+            }
+
+            if (!content || content === '<br>' || content === '<p><br></p>') {
+                document.getElementById('blog-message').innerHTML =
+                    `<div class="error-message">Content is required.</div>`;
+                return;
+            }
+
             const formData = new FormData();
             formData.append('title', document.getElementById('blog-title').value);
-            formData.append('content', document.getElementById('blog-content').value);
+            formData.append('content', content);
             formData.append('excerpt', document.getElementById('blog-excerpt').value);
             formData.append('author', document.getElementById('blog-author').value);
 
@@ -613,7 +987,14 @@
 
                 document.getElementById('blog-id').value = blog.id;
                 document.getElementById('blog-title').value = blog.title;
-                document.getElementById('blog-content').value = blog.content;
+                
+                // Set content based on current mode
+                if (currentContentMode === 'html') {
+                    document.getElementById('blog-content-html').value = blog.content;
+                } else {
+                    document.getElementById('blog-content').innerHTML = blog.content;
+                }
+                
                 document.getElementById('blog-excerpt').value = blog.excerpt || '';
                 document.getElementById('blog-author').value = blog.author;
                 document.getElementById('blog-form-title').textContent = 'Edit Blog';
@@ -646,8 +1027,15 @@
         function resetBlogForm() {
             document.getElementById('blog-form').reset();
             document.getElementById('blog-id').value = '';
+            document.getElementById('blog-content').innerHTML = '';
+            document.getElementById('blog-content-html').value = '';
             document.getElementById('blog-form-title').textContent = 'Add New Blog';
             document.getElementById('blog-message').innerHTML = '';
+            
+            // Reset to Writing mode
+            if (currentContentMode !== 'writing') {
+                switchContentMode('writing');
+            }
         }
 
         // Project Functions
@@ -775,11 +1163,6 @@
             document.getElementById('project-message').innerHTML = '';
         }
     </script>
-    <!-- Vercel Speed Insights -->
-    <script>
-        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 
 </html>
