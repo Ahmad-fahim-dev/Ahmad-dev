@@ -1,0 +1,245 @@
+/*
+ * ANIMATION LAYER — Ahmad Fahim Portfolio (vintage editorial motion)
+ * Vanilla JS, no dependencies.
+ *
+ *  - Masked line-by-line reveal for the big editorial titles
+ *  - Typewriter effect for the hero subtitle (layout-stable via ghost span)
+ *  - IntersectionObserver scroll-reveal engine with per-grid stagger
+ *  - MutationObserver support for API-injected cards (projects / articles)
+ *  - Scroll-spy navigation highlighting + reading progress bar
+ *
+ * Degrades gracefully: hidden initial states only apply while <html>
+ * carries .has-animations (set below), so a no-JS visit renders the
+ * page fully visible. prefers-reduced-motion disables all motion.
+ */
+(function () {
+    'use strict';
+
+    var doc = document;
+
+    var reduceMotion = false;
+    try {
+        reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (err) { /* very old engines */ }
+
+    // Gate every hidden initial state behind this class. Without JS the
+    // page stays fully visible and static.
+    doc.documentElement.classList.add('has-animations');
+
+    /* ------------------------------------------------------------------ */
+    /* Scroll-reveal engine                                               */
+    /* ------------------------------------------------------------------ */
+
+    var observer = null;
+    if ('IntersectionObserver' in window && !reduceMotion) {
+        observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var el = entry.target;
+                el.classList.add('is-visible');
+                observer.unobserve(el);
+                // Once the reveal transition has settled, strip the reveal
+                // hooks so hover transitions feel snappy again.
+                var delay = parseFloat(el.style.getPropertyValue('--reveal-delay')) || 0;
+                window.setTimeout(function () {
+                    el.removeAttribute('data-reveal');
+                    el.classList.remove('is-visible');
+                }, 2000 + delay * 1000);
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    }
+
+    function revealEl(el, variant, delay) {
+        if (!el || el.hasAttribute('data-reveal')) return;
+        el.setAttribute('data-reveal', variant || '');
+        if (delay) el.style.setProperty('--reveal-delay', delay.toFixed(2) + 's');
+        if (observer) {
+            observer.observe(el);
+        } else {
+            // Reduced motion or no support: show immediately.
+            el.classList.add('is-visible');
+        }
+    }
+
+    function initStaticReveals() {
+        // Section headings
+        doc.querySelectorAll('section h2').forEach(function (h2) {
+            revealEl(h2, '', 0);
+        });
+
+        // About columns slide in from opposite sides
+        revealEl(doc.querySelector('.about-intro'), 'left', 0);
+        revealEl(doc.querySelector('.about-text'), 'right', 0.12);
+
+        // Skill cards cascade
+        doc.querySelectorAll('.skill-card').forEach(function (card, i) {
+            revealEl(card, '', Math.min(i * 0.08, 0.48));
+        });
+
+        // Static / fallback editorial blocks (pair-wise stagger)
+        doc.querySelectorAll('.editorial-grid > .editorial-block').forEach(function (block, i) {
+            revealEl(block, '', (i % 2) * 0.12);
+        });
+
+        // Contact columns from opposite sides
+        revealEl(doc.querySelector('.contact-info'), 'left', 0);
+        revealEl(doc.querySelector('.contact-form'), 'right', 0.15);
+
+        // Footer
+        revealEl(doc.querySelector('.page-wrapper > footer'), '', 0);
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Dynamic content (cards injected from the API)                      */
+    /* ------------------------------------------------------------------ */
+
+    function watchDynamicContent() {
+        if (!('MutationObserver' in window)) return;
+        doc.querySelectorAll('.editorial-grid, #blog-container').forEach(function (container) {
+            if (container.dataset.animWatched) return;
+            container.dataset.animWatched = '1';
+            new MutationObserver(function () {
+                var nodes = container.querySelectorAll(
+                    '.editorial-block:not([data-reveal]), article:not([data-reveal])'
+                );
+                nodes.forEach(function (node, i) {
+                    revealEl(node, '', Math.min(i * 0.1, 0.4));
+                });
+            }).observe(container, { childList: true });
+        });
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Big editorial titles — wrap each line in an overflow mask          */
+    /* ------------------------------------------------------------------ */
+
+    function maskTitleLines() {
+        var titles = doc.querySelectorAll(
+            '.hero .huge-title, #blog-header .huge-title, #projects-header .huge-title'
+        );
+        titles.forEach(function (title) {
+            if (title.dataset.maskDone) return;
+            var parts = title.innerHTML.split(/<br\s*\/?>/i);
+            title.innerHTML = parts.map(function (part) {
+                var line = part.trim();
+                if (!line) return '';
+                return '<span class="title-mask"><span class="title-line">' + line + '</span></span>';
+            }).join('');
+            title.dataset.maskDone = '1';
+        });
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Typewriter for the hero subtitle                                  */
+    /* ------------------------------------------------------------------ */
+
+    function initTypewriter() {
+        var el = doc.querySelector('.hero .subtitle');
+        if (!el || reduceMotion) return;
+
+        var full = el.textContent;
+        el.textContent = '';
+
+        // Invisible ghost keeps the exact final layout while typing,
+        // so nothing shifts around as characters appear.
+        var ghost = doc.createElement('span');
+        ghost.className = 'typing-ghost';
+        ghost.textContent = full;
+
+        var live = doc.createElement('span');
+        live.className = 'typing-live typing';
+        live.setAttribute('aria-hidden', 'true');
+
+        el.appendChild(ghost);
+        el.appendChild(live);
+
+        var i = 0;
+        (function step() {
+            if (i > full.length) {
+                live.textContent = full;
+                live.classList.remove('typing');
+                return;
+            }
+            live.textContent = full.slice(0, i);
+            i += 1;
+            window.setTimeout(step, 26 + Math.random() * 46);
+        })();
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Scroll-spy for in-page navigation                                  */
+    /* ------------------------------------------------------------------ */
+
+    function initScrollSpy() {
+        if (!observer || reduceMotion) return;
+        var links = doc.querySelectorAll('.nav-links a[href^="#"]');
+        if (!links.length) return;
+
+        var map = {};
+        var sections = [];
+        links.forEach(function (a) {
+            var id = a.getAttribute('href').slice(1);
+            var sec = id ? doc.getElementById(id) : null;
+            if (sec) {
+                map['#' + id] = a;
+                sections.push(sec);
+            }
+        });
+        if (!sections.length) return;
+
+        var spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                Object.keys(map).forEach(function (key) {
+                    map[key].classList.toggle('active', key === '#' + entry.target.id);
+                });
+            });
+        }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+        sections.forEach(function (sec) { spy.observe(sec); });
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Reading progress bar (top rule)                                    */
+    /* ------------------------------------------------------------------ */
+
+    function initReadingProgress() {
+        if (reduceMotion) return;
+        var bar = doc.createElement('div');
+        bar.className = 'reading-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        doc.body.appendChild(bar);
+
+        var queued = false;
+        function paint() {
+            queued = false;
+            var root = doc.documentElement;
+            var max = root.scrollHeight - root.clientHeight;
+            bar.style.width = (max > 0 ? (root.scrollTop / max) * 100 : 0) + '%';
+        }
+        window.addEventListener('scroll', function () {
+            if (!queued) {
+                queued = true;
+                window.requestAnimationFrame(paint);
+            }
+        }, { passive: true });
+        paint();
+    }
+
+    /* ------------------------------------------------------------------ */
+
+    function init() {
+        maskTitleLines();
+        initTypewriter();
+        initStaticReveals();
+        watchDynamicContent();
+        initScrollSpy();
+        initReadingProgress();
+    }
+
+    if (doc.readyState === 'loading') {
+        doc.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();

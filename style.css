@@ -574,3 +574,384 @@ footer {
         font-size: 0.85rem;
     }
 }
+
+/* ============================================================
+   ANIMATION LAYER — vintage editorial motion
+   Initial-hidden states apply only while <html> carries
+   .has-animations (set by animations.js), so a no-JS visit
+   renders the page fully visible. prefers-reduced-motion
+   disables everything (see the kill-switch at the bottom).
+   ============================================================ */
+
+/* Reading progress bar (top rule) */
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: var(--accent);
+    z-index: 999;
+    pointer-events: none;
+    transition: width 0.15s linear;
+}
+
+/* Masthead + paper sheet entrance */
+.has-animations nav {
+    animation: fadeUp 0.6s ease-out backwards;
+}
+
+.has-animations .page-wrapper {
+    animation: sheetIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes sheetIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+/* Big editorial titles: lines slide up from behind a mask */
+.title-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+}
+
+.title-line {
+    display: block;
+}
+
+.has-animations .title-line {
+    transform: translateY(120%);
+    animation: lineUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.has-animations .title-mask:nth-child(2) .title-line {
+    animation-delay: 0.18s;
+}
+
+.has-animations .title-mask:nth-child(3) .title-line {
+    animation-delay: 0.3s;
+}
+
+@keyframes lineUp {
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* Typewriter caret for the hero subtitle */
+.subtitle {
+    position: relative;
+}
+
+.typing-ghost {
+    visibility: hidden;
+}
+
+.typing-live {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.typing-live.typing::after {
+    content: "|";
+    color: var(--accent);
+    animation: caretBlink 0.75s step-end infinite;
+}
+
+@keyframes caretBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Hero tagline, call-to-action and portrait entrance */
+.has-animations .hero .tagline-box,
+.has-animations #blog-header .tagline-box,
+.has-animations #projects-header .tagline-box {
+    opacity: 0;
+    animation: fadeUp 0.7s ease-out 0.6s forwards;
+}
+
+.has-animations .hero-buttons {
+    opacity: 0;
+    animation: fadeUp 0.7s ease-out 0.8s forwards;
+}
+
+.has-animations .hero-image {
+    opacity: 0;
+    animation: stampIn 0.85s cubic-bezier(0.2, 0.9, 0.3, 1.15) 0.3s forwards;
+}
+
+/* Portrait gently floats after its entrance */
+.has-animations .hero-image img {
+    animation: floatPortrait 7s ease-in-out 1.6s infinite alternate;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes stampIn {
+    from {
+        opacity: 0;
+        transform: scale(1.15) rotate(-3deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes floatPortrait {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-9px);
+    }
+}
+
+/* Scroll reveal — elements tagged [data-reveal] by animations.js */
+.has-animations [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0s);
+}
+
+.has-animations [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.has-animations [data-reveal="left"] {
+    transform: translateX(-40px);
+}
+
+.has-animations [data-reveal="right"] {
+    transform: translateX(40px);
+}
+
+.has-animations [data-reveal="zoom"] {
+    transform: scale(0.94);
+}
+
+.has-animations [data-reveal="left"].is-visible,
+.has-animations [data-reveal="right"].is-visible,
+.has-animations [data-reveal="zoom"].is-visible {
+    transform: none;
+}
+
+/* Micro-interactions — skill cards lift with a hard poster shadow */
+.skill-card {
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.has-animations .skill-card.is-visible:hover,
+.skill-card.is-visible:hover {
+    transform: translateY(-6px);
+    box-shadow: 8px 8px 0 var(--shadow-color);
+    z-index: 2;
+}
+
+.skill-card h3 {
+    transition: color 0.25s ease;
+}
+
+.skill-card.is-visible:hover h3 {
+    color: var(--accent);
+}
+
+/* Micro-interactions — editorial blocks */
+.editorial-block {
+    transition: transform 0.3s ease;
+}
+
+.has-animations .editorial-block.is-visible:hover,
+.editorial-block.is-visible:hover {
+    transform: translateY(-6px);
+}
+
+.editorial-block img {
+    transition: filter 0.5s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-block:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.04);
+}
+
+.editorial-block h3 {
+    position: relative;
+    display: inline-block;
+}
+
+.editorial-block h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-block:hover h3::after {
+    width: 100%;
+}
+
+/* Micro-interactions — buttons press like letterpress type */
+.btn-label {
+    transition: background 0.3s, color 0.3s, border-color 0.3s,
+        transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-label:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--border-color);
+}
+
+.btn-label:active {
+    transform: translate(1px, 1px);
+    box-shadow: none;
+    transition-duration: 0.06s;
+}
+
+/* Micro-interactions — inline links and form fields */
+.read-more {
+    transition: color 0.25s ease;
+}
+
+.read-more:hover {
+    color: var(--accent);
+}
+
+.form-group input,
+.form-group textarea {
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--accent);
+}
+
+/* Editorial ticker strip */
+.ticker {
+    border-top: var(--border-thin);
+    border-bottom: var(--border-thin);
+    overflow: hidden;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 12px 0;
+    margin-bottom: 60px;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: tickerScroll 40s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+.ticker-half {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-right: 28px;
+    flex-shrink: 0;
+}
+
+.ticker-star {
+    color: var(--accent);
+}
+
+@keyframes tickerScroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Responsive tweaks for the ticker */
+@media (max-width: 768px) {
+    .ticker {
+        font-size: 0.7rem;
+    }
+
+    .ticker-half {
+        gap: 18px;
+        padding-right: 18px;
+    }
+}
+
+/* Reduced motion: switch the whole layer off safely */
+@media (prefers-reduced-motion: reduce) {
+    .has-animations [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .has-animations .hero .tagline-box,
+    .has-animations #blog-header .tagline-box,
+    .has-animations #projects-header .tagline-box,
+    .has-animations .hero-buttons,
+    .has-animations .hero-image,
+    .has-animations nav,
+    .has-animations .page-wrapper {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+
+    .has-animations .title-line {
+        transform: none !important;
+        animation: none !important;
+    }
+
+    .has-animations .hero-image img {
+        animation: none !important;
+    }
+
+    .typing-live.typing::after {
+        animation: none !important;
+    }
+
+    .ticker-track {
+        animation: none !important;
+    }
+
+    .reading-progress {
+        display: none;
+    }
+}
