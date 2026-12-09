@@ -5,7 +5,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Editorial Feed — Ahmad Fahim</title>
+
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="The Editorial Feed — Ahmad Fahim">
+    <meta name="description"
+        content="Read dispatches from Ahmad Fahim on Artificial Intelligence, Python development, modern computing, and software engineering.">
+    <meta name="keywords"
+        content="Ahmad Fahim Blog, AI Articles, Machine Learning Blog, Python Tutorials, Software Engineering Thoughts">
+    <meta name="author" content="Ahmad Fahim">
+    <meta name="theme-color" content="#f4f1ea">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ahmad-dev-two.vercel.app/blog.html">
+    <meta property="og:title" content="The Editorial Feed — Ahmad Fahim">
+    <meta property="og:description"
+        content="Read dispatches from Ahmad Fahim on Artificial Intelligence, Python development, modern computing, and software engineering.">
+    <meta property="og:image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ahmad-dev-two.vercel.app/blog.html">
+    <meta property="twitter:title" content="The Editorial Feed — Ahmad Fahim">
+    <meta property="twitter:description"
+        content="Read dispatches from Ahmad Fahim on Artificial Intelligence, Python development, modern computing, and software engineering.">
+    <meta property="twitter:image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://ahmad-dev-two.vercel.app/blog.html">
+
     <link rel="stylesheet" href="style.css">
+    <script src="animations.js" defer></script>
     <!-- Vercel Web Analytics -->
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -40,12 +70,38 @@
 
         <div class="hr-double"></div>
 
+        <!-- Editorial ticker strip -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <div class="ticker-half">
+                    <span>Artificial Intelligence</span><span class="ticker-star">*</span>
+                    <span>Machine Learning</span><span class="ticker-star">*</span>
+                    <span>Python Engineering</span><span class="ticker-star">*</span>
+                    <span>Data Science</span><span class="ticker-star">*</span>
+                    <span>Neural Networks</span><span class="ticker-star">*</span>
+                    <span>Backend Systems</span><span class="ticker-star">*</span>
+                    <span>Flask &amp; Django</span><span class="ticker-star">*</span>
+                    <span>NumPy &amp; Pandas</span><span class="ticker-star">*</span>
+                </div>
+                <div class="ticker-half">
+                    <span>Artificial Intelligence</span><span class="ticker-star">*</span>
+                    <span>Machine Learning</span><span class="ticker-star">*</span>
+                    <span>Python Engineering</span><span class="ticker-star">*</span>
+                    <span>Data Science</span><span class="ticker-star">*</span>
+                    <span>Neural Networks</span><span class="ticker-star">*</span>
+                    <span>Backend Systems</span><span class="ticker-star">*</span>
+                    <span>Flask &amp; Django</span><span class="ticker-star">*</span>
+                    <span>NumPy &amp; Pandas</span><span class="ticker-star">*</span>
+                </div>
+            </div>
+        </div>
+
         <div id="blog-container" class="editorial-grid">
             <div style="font-family: 'Special Elite';">Retrieving latest dispatches...</div>
         </div>
 
         <footer>
-            <div>&copy; 1925-2025 AHMAD FAHIM</div>
+            <div>&copy; 1925-2026 AHMAD FAHIM</div>
             <div>PRINTED IN GLOBAL NETWORK</div>
             <div>VOL. VIII</div>
         </footer>
@@ -74,7 +130,7 @@
                 container.innerHTML = blogs.map(blog => `
                     <div class="editorial-block">
                         <a href="blog-detail.html?id=${blog.id}" style="text-decoration: none; color: inherit;">
-                            ${blog.image ? `<img src="${blog.image}" alt="${blog.title}" onerror="this.style.display='none'">` : ''}
+                            ${blog.image ? `<img src="${blog.image}" alt="${blog.title}" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ''}
                             <div class="meta">
                                 ${new Date(blog.createdAt).toLocaleDateString('en-US', {
                     year: 'numeric',
@@ -113,11 +169,6 @@
             themeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
         });
     </script>
-    <!-- Vercel Speed Insights -->
-    <script>
-        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 
 </html>
