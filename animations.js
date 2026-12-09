@@ -76,7 +76,7 @@
             revealEl(card, '', Math.min(i * 0.08, 0.48));
         });
 
-        // Static / fallback editorial blocks (pair wise stagger)
+        // Static / fallback editorial blocks (pair-wise stagger)
         doc.querySelectorAll('.editorial-grid > .editorial-block').forEach(function (block, i) {
             revealEl(block, '', (i % 2) * 0.12);
         });
