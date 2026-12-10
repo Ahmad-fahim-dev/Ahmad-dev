@@ -67,7 +67,7 @@ p{max-width:62ch;margin:0}
 .eb{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .mut{color:var(--mute)}
 .small{font-size:13px}
-[hidden]{display:none!important}
+idden]{display:none!important}
 .row{flex-wrap:wrap;align-items:center;gap:10px;display:flex}
 main{overflow-x:clip}
 
@@ -76,7 +76,7 @@ main{overflow-x:clip}
 button,.btn{border:1px solid var(--line);background:var(--btn-bg);min-height:44px;color:var(--ink);cursor:pointer;box-shadow:0 1px 0 var(--btn-in) inset,0 1px 2px #16171a0f,0 8px 18px -12px #16171a4d;border-radius:999px;justify-content:center;align-items:center;gap:8px;padding:0 20px;font:500 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;transition:transform .2s,box-shadow .2s;display:inline-flex}
 button:hover,.btn:hover{box-shadow:0 1px 0 var(--btn-in) inset,0 2px 4px #16171a14,0 14px 26px -14px #16171a59}
 button:active,.btn:active{transform:scale(.98)}
-.go,.btn.go,button.go{background:linear-gradient(#e4501a,var(--acc-btn));color:var(--on-acc);border-color:#0000;font-weight:600;box-shadow:inset 0 1px #ffffff59,0 10px 24px -10px #d4400ca6}
+.go,.btn.go,button.go{background:linear-gradient(#d13c0a,#b83608);color:var(--on-acc);border-color:#0000;font-weight:600;box-shadow:inset 0 1px #ffffff59,0 10px 24px -10px #d4400ca6}
 
 /* Pill switch (Motion / Sound).
    ANIMATION knob: translate 12px over .4s cubic-bezier(.77,0,.18,1.14) — springy */
@@ -359,7 +359,7 @@ html:not(.mo) .pp-card,html:not(.mo) .pp-strip{transition:none}
 .hf-profile span{color:#6b7280;font-size:14px}
 .hf-tabs{border-bottom:1px solid #f1f1f3;gap:6px;padding:6px 24px 16px;display:flex}
 .hf-tabs span{background:#f3f4f6;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600}
-.hf-tabs i{color:#6b7280;margin-left:4px;font-style:normal;font-weight:500}
+.hf-tabs i{color:#4b5563;margin-left:4px;font-style:normal;font-weight:500}
 .hf-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:20px 24px 0;list-style:none;display:grid}
 .hf-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;flex-direction:column;transition:border-color .25s,box-shadow .25s;display:flex;overflow:hidden}
 .hf-card:hover{border-color:#d1d5db;box-shadow:0 14px 30px -18px #11182759}
@@ -661,3 +661,47 @@ html:not(.mo) .rv{opacity:1;transform:none}
 .hf-card.art .hf-prev svg{width:64px;height:64px}
 /* the proof strip in the hero mirrors the reference's three linked stats */
 #s01 .hero-l .proof a{cursor:pointer}
+
+
+/* ---------- 24. FIX-LAYER ADDITIONS (a11y / data-driven slides) ---------- */
+
+/* Skip-to-content link (visible on keyboard focus only) */
+.skip{position:fixed;top:10px;left:10px;z-index:200;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 16px;font:600 14px var(--head);text-decoration:none;transform:translateY(-300%);transition:transform .2s}
+.skip:focus-visible{transform:none}
+
+/* Carousel slide: screenshot fills the art slot; tags + project links */
+.deck .page .art img{width:100%;height:100%;object-fit:cover;display:block}
+.ch-tags{flex-wrap:wrap;gap:5px;display:flex;margin-top:4px}
+.ch-tag{font:500 10.5px/1 var(--mono);letter-spacing:.04em;color:var(--mute);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+.ch-links{margin-top:6px;gap:8px}
+.ch-links .btn{min-height:36px;padding:0 14px;font-size:13px}
+.deck .page .face>p{margin:0}
+.deck .page .face h3{margin:0}
+
+/* "Python +" — the plus is a separate mini badge, not part of the label */
+.tool small{display:inline-flex;align-items:center;font:600 10px var(--mono);color:var(--acc-ink);background:var(--soft);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:6px;padding:1px 5px;margin-left:7px;vertical-align:2px;letter-spacing:.05em;line-height:1.4}
+
+/* Static QR code (SVG file) — clickable card, same size as before */
+.qr-link{display:block;border-radius:12px;line-height:0}
+.qr-link:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:12px}
+.qr-img{display:block;width:min(300px,70vw);height:auto;background:#fff;border-radius:12px}
+
+/* Contact form: honeypot (never visible) + announced status line */
+.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.form-status{font:500 13px var(--mono);color:var(--mute);margin:2px 0 0;min-height:1.3em;text-align:left}
+.cform .fg input:user-invalid,.cform .fg textarea:user-invalid{border-color:#c2410c}
+
+/* Touch: generous tap targets */
+@media (hover:none),(pointer:coarse){
+  header button,header .btn{min-height:44px}
+  .hud-ctl button:not(.go){min-height:44px}
+  .peg-projects button{min-height:44px}
+}
+
+/* Reduced motion: stop the marquees and the floating card, hard */
+@media (prefers-reduced-motion: reduce){
+  .ab-belt ul,.ticker-track,.mo .deck .page{animation:none!important}
+}
+
+/* The pull-cord keeps its slim look but gains a full-size touch hit area */
+.cord{min-width:44px}
