@@ -11,6 +11,114 @@
     {
       "source": "/uploads/:path*",
       "destination": "/api/index.js"
+    },
+    {
+      "source": "/AA.webp",
+      "destination": "/AA.jpg"
+    },
+    {
+      "source": "/og-image.png",
+      "destination": "/og-image.svg"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/favicon.svg"
+    },
+    {
+      "source": "/favicon-32.png",
+      "destination": "/favicon.svg"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "/favicon.svg"
+    },
+    {
+      "source": "/images/projects/pdfsage.webp",
+      "destination": "/images/projects/placeholder-ml.svg"
+    },
+    {
+      "source": "/images/projects/articlelab.webp",
+      "destination": "/images/projects/placeholder-ml.svg"
+    },
+    {
+      "source": "/images/projects/clipforge.webp",
+      "destination": "/images/projects/placeholder-ml.svg"
+    },
+    {
+      "source": "/images/projects/keychain.webp",
+      "destination": "/images/projects/placeholder-api.svg"
+    },
+    {
+      "source": "/images/projects/youtube-downloader.webp",
+      "destination": "/images/projects/placeholder-api.svg"
+    },
+    {
+      "source": "/images/articles/ai-agents-become-the-new-race.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/ai-stocks-market-impact.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/chatgpt-5-4-a-new-era-of-intelligent-ai-assistants.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/claude-opus-4-7.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/cybersecurity-gets-the-spotlight-as-ai-expands-the.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/deepseek-v4-a-giant-leap-in-open-ai.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/figma-cursor-just-changed-frontend-development-forever.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/gemini-3-1-the-ai-assistant-that-actually-feels-useful.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/gemma-4-vs-glm-5-1-the-new-battle-of-open-ai-models.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/global-ai-race-is-accelerating-a-defining-battle-for.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/meta-s-new-ai-chips-a-big-move-in-the-artificial.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/pandas-library-in-python-the-backbone-of-real-world-data.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/qwen3-think-deeper-act-faster-hybrid-thinking-ai-model.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/the-2026-ai-supercycle-which-flagship-llm-actually.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/the-open-source-ai-landscape.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/the-python-advantage.webp",
+      "destination": "/images/articles/placeholder.svg"
+    },
+    {
+      "source": "/images/articles/your-ai-stack-is-obsolete-here-s-what-to-build-instead.webp",
+      "destination": "/images/articles/placeholder.svg"
     }
   ],
   "headers": [

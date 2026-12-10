@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="853" viewBox="0 0 1280 853" role="img" aria-label="Article cover">
+  <rect width="1280" height="853" fill="#f4f1ea"/>
+  <rect x="24" y="24" width="1232" height="805" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  <circle cx="1232" cy="52" r="6" fill="#d9534f"/>
+  <g transform="translate(520,210) scale(6)" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="square">
+    <path d="M8 8h24l8 8v40H8z"/>
+    <path d="M24 26h16M24 34h16M24 42h10"/>
+  </g>
+  <text x="640" y="500" font-family="'Oswald','Inter Tight',Arial,sans-serif" font-size="64" font-weight="700" fill="#1a1a1a" text-anchor="middle" letter-spacing="2">THE BLOG</text>
+  <text x="640" y="550" font-family="'Special Elite','IBM Plex Mono',Consolas,monospace" font-size="24" fill="#3a3a3a" text-anchor="middle">AI · Engineering · Field notes</text>
+  <rect x="600" y="580" width="80" height="6" fill="#d9534f"/>
+  <text x="640" y="680" font-family="'Special Elite','IBM Plex Mono',Consolas,monospace" font-size="20" fill="#3a3a3a" text-anchor="middle">AHMAD FAHIM · PORTFOLIO</text>
+</svg>

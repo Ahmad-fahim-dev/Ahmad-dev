@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Ahmad Fahim — AI Engineer and Python Developer">
+  <rect width="1200" height="630" fill="#e8e2d7"/>
+  <rect width="1200" height="6" fill="#ff5a1f"/>
+  <rect x="72" y="96" width="160" height="160" rx="16" fill="#16171a"/>
+  <text x="152" y="188" font-family="'Inter Tight','Inter',Arial,sans-serif" font-size="72" font-weight="700" fill="#e8e2d7" text-anchor="middle" letter-spacing="2">AF</text>
+  <text x="72" y="418" font-family="'Inter Tight','Inter',Arial,sans-serif" font-size="104" font-weight="700" fill="#16171a" letter-spacing="4">AHMAD</text>
+  <text x="72" y="540" font-family="'Inter Tight','Inter',Arial,sans-serif" font-size="104" font-weight="700" fill="#16171a" letter-spacing="4">FAHIM</text>
+  <text x="268" y="142" font-family="'Inter Tight','Inter',Arial,sans-serif" font-size="30" font-weight="700" fill="#474d52" letter-spacing="6">AI ENGINEER &amp; PYTHON DEVELOPER</text>
+  <text x="72" y="560" font-family="'Inter',Arial,sans-serif" font-size="26" fill="#474d52">Portfolio 2026 · Machine Learning · Backend Systems · Data Analysis</text>
+  <rect x="72" y="588" width="488" height="4" fill="#ff5a1f"/>
+</svg>
