@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Open Source AI Landscape — Ahmad Fahim</title>
+
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="The Open Source AI Landscape — Ahmad Fahim">
+    <meta name="description" content="Open Source AI, Local AI &amp; the Hardware Ceiling — Explained LOCAL · AI / FIELD REPORT Landscape Frontier Local AI Hardware Optimization FAQ Field Report · Upd">
+    <meta name="author" content="Ahmad Fahim">
+    <meta name="theme-color" content="#e8e2d7">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ahmad-dev-two.vercel.app/blog/the-open-source-ai-landscape.html">
+    <meta property="og:title" content="The Open Source AI Landscape — Ahmad Fahim">
+    <meta property="og:description" content="Open Source AI, Local AI &amp; the Hardware Ceiling — Explained LOCAL · AI / FIELD REPORT Landscape Frontier Local AI Hardware Optimization FAQ Field Report · Upd">
+    <meta property="og:image" content="https://ahmad-dev-two.vercel.app/og-image.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ahmad-dev-two.vercel.app/blog/the-open-source-ai-landscape.html">
+    <meta property="twitter:title" content="The Open Source AI Landscape — Ahmad Fahim">
+    <meta property="twitter:description" content="Open Source AI, Local AI &amp; the Hardware Ceiling — Explained LOCAL · AI / FIELD REPORT Landscape Frontier Local AI Hardware Optimization FAQ Field Report · Upd">
+    <meta property="twitter:image" content="https://ahmad-dev-two.vercel.app/og-image.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://ahmad-dev-two.vercel.app/blog/the-open-source-ai-landscape.html">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Fonts: non-render-blocking swap -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/animations.js" defer></script>
+    <!-- Vercel Web Analytics -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body>
+<script>
+/* Theme before first paint: the visitor's last choice, else the OS setting */
+(function () {
+    var dark = false;
+    try {
+        dark = localStorage.getItem('theme') === 'dark' ||
+            (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    } catch (e) { }
+    if (dark) document.body.classList.add('dark-mode');
+})();
+</script>
+<a class="skip" href="#main">Skip to content</a>
+
+    <div class="page-wrapper" id="main">
+        <header>
+            <nav aria-label="Primary">
+                <div class="nav-container">
+                    <div class="nav-links">
+                        <a href="/#about">About</a>
+                        <a href="/projects.html">Work</a>
+                        <a href="/#skills">Skills</a>
+                        <a href="/blog.html" class="active">Articles</a>
+                        <a href="/#contact">Contact</a>
+                    </div>
+                    <div class="nav-tools">
+                        <button class="theme-toggle" id="motion-toggle" type="button" aria-pressed="true">Motion: on</button>
+                        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <a href="/blog.html" class="read-more" style="display:block;margin-bottom:40px">&larr; RETURN TO ARTICLES</a>
+
+        <article id="the-open-source-ai-landscape">
+            <img class="article-img" src="/images/articles/the-open-source-ai-landscape.webp"
+                 alt="Cover image for The Open Source AI Landscape" width="1280" height="853"
+                 loading="eager" fetchpriority="high" decoding="async">
+            <h1 class="huge-title" style="font-size:clamp(2.2rem,6vw,4rem);margin-bottom:20px">The Open Source AI Landscape</h1>
+            <div class="meta" style="font-family:'Special Elite',monospace;color:var(--accent-text);margin-bottom:40px;padding-bottom:20px;border-bottom:var(--border-thin)">
+                AUGUST 19, 2026 — AHMAD FAHIM &middot; 19 MIN READ
+            </div>
+            <div class="blog-content">
+<div>
+  <div>LOCAL<span>·</span>AI<span>/</span>FIELD REPORT</div>
+  
+    <a href="#landscape">Landscape</a>
+    <a href="#hierarchy">Frontier</a>
+    <a href="#local">Local AI</a>
+    <a href="#hardware">Hardware</a>
+    <a href="#optimize">Optimization</a>
+    <a href="#faq">FAQ</a>
+  
+</div>
+
+
+  <div>
+    <span>Field Report · Updated August 2026</span>
+    <h1>
+      Open Source AI,
+      <span>Local Inference</span>,
+      <span>and the Hardware Ceiling.</span>
+    </h1>
+    <p>
+      In four months the open-weight frontier exploded from DeepSeek V4 Pro's 1.6T parameters to Kimi K3's
+      2.8T — but running any of them on your own silicon exposes a brutal truth: the bottleneck is not the
+      model, it is the memory bandwidth, the VRAM, and the thermals of the machine in front of you.
+    </p>
+    <div>
+      <span>Published · Aug 2026</span>
+      <span>/</span>
+      <span>Read time · 16 min</span>
+      <span>/</span>
+      <span>Updated · Kimi K3 · GLM-5.2 · Qwen 3.8</span>
+    </div>
+  </div>
+
+
+ 
+<section id="glance">
+  <div>
+    <div>
+      <h2>At a Glance</h2>
+      <span>The numbers that frame the conversation</span>
+    </div>
+    <div>
+      <div>
+        <div>Largest Open Model</div>
+        <div>2.8T</div>
+        <div>Kimi K3 total parameters (104B active) — the first open model in the 3-trillion-parameter class, weights released July 27 2026【turn0search0†】【turn0search3†】.</div>
+        <div><i></i></div>
+      </div>
+      <div>
+        <div>Memory Bottleneck</div>
+        <div>GB/s</div>
+        <div>At low batch sizes, token generation is memory-bandwidth-bound, not compute-bound. GPU cores sit idle waiting for weights to arrive.</div>
+      </div>
+      <div>
+        <div>On-Prem Share</div>
+        <div>~55%</div>
+        <div>Enterprise AI inference performed on-premises grew from 12% to roughly 55% in three years.</div>
+      </div>
+      <div>
+        <div>Consumer Sweet Spot</div>
+        <div>27B</div>
+        <div>Qwen 3.8 27B runs locally on 17GB VRAM — frontier-class agentic coding now fits a single 24GB consumer GPU【turn0search7†】【turn0search9†】.</div>
+        <div><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+ 
+<section id="landscape">
+  <div>
+    <div>
+      <h2>The Open Source AI Landscape</h2>
+      <span>01 / Where the weight lives</span>
+    </div>
+    <div>
+      <div>
+        <p>
+          "Open source AI" in 2026 no longer means a single canonical model — it describes an ecosystem of
+          <strong>open-weight</strong> families released under licenses ranging from permissive (MIT, Apache 2.0)
+          to custom-commercial (Llama, Gemma, Falcon). The practical difference matters: Apache 2.0 and MIT
+          models such as Qwen, DeepSeek, GLM, Phi, and OLMo are the safest to commercialize without legal
+          review; custom licenses deserve at least a five-minute read.
+        </p>
+        <p>
+          The capability story has shifted faster than most infrastructure decisions. In May 2026, four
+          open-weight models scored 50 or above on the Artificial Analysis Intelligence Index — the same index
+          where the best open models sat in the low 30s a year prior. On knowledge benchmarks, the gap to
+          closed frontier is effectively closed; on agentic, multi-step reasoning it remains in the
+          single digits.
+        </p>
+        <h3>What "open" actually buys you</h3>
+        <p>
+          Three things, in order of importance: <strong>weight transparency</strong> (you can audit, fine-tune,
+          and distill), <strong>deployment sovereignty</strong> (no token leaves your network unless you choose),
+          and <strong>cost predictability</strong> (a one-time hardware investment replaces per-token billing).
+          The trade-off is that you also own the serving stack, the security surface, and the upgrade cadence.
+        </p>
+      </div>
+      <div>
+        <div>
+          <div>DeepSeek V4 · Pro</div>
+          <div>1.6T / 49B</div>
+          <div>Total parameters / active per token. Mixture-of-Experts, 1M-token context, MIT license, released April 24 2026.</div>
+          <div><i></i></div>
+        </div>
+        <div>
+          <div>DeepSeek V4 · Flash</div>
+          <div>284B / 13B</div>
+          <div>Lighter MoE variant, ~⅓ the API price of Pro, 1M context, designed for low-latency serving workloads.</div>
+          <div><i></i></div>
+        </div>
+        <div>
+          <div>Training Corpus</div>
+          <div>32T+ tokens</div>
+          <div>The data scale behind the V4 family — a reminder that open weights do not equal open data.</div>
+          <div><i></i></div>
+        </div>
+      </div>
+    </div>
+
+     
+    <div>
+      <h2>Model Comparison · Open-Weight Families</h2>
+      <span>02 / Pick by use-case, not by hype</span>
+    </div>
+    <div>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Params</th>
+            <th>Context</th>
+            <th>License</th>
+            <th>VRAM (Q4 / FP)</th>
+            <th>Best For</th>
+            <th>Limit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kimi K3</strong> <span>NEW</span></td>
+            <td>2.8T / 104B active <span>MoE</span></td>
+            <td>1M</td>
+            <td><span>MIT</span></td>
+            <td>~1.56 TB FP / 594 GB (1-bit)【turn0search3†】</td>
+            <td>Frontier coding, agentic long-horizon, native vision【turn0search0†】</td>
+            <td><span>Datacenter only</span></td>
+          </tr>
+          <tr>
+            <td><strong>DeepSeek V4 Pro</strong></td>
+            <td>1.6T / 49B active <span>MoE</span></td>
+            <td>1M</td>
+            <td><span>MIT</span></td>
+            <td>~120 GB+ (multi-GPU)</td>
+            <td>Frontier reasoning, long-context code, agentic workflows</td>
+            <td><span>Beyond consumer GPU</span></td>
+          </tr>
+          <tr>
+            <td><strong>GLM-5.2</strong> <span>NEW</span></td>
+            <td>744B / 40B active <span>MoE</span></td>
+            <td>1M</td>
+            <td><span>MIT</span></td>
+            <td>~1.5 TB BF16 / ~200 GB (Q4)【turn0search8†】</td>
+            <td>Coding-first agents, long-horizon tasks, rivals Claude Opus 4.8【turn0search11†】【turn0search13†】</td>
+            <td><span>Multi-GPU / 192GB Mac</span></td>
+          </tr>
+          <tr>
+            <td><strong>DeepSeek V4 Flash</strong></td>
+            <td>284B / 13B active <span>MoE</span></td>
+            <td>1M</td>
+            <td><span>MIT</span></td>
+            <td>~30–40 GB</td>
+            <td>Low-latency serving, large-context retrieval</td>
+            <td><span>2× 24GB GPUs</span></td>
+          </tr>
+          <tr>
+            <td><strong>Qwen 3.8 Max</strong> <span>NEW</span></td>
+            <td>2.4T / 95B active <span>MoE</span></td>
+            <td>256K+</td>
+            <td><span>Apache 2.0</span></td>
+            <td>~1.2 TB+ FP【turn0search6†】</td>
+            <td>Frontier-scale agentic coding & vision, Alibaba flagship【turn0search7†】</td>
+            <td><span>Datacenter only</span></td>
+          </tr>
+          <tr>
+            <td><strong>Llama 3.3 70B</strong></td>
+            <td>70B dense</td>
+            <td>128K</td>
+            <td><span>Llama license</span></td>
+            <td>~40 GB</td>
+            <td>Multilingual, general-purpose workhorse</td>
+            <td><span>Single 24GB GPU tight</span></td>
+          </tr>
+          <tr>
+            <td><strong>Llama 4 Scout</strong></td>
+            <td>17B active <span>MoE</span></td>
+            <td>—</td>
+            <td><span>Llama license</span></td>
+            <td>Fits RTX 4090</td>
+            <td>Similar quality to 70B at a fraction of VRAM</td>
+            <td><span>Consumer-friendly</span></td>
+          </tr>
+          <tr>
+            <td><strong>Qwen 3.8 27B</strong> <span>NEW</span></td>
+            <td>27.8B dense</td>
+            <td>256K → 1M</td>
+            <td><span>Apache 2.0</span></td>
+            <td>~17 GB (Q4)【turn0search7†】【turn0search9†】</td>
+            <td>Agentic coding + vision on a single 24GB GPU【turn0search10†】</td>
+            <td><span>Single consumer GPU</span></td>
+          </tr>
+          <tr>
+            <td><strong>Qwen 2.5 7B</strong></td>
+            <td>7B dense</td>
+            <td>128K</td>
+            <td><span>Apache 2.0</span></td>
+            <td>~5.5 GB</td>
+            <td>Coding, multilingual chat on 8GB cards</td>
+            <td><span>Runs on laptops</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mistral 7B</strong></td>
+            <td>7B dense</td>
+            <td>32K</td>
+            <td><span>Apache 2.0</span></td>
+            <td>~5 GB</td>
+            <td>Efficient European champion, strong general reasoning</td>
+            <td><span>Runs on laptops</span></td>
+          </tr>
+          <tr>
+            <td><strong>Phi-3 Mini</strong></td>
+            <td>3.8B</td>
+            <td>4K / 128K</td>
+            <td><span>MIT</span></td>
+            <td>~1.8 GB (Q4)</td>
+            <td>On-device / phone inference, 12+ tok/s on iPhone A16</td>
+            <td><span>Phone-class</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div>Reading the table</div>
+      <p>
+        The two columns that matter most for local deployment are <strong>VRAM</strong> and <strong>Limit</strong>.
+        A model's parameter count tells you the storage cost; its active parameter count (for MoE) tells you the
+        per-token compute cost; and its Q4 footprint tells you whether it physically fits on the hardware you
+        already own. Kimi K3 and Qwen 3.8-Max are datacenter-only — their value for local practitioners is
+        academic unless you own an 8-GPU node or a 512GB Mac Studio.
+      </p>
+    </div>
+  </div>
+</section>
+
+ 
+<section id="hierarchy">
+  <div>
+    <div>
+      <h2>The Frontier Open-Weight Hierarchy</h2>
+      <span>03 / Four months that redrew the map</span>
+    </div>
+    <div>
+      <p>
+        Between April and August 2026, four open-weight releases redefined what "frontier" means outside a
+        closed lab. The escalation was not just bigger parameter counts — it was a分层 push where each model
+        targeted a different layer of the deployment stack, from datacenter-class reasoning down to
+        consumer-GPU coding agents.
+      </p>
+    </div>
+
+    <div>
+       
+      <div>
+        <div>Kimi K3 · Moonshot AI <span>NEW</span></div>
+        <div>2.8T / 104B</div>
+        <div>Total / active params · 1M context · MIT · July 27 2026</div>
+        <div>
+          <p>The world's first open 3-trillion-parameter class model. Built on Kimi Delta Attention (KDA) and Attention Residuals, with native vision. Sparse MoE routes each token through just 16 of 896 experts【turn0search0†】【turn0search1†】.</p>
+          <p><strong>Benchmarks:</strong> Rivals Claude Fable 5 and GPT-5.6 Sol on long-horizon coding and agentic evaluation suites【turn0search0†】.</p>
+          <p><strong>Local reality:</strong> Full-precision weights are 1.56 TB; vLLM needs ~1.68 TB VRAM. Unsloth's Dynamic 1-bit GGUF compresses to 594 GB (62% smaller) at ~78.9% top-1 accuracy — still requiring a multi-GPU node or a maxed Mac Studio【turn0search3†】.</p>
+        </div>
+        <div><i></i></div>
+      </div>
+
+       
+      <div>
+        <div>GLM-5.2 · Zhipu AI <span>NEW</span></div>
+        <div>744B / 40B</div>
+        <div>Total / active params · 1M context · MIT · June 13 2026</div>
+        <div>
+          <p>A coding-first, agent-oriented MoE with a custom "IndexShare" sparse-attention technique that keeps 1M-context inference costs under control. The direct successor to GLM-5.1, extending context from 200K to a genuine 1M tokens【turn0search10†】【turn0search11†】.</p>
+          <p><strong>Benchmarks:</strong> 1524 Elo on GDPval-AA, #1 on Design Arena Code, 81.0 on Terminal-Bench 2.1 — within a few points of Claude Opus 4.8 at roughly one-sixth the per-token cost of GPT-5.5【turn0search13†】.</p>
+          <p><strong>Local reality:</strong> BF16 weights ~1.5 TB. Unsloth Dynamic 1-bit reaches ~76.2% accuracy at 86% smaller size. Demonstrably runnable on a 25GB-RAM consumer machine via aggressive quantization, though throughput is modest【turn0search5†】【turn0search6†】.</p>
+        </div>
+        <div><i></i></div>
+      </div>
+
+       
+      <div>
+        <div>Qwen 3.8 · Alibaba <span>NEW</span></div>
+        <div>27.8B dense</div>
+        <div>Also 2.4T-A95B & Max variants · Apache 2.0 · Aug 13 2026</div>
+        <div>
+          <p>Three-variant family: the <strong>27B dense</strong> model with vision and reasoning, a 256K context window extensible to 1M; the <strong>2.4T-A95B</strong> MoE; and <strong>Qwen3.8-Max</strong>, Alibaba's frontier flagship【turn0search7†】.</p>
+          <p><strong>Strength:</strong> Agentic coding, vision, and chat in a dense footprint that actually fits consumer hardware — the first frontier-class open model that doesn't require a multi-GPU rig.</p>
+          <p><strong>Local reality:</strong> The 27B runs on 17GB RAM/VRAM (Q4), fitting a single 24GB GPU with room for context. Available via Unsloth GGUFs, Ollama, and Unsloth Desktop — the practical local-deployment pick of the 2026 frontier class【turn0search7†】【turn0search9†】.</p>
+        </div>
+        <div><i></i></div>
+      </div>
+    </div>
+
+    <div>
+      <div>The escalation timeline</div>
+      <p>
+        <strong>April 24</strong> — DeepSeek V4 Pro (1.6T) & Flash (284B) ship under MIT.
+        <strong>June 13</strong> — GLM-5.2 (744B) arrives with genuine 1M context and coding-first sparse attention.
+        <strong>July 27</strong> — Kimi K3 (2.8T) becomes the largest open model ever released, with native vision.
+        <strong>August 13</strong> — Qwen 3.8 lands in three sizes, with the 27B dense variant putting frontier agentic coding on a single consumer GPU for the first time.
+        Four months. Three new parameter records. And one model (Qwen 3.8 27B) that most developers can actually run.
+      </p>
+    </div>
+  </div>
+</section>
+
+ 
+<section id="local">
+  <div>
+    <div>
+      <h2>The Local AI Movement</h2>
+      <span>04 / Why inference is coming home</span>
+    </div>
+    <div>
+      <div>
+        <p>
+          Running AI on your own hardware was, until recently, a hobbyist curiosity. In 2026 it is a legitimate
+          production strategy: over 40% of enterprise AI workloads now include a local inference component,
+          and the on-premise segment holds roughly 60% of the LLM market.
+        </p>
+        <h3>Three forces pulling inference on-device</h3>
+        <p>
+          <strong>Data sovereignty.</strong> Every regulation you face says protect data; every cloud API wants
+          to ingest it. Local inference is the cleanest escape from that tension for sensitive workloads —
+          defense, healthcare, legal, financial services.
+        </p>
+        <p>
+          <strong>Economics at volume.</strong> A one-time hardware investment of $10k–$15k now rivals commercial
+          APIs on many business tasks, with cost-per-token collapsing to effectively zero after amortization.
+        </p>
+        <p>
+          <strong>Capability parity.</strong> When Qwen 3.8 27B runs agentic coding workflows on a single 24GB
+          GPU and GLM-5.2 rivals Claude Opus 4.8 on long-horizon tasks at a sixth of the cost, the argument for
+          round-tripping every prompt to a frontier API weakens considerably【turn0search13†】.
+        </p>
+        <h3>What you actually give up</h3>
+        <p>
+          You inherit the serving stack: weight security, prompt-injection defenses, JWT-scoped auth, role-based
+          access control, token-aware rate limiting, and encrypted-at-rest weight storage. The convenience of a
+          hosted API is replaced by an operations burden most teams underestimate.
+        </p>
+      </div>
+      <div>
+        <div>
+          <div>The Deployment Stack</div>
+          <div>
+            <p><span>1</span><strong>Runtime</strong> — llama.cpp, Ollama, LM Studio, vLLM, SGLang</p>
+            <p><span>2</span><strong>Format</strong> — GGUF (CPU/GPU hybrid), AWQ (GPU-tuned), GPTQ (GPU 4-bit)</p>
+            <p><span>3</span><strong>Hardware</strong> — VRAM capacity + memory bandwidth define the ceiling</p>
+            <p><span>4</span><strong>Ops layer</strong> — auth, rate-limiting, weight encryption, audit logs</p>
+          </div>
+        </div>
+        <div>
+          <div>Reality check</div>
+          <p>
+            "Local AI" is not free AI. Kimi K3's full-precision weights alone are 1.56 TB — you cannot run it
+            on any consumer GPU, period. The frontier models make headlines; the deployable models
+            (Qwen 3.8 27B, Phi-3, Mistral 7B) are what actually run on the desk in front of you.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+ 
+<section id="hardware">
+  <div>
+    <div>
+      <h2>Hardware Limitations</h2>
+      <span>05 / Where the ceiling actually is</span>
+    </div>
+    <div>
+      <p>
+        The single most misunderstood fact about local LLM inference: at the batch sizes typical of single-user
+        deployments, generation is <strong>memory-bandwidth-bound, not compute-bound</strong>. For every token
+        produced, the entire model must be streamed from memory into the compute units. The GPU can do the math
+        instantly — it spends most of its time waiting for weights to arrive. This is why a 3090 with 936 GB/s
+        of bandwidth can out-generate a card with double the TFLOPS but half the bandwidth, and why
+        quantization is the single highest-leverage optimization available.
+      </p>
+    </div>
+
+    <div>
+      <h2>Hardware Tiers · What Runs Where</h2>
+      <span>Capacity, bandwidth, and thermal envelope</span>
+    </div>
+    <div>
+      <table>
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Example Hardware</th>
+            <th>VRAM / Unified</th>
+            <th>Bandwidth</th>
+            <th>Comfortable Models (Q4)</th>
+            <th>Realistic Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Entry / Laptop</strong></td>
+            <td>RTX 3060 12GB, M2 MacBook Air 16GB</td>
+            <td>8–16 GB</td>
+            <td>~200–450 GB/s</td>
+            <td>3B–7B (Phi-3, Qwen 2.5 7B, Mistral 7B)</td>
+            <td>Chat, summarization, code completion</td>
+          </tr>
+          <tr>
+            <td><strong>Mid / Workstation</strong></td>
+            <td>RTX 4060 Ti 16GB, M3 Pro 36GB</td>
+            <td>16–36 GB</td>
+            <td>~450–800 GB/s</td>
+            <td>7B–14B, small MoE</td>
+            <td>Daily-driver assistant, RAG over private docs</td>
+          </tr>
+          <tr>
+            <td><strong>Enthusiast</strong></td>
+            <td>RTX 4090 / 5090 24–32GB, M4 Max 64–128GB</td>
+            <td>24–128 GB</td>
+            <td>1.0–2.7 TB/s</td>
+            <td><strong>Qwen 3.8 27B</strong>, Llama 4 Scout, 32B–70B dense</td>
+            <td>Serious local serving, fine-tuning, agentic coding【turn0search9†】</td>
+          </tr>
+          <tr>
+            <td><strong>Pro / Multi-GPU</strong></td>
+            <td>2–4× RTX 3090/4090, M3 Ultra 192GB, A6000 48GB</td>
+            <td>48–192 GB</td>
+            <td>1.5–5 TB/s (pooled)</td>
+            <td>70B+ dense, DeepSeek V4 Flash, GLM-5.2 (1-bit)</td>
+            <td>Team inference, long-context, GLM-5.2 on Mac【turn0search5†】</td>
+          </tr>
+          <tr>
+            <td><strong>Mac Studio Max</strong></td>
+            <td>M3 Ultra 512GB unified</td>
+            <td>512 GB</td>
+            <td>~5 TB/s</td>
+            <td>GLM-5.2 (Q4), Kimi K3 (1-bit, 594GB)</td>
+            <td>The only consumer path to frontier-class MoE【turn0search3†】</td>
+          </tr>
+          <tr>
+            <td><strong>Datacenter-class</strong></td>
+            <td>H100 / H200 / B200, 8-GPU nodes</td>
+            <td>80GB+ per card</td>
+            <td>3.35–8 TB/s</td>
+            <td>DeepSeek V4 Pro, Kimi K3 (FP), Qwen 3.8-Max</td>
+            <td>Production serving at scale</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div>
+        <h3>The five real limits</h3>
+        <p><strong>1. VRAM capacity.</strong> The hard wall. If the quantized model plus KV cache does not fit in
+        video memory, you either offload to system RAM (10× slower) or shard across GPUs (introducing PCIe
+        latency). A 70B model at Q4 needs ~40–45 GB; Kimi K3 at full precision needs 1.68 TB.</p>
+        <p><strong>2. Memory bandwidth.</strong> The actual throughput governor. GDDR6X on a 3090 (~936 GB/s)
+        versus GDDR7 on a 5090 (~1.8 TB/s) is a near-linear tokens-per-second gain for memory-bound workloads.</p>
+        <p><strong>3. CPU & PCIe lanes.</strong> Mostly irrelevant on single-GPU, but the dominant bottleneck on
+        multi-GPU rigs — PCIe x8 vs x16 can cost ~10% throughput, and NVLink between 3090s remains a quiet
+        advantage.</p>
+        <p><strong>4. Thermal throttling.</strong> Sustained inference on edge devices (Jetson, Pi 5) collapses
+        within minutes as SoCs throttle; benchmarks on cold silicon overstate steady-state throughput by 30%+.</p>
+        <p><strong>5. Power & TCO.</strong> A 450W GPU running 24/7 has a real electricity bill and PSU ceiling.
+        The used RTX 3090 remains popular precisely because its $700 price beats a $2,000 4090 on
+        tokens-per-dollar for sustained inference.</p>
+      </div>
+      <div>
+        <div>
+          <div>The Apple Silicon Loophole</div>
+          <div>512 GB</div>
+          <div>Mac Studio with M3 Ultra can be configured with up to 512GB of unified memory — enough to hold GLM-5.2 at Q4 or Kimi K3 at 1-bit (594GB Unsloth Dynamic). CPU and GPU share one high-bandwidth pool with no PCIe transfer overhead, making it the only consumer-class path to frontier MoE models【turn0search3†】【turn0search5†】.</div>
+        </div>
+        <div>
+          <div>Edge Devices · Reality</div>
+          <div>5–15 FPS</div>
+          <div>YOLOv8n on a Raspberry Pi 5 via CPU inference. The same model on a Jetson Orin Nano with TensorRT hits 100+ FPS — the gap between "runs" and "runs in production".</div>
+          <div><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div>A hard truth about frontier open models</div>
+      <p>
+        Kimi K3's 1.56 TB of weights and Qwen 3.8-Max's ~1.2 TB are not consumer-hardware problems — they are
+        datacenter problems dressed up as open-source wins. The genuinely deployable 2026 frontier is narrow:
+        <strong>Qwen 3.8 27B</strong> on a single 24GB GPU, <strong>GLM-5.2</strong> on a 192GB Mac or
+        multi-GPU rig at aggressive quantization, and <strong>DeepSeek V4 Flash</strong> across two 24GB cards.
+        Everything above that scale is a benchmark, not a deployment.
+      </p>
+    </div>
+  </div>
+</section>
+
+ 
+<section id="optimize">
+  <div>
+    <div>
+      <h2>Squeezing Performance</h2>
+      <span>06 / The optimization toolkit</span>
+    </div>
+    <div>
+      <p>
+        Four techniques, in roughly descending order of impact for local deployment:
+        <strong>quantization</strong>, <strong>Mixture-of-Experts</strong>, <strong>distillation</strong>,
+        and <strong>pruning</strong>. Most practitioners stack the first two; the latter two matter when you are
+        producing models rather than consuming them.
+      </p>
+    </div>
+    <div>
+      <div>
+        <div>Quantization · GGUF vs AWQ vs GPTQ</div>
+        <div>
+          <p><strong>GPTQ</strong> — post-training 4-bit, GPU-focused, compensates globally by minimizing mean-squared error to original weights. Fast, widely supported.</p>
+          <p><strong>AWQ</strong> — activation-aware: protects the ~1% of "salient" weights most critical for accuracy. Often beats GPTQ at 4-bit on reasoning tasks, but is brittle if calibration data is narrow.</p>
+          <p><strong>GGUF</strong> — not strictly a quantization method but a llama.cpp binary format supporting Q2–Q8 and now 1-bit/2-bit dynamic quants. Runs on CPU, partial GPU offload, or full GPU. The default for local deployment — and the format enabling GLM-5.2 and Kimi K3 to run at fractional footprint via Unsloth Dynamic【turn0search3†】【turn0search5†】.</p>
+        </div>
+      </div>
+      <div>
+        <div>Mixture-of-Experts (MoE)</div>
+        <div>
+          <p>A sparse architecture where only a subset of "expert" subnetworks activate per token. DeepSeek V4 Pro has 1.6T total but 49B active; GLM-5.2 has 744B total but 40B active; Kimi K3 has 2.8T total but just 104B active per token — meaning storage cost is huge, per-token compute is modest【turn0search1†】.</p>
+          <p>For local inference, MoE is a double-edged sword: it lowers active compute (good for tokens/sec once loaded) but raises total VRAM needed to hold all experts. Best matched with high-capacity unified memory — which is why Apple Silicon is surprisingly strong for MoE workloads, and why GLM-5.2 and Kimi K3 are the models that most reward a 192GB+ Mac.</p>
+        </div>
+      </div>
+      <div>
+        <div>Knowledge Distillation</div>
+        <div>
+          <p>Train a smaller "student" to mimic a larger "teacher." NVIDIA's Minitron pipeline combined depth, width, attention, and MLP pruning with distillation to shrink Llama-3.1 8B down to a 4B model preserving most capability. The technique behind Phi-3's punch-above-its-weight 3.8B footprint — and likely behind Qwen 3.8 27B's outsized agentic performance relative to its dense parameter count.</p>
+        </div>
+      </div>
+      <div>
+        <div>Pruning</div>
+        <div>
+          <p>Drop layers (depth-pruning) or drop neurons, attention heads, embedding channels (width-pruning). Reduces model size and compute with minimal degradation when done carefully — community pruned derivatives like <code>GLM-5.2-504B</code> already exist, shrinking the 744B model to fit smaller hardware envelopes. Unlike quantization, pruning typically requires retraining or fine-tuning to recover quality【turn0search9†】.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2>Local Deployment Tools</h2>
+      <span>07 / Pick your runtime</span>
+    </div>
+    <div>
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Interface</th>
+            <th>Best For</th>
+            <th>Quantization Control</th>
+            <th>API Compatible</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>llama.cpp</strong></td>
+            <td>CLI / C++</td>
+            <td>Maximum control, lowest overhead, Apple Silicon, 1-bit dynamic quants for GLM-5.2 / Kimi K3【turn0search5†】</td>
+            <td><span>Full GGUF Q2–Q8 + 1-bit</span></td>
+            <td>OpenAI-style server</td>
+          </tr>
+          <tr>
+            <td><strong>Ollama</strong></td>
+            <td>CLI + REST</td>
+            <td>Fastest setup, one-command pulls, Qwen 3.8 27B day-zero【turn0search14†】</td>
+            <td><span>Preset Q4_K_M</span></td>
+            <td><span>Yes</span></td>
+          </tr>
+          <tr>
+            <td><strong>Unsloth Desktop</strong></td>
+            <td>GUI desktop</td>
+            <td>Dynamic GGUFs for Qwen 3.8, GLM-5.2, Kimi K3 with thinking toggles【turn0search7†】</td>
+            <td><span>Dynamic 1/2/3/4-bit</span></td>
+            <td><span>Yes</span></td>
+          </tr>
+          <tr>
+            <td><strong>LM Studio</strong></td>
+            <td>GUI desktop</td>
+            <td>Non-technical users, model discovery, visualization</td>
+            <td><span>Selectable</span></td>
+            <td><span>Yes</span></td>
+          </tr>
+          <tr>
+            <td><strong>vLLM</strong></td>
+            <td>Server</td>
+            <td>Production serving, batching, Kimi K3 day-zero support【turn0search3†】</td>
+            <td><span>Configurable</span></td>
+            <td><span>Yes</span></td>
+          </tr>
+          <tr>
+            <td><strong>SGLang</strong></td>
+            <td>Server</td>
+            <td>Structured generation, agentic workflows, RadixAttention</td>
+            <td><span>Configurable</span></td>
+            <td><span>Yes</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <pre><span># Pull Qwen 3.8 27B and serve an OpenAI-compatible endpoint locally</span>
+<span># Requires: Ollama installed · ~17GB free VRAM for the Q4 model</span>
+
+ollama pull qwen3.8:27b          <span># ~14–17 GB download, Q4_K_M quantization【turn0search14†】</span>
+ollama serve                     <span># exposes http://localhost:11434</span>
+
+curl http://localhost:11434/v1/chat/completions \
+  -H <span>"Content-Type: application/json"</span> \
+  -d <span>'{"model":"qwen3.8:27b","messages":[{"role":"user","content":"hello"}]}'</span>
+
+<span># Same call, any OpenAI SDK — zero refactor to switch backends.</span></pre>
+  </div>
+</section>
+
+ 
+<section id="attention">
+  <div>
+    <div>
+      <h2>What Developers Should Pay Attention To</h2>
+      <span>08 / Team-by-team guidance</span>
+    </div>
+    <div>
+      <div>
+        <div>For Product Teams</div>
+        <div>
+          <p>OpenAI-compatible request formats mean a local model can be swapped in behind the same API contract — test long-context tools, agents, and retrieval pipelines without locking into a closed-vendor stack.</p>
+          <p>GLM-5.2 and Kimi K3 both ship 1M-token context windows natively, making them strong candidates for large-codebase navigation and long-document research that closed APIs price punitively【turn0search10†】【turn0search2†】.</p>
+          <p>Design for <strong>model portability</strong>: abstract the model layer, version your prompts, and benchmark open-weight candidates against your real evaluation set, not generic leaderboards.</p>
+        </div>
+      </div>
+      <div>
+        <div>For Developers</div>
+        <div>
+          <p>Qwen 3.8 27B via Ollama or Unsloth Desktop gets you from zero to a frontier-class agentic coding endpoint on a single 24GB GPU in under five minutes【turn0search7†】. For production serving of larger MoE models, vLLM and SGLang give you batching, structured outputs, and concurrency.</p>
+          <p>Measure <strong>tokens-per-second at your actual context length</strong> — KV cache grows linearly with context and quietly eats VRAM that benchmarks on short prompts never expose. A 1M-context model is useless if your hardware can only hold 64K of KV cache.</p>
+        </div>
+      </div>
+      <div>
+        <div>For Infrastructure Teams</div>
+        <div>
+          <p>Open-weight paths let advanced users self-host, but that means you own weight security, auth, rate-limiting, and audit trails.</p>
+          <p>Right-size by <strong>memory bandwidth, not TFLOPS</strong>. Kimi K3 at 1.56 TB and GLM-5.2 at 1.5 TB (BF16) are not workstation problems — they require either a multi-GPU node, a maxed Mac Studio with 512GB unified memory, or aggressive 1-bit quantization that sacrifices 15–20% accuracy【turn0search3†】【turn0search5†】.</p>
+          <p>The practical infrastructure decision in 2026 is not "which frontier model" but "which frontier model fits the hardware we already own" — and for most teams, that answer is Qwen 3.8 27B or GLM-5.2 at Q4 on a high-unified-memory Mac.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+ 
+<section id="faq">
+  <div>
+    <div>
+      <h2>Common Questions</h2>
+      <span>09 / The things everyone asks</span>
+    </div>
+
+    
+      Can I run Kimi K3 or GLM-5.2 on a consumer GPU?
+      <div>
+        Not at full precision. Kimi K3's weights are 1.56 TB and vLLM needs ~1.68 TB VRAM — firmly datacenter territory【turn0search0†】. GLM-5.2's BF16 weights are ~1.5 TB. Both become marginally consumer-accessible only through aggressive quantization: Unsloth's Dynamic 1-bit GGUF compresses Kimi K3 to 594 GB (78.9% accuracy) and GLM-5.2 to roughly 200 GB (76.2% accuracy)【turn0search3†】【turn0search5†】. Even then, you need a 512GB Mac Studio or a multi-GPU rig. For consumer hardware, Qwen 3.8 27B is the actual frontier — it runs on 17GB VRAM and fits a single 24GB GPU【turn0search7†】.
+      </div>
+    
+
+    
+      What is the best frontier open model that actually runs locally?
+      <div>
+        As of August 2026, <strong>Qwen 3.8 27B</strong> is the practical answer — a dense 27.8B model with vision and agentic coding capabilities that fits a single 24GB consumer GPU at Q4 quantization (~17GB)【turn0search7†】【turn0search9†. If you have a 192GB+ Mac Studio or multi-GPU rig, <strong>GLM-5.2</strong> at Q4 or 1-bit quantization delivers coding performance within a few points of Claude Opus 4.8【turn0search13†】. <strong>Kimi K3</strong> and <strong>Qwen 3.8-Max</strong> remain datacenter-class — benchmarks, not deployments, for most teams.
+      </div>
+    
+
+    
+      Is quantization really lossless?
+      <div>
+        No. Q8 is nearly transparent; Q4 typically loses 1–3 points on benchmarks like MMLU but preserves most practical capability. The new 1-bit and 2-bit dynamic quants from Unsloth push further — Kimi K3 at 1-bit retains ~78.9% top-1 accuracy (62% size reduction), GLM-5.2 at 1-bit reaches ~76.2% (86% smaller)【turn0search3†】【turn0search5†】. Always benchmark on your own task, not the model card — agentic and coding workflows degrade faster than chat at low bit-widths.
+      </div>
+    
+
+    
+      How much RAM do I actually need?
+      <div>
+        For a 7B–8B model (Qwen 2.5 7B, Mistral 7B): minimum 16GB system RAM and 8GB VRAM, with 16GB VRAM the comfortable sweet spot. For Qwen 3.8 27B: ~17GB VRAM at Q4, fitting a single 24GB card【turn0search9†】. For 70B-class and GLM-5.2: 48GB+ VRAM or 192GB+ unified memory. For Kimi K3: 594GB even at 1-bit quantization — a 512GB Mac Studio is the floor, not the ceiling【turn0search3†】.
+      </div>
+    
+
+    
+      Apple Silicon or NVIDIA for local AI?
+      <div>
+        For model size per dollar, Apple Silicon wins decisively in the frontier class — unified memory means a 512GB M3 Ultra Mac Studio can load GLM-5.2 at Q4 or Kimi K3 at 1-bit, models no consumer NVIDIA GPU can touch【turn0search3†】【turn0search5†】. For raw tokens-per-second on models that fit (Qwen 3.8 27B, Llama 4 Scout), NVIDIA with CUDA still leads, especially for training and fine-tuning. The pragmatic 2026 split: run a Mac Studio for large-model exploration and an NVIDIA rig for speed-critical serving of smaller models.
+      </div>
+    
+
+    
+      How do Kimi K3, GLM-5.2, and Qwen 3.8 compare to closed frontier models?
+      <div>
+        GLM-5.2 scores within a few points of Claude Opus 4.8 on long-horizon coding at roughly one-sixth the per-token cost of GPT-5.5, and hits #1 on Design Arena's Code categories【turn0search13†】. Kimi K3 "consistently outperforms other tested models" on Moonshot's evaluation suite, trailing only Claude Fable 5 and GPT-5.6 Sol【turn0search0†】. Qwen 3.8 27B brings agentic coding capability to consumer hardware that previously required API calls. On knowledge benchmarks the open-vs-closed gap is effectively closed; the remaining closed-frontier advantage concentrates in agentic reliability, long-horizon tool use, and consistency across multi-step workflows.
+      </div>
+    
+
+    
+      What about running AI on edge devices?
+      <div>
+        Possible but bounded. A Jetson Orin Nano with TensorRT can sustain 100+ FPS on YOLOv8n for real-time vision; a Raspberry Pi 5 manages 5–15 FPS on the same model via CPU. For LLMs, edge deployment means sub-3B quantized models (Phi-3 Mini runs at 12+ tok/s on an iPhone A16). None of the 2026 frontier open models — Kimi K3, GLM-5.2, Qwen 3.8-Max, DeepSeek V4 Pro — are edge-deployable; thermal throttling alone collapses sustained throughput by 30%+ on compact silicon.
+      </div>
+    
+  </div>
+</section>
+
+
+  <div>
+    <div>
+      <div>
+        <h4>Field Report</h4>
+        <p>
+          A standing reference on open-source AI, local inference, and the hardware that constrains both.
+          Refreshed on every major open-model release.
+        </p>
+      </div>
+      <div>
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="#landscape">The Landscape</a></li>
+          <li><a href="#hierarchy">Frontier Hierarchy</a></li>
+          <li><a href="#local">Local AI</a></li>
+          <li><a href="#hardware">Hardware Limits</a></li>
+          <li><a href="#optimize">Optimization</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sources</h4>
+        <ul>
+          <li>Moonshot AI · Kimi K3 blog</li>
+          <li>Z.ai · GLM-5.2 release</li>
+          <li>Alibaba Qwen team</li>
+          <li>DeepSeek V4 system report</li>
+          <li>Unsloth, vLLM, HuggingFace</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <span>LOCAL·AI</span> / FIELD REPORT — Compiled from public sources, August 2026. Covers DeepSeek V4,
+      Kimi K3, GLM-5.2, Qwen 3.8, Llama 4, and the broader open-weight ecosystem. Nothing here is investment advice.
+    </div>
+  </div>
+            </div>
+        </article>
+
+        <a href="/blog.html" class="read-more" style="display:block;margin-top:40px">&larr; RETURN TO ARTICLES</a>
+
+        <footer>
+            <div>&copy; 2026 Ahmad Fahim</div>
+            <div><a href="/projects.html">Archive</a> &middot; <a href="/blog.html">Articles</a></div>
+            <div><a href="/">Back to the cover &uarr;</a></div>
+        </footer>
+    </div>
+
+<script>
+/* Theme toggle (bound after DOM is parsed; class applied at body open) */
+(function () {
+    var themeBtn = document.getElementById('theme-toggle');
+    function syncBtn() {
+        var dark = document.body.classList.contains('dark-mode');
+        if (themeBtn) {
+            themeBtn.textContent = dark ? 'Light Mode' : 'Dark Mode';
+            themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+    }
+    syncBtn();
+    if (themeBtn) themeBtn.addEventListener('click', function () {
+        var dark = document.body.classList.toggle('dark-mode');
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) { }
+        syncBtn();
+    });
+})();
+</script>
+</body>
+
+</html>
