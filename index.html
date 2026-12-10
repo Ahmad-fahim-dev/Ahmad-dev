@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ahmad Fahim | AI Engineer Portfolio</title>
+<title>Ahmad Fahim | AI Engineer &amp; Python Developer</title>
 <!-- Primary Meta Tags (unchanged from the live site) -->
 <meta name="title" content="Ahmad Fahim | AI Engineer &amp; Python Developer">
 <meta name="description" content="Portfolio of Ahmad Fahim, an AI Engineer and Python Developer specializing in Machine Learning, robust backend systems, and data-driven solutions.">
@@ -15,14 +15,17 @@
 <meta property="og:url" content="https://ahmad-dev-two.vercel.app/">
 <meta property="og:title" content="Ahmad Fahim | AI Engineer &amp; Python Developer">
 <meta property="og:description" content="Portfolio of Ahmad Fahim, an AI Engineer and Python Developer specializing in Machine Learning, robust backend systems, and data-driven solutions.">
-<meta property="og:image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
+<meta property="og:image" content="https://ahmad-dev-two.vercel.app/og-image.png">
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:url" content="https://ahmad-dev-two.vercel.app/">
 <meta property="twitter:title" content="Ahmad Fahim | AI Engineer &amp; Python Developer">
 <meta property="twitter:description" content="Portfolio of Ahmad Fahim, an AI Engineer and Python Developer specializing in Machine Learning, robust backend systems, and data-driven solutions.">
-<meta property="twitter:image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
+<meta property="twitter:image" content="https://ahmad-dev-two.vercel.app/og-image.png">
 <link rel="canonical" href="https://ahmad-dev-two.vercel.app/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css">
 <!-- Vercel Web Analytics -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -30,11 +33,14 @@
 <!-- Fonts, exactly as the template: Inter Tight / Inter / IBM Plex Mono -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<!-- Fonts: non-render-blocking swap (the boot screen covers the swap) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"></noscript>
 <!-- Theme before first paint (no flash): the visitor's last choice, else the OS setting -->
 <script>try{var t=localStorage.getItem('theme');t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#0F2C23'}catch(e){document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <!-- The painted wall behind everything (crossfades per section in dark mode) -->
 <div class="wall" aria-hidden="true">
   <i data-paint="pine"></i><i data-paint="sea"></i><i data-paint="blue"></i><i data-paint="olive"></i><i data-paint="ember"></i>
@@ -45,18 +51,18 @@
 
 <header>
   <a class="eb" id="brand" href="#s01" style="text-decoration:none">AF</a><i id="prog"></i>
-  <nav id="nav" aria-label="Sections"><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#roles">Roles</a><a href="projects.html">Archive</a><a href="#articles">Articles</a><a href="#signoff">Contact</a></nav>
+  <nav id="nav" aria-label="Sections"><a href="/#about">About</a><a href="/projects.html">Work</a><a href="/#skills">Skills</a><a href="/blog.html">Articles</a><a href="/#contact">Contact</a></nav>
   <div class="row">
     <button id="motion" class="sw" type="button" aria-pressed="true" title="Motion"><i aria-hidden="true"></i><span>Motion</span></button>
     <button id="sound" class="sw" type="button" aria-pressed="false" title="Sound"><i aria-hidden="true"></i><span>Sound</span></button>
-    <a class="btn go" href="#signoff"><span class="h-long">Issue No. 02 · </span><span>Portfolio 2026</span></a>
+    <a class="btn go" href="#contact"><span>Portfolio 2026</span></a>
     <button id="menu" class="m-only" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
   <!-- the light switch: a pull cord hanging from the header -->
   <button id="cord" class="cord" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Pull for the lights"><span class="cord-chain"></span><span class="cord-knob"></span></button>
 </header>
 
-<main>
+<main id="main">
   <!-- SHEET 01 · hero: name, pitch, portrait with its reveal lens -->
   <section id="s01" class="sheet" aria-label="Introduction">
     <div class="hero-l">
@@ -64,14 +70,14 @@
       <h1 data-split>AHMAD<br>FAHIM</h1>
       <p class="tag"><b>Intelligent systems, built to be relied on.</b> Machine learning, robust backends and data-driven solutions — with the work open for you to check.</p>
       <ul class="proof">
-        <li><a href="#skills"><b>6</b> domains of expertise</a></li>
-        <li><a href="#articles"><b>8</b> tools in the kit</a></li>
-        <li><a href="#work"><b>2</b> live archives</a></li>
+        <li><a href="#work"><b>5</b> projects in the archive</a></li>
+        <li><a href="#articles"><b>17</b> articles written</a></li>
+        <li><a href="#skills"><b>15</b> tools in the kit</a></li>
       </ul>
     </div>
     <!-- portrait with a reveal lens: hover shows the toolkit -->
-    <figure class="portrait reveal" id="reveal">
-      <img class="rv-photo" src="AA.jpg" width="896" height="1200" alt="Ahmad Fahim" fetchpriority="high" decoding="async">
+    <figure class="portrait reveal" id="reveal" tabindex="0" aria-label="Portrait of Ahmad Fahim — press Enter to reveal the toolkit behind it">
+      <picture><source srcset="AA.webp" type="image/webp"><img class="rv-photo" src="AA.jpg" width="896" height="1200" alt="Ahmad Fahim" fetchpriority="high" decoding="async"></picture>
       <div class="rv-stack" aria-hidden="true">
         <span class="chip" style="left:18%;top:22%">Python</span>
         <span class="chip" style="left:55%;top:12%">NumPy</span>
@@ -84,7 +90,7 @@
         <span class="chip" style="left:40%;top:86%">Jupyter</span>
       </div>
       <div class="rv-lens" aria-hidden="true"><span>stack</span></div>
-      <figcaption class="note note-sm rv-hint">Hover to see my toolkit</figcaption>
+      <figcaption class="note note-sm rv-hint">Hover, tap or press Enter to see my toolkit</figcaption>
     </figure>
     <div class="hero-r">
       <p class="mut"><b>One archive, two sections.</b> Projects and articles, collected in <a href="#work">machine learning and backend systems</a>, from NumPy notebooks to Django APIs. Continuously learning, modern stacks, real problems.</p>
@@ -97,7 +103,7 @@
   <section id="about" class="sheet" aria-labelledby="ab-h">
     <div class="ab-in">
       <div class="ab-head"><h2 id="ab-h">What I do</h2>
-        <ol class="ab-path"><li><b>Python foundations</b>Scripting &amp; automation</li><li><b>AI &amp; Machine Learning</b>Data science</li><li><b>Your project</b>2026</li></ol></div>
+        <ol class="ab-path"><li><b>Python foundations</b>Scripting &amp; automation</li><li><b>AI &amp; Machine Learning</b>Data science</li><li><b>Your project</b><a href="#contact">Let&#8217;s talk &#8594;</a></li></ol></div>
       <p id="ab-say" data-split-say>I turn complex data into working, intelligent software.</p>
       <ul id="ab-areas" class="ab-areas">
         <li><svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M8 50V26l24-14 24 14v24"/><circle cx="32" cy="6" r="4"/></svg>
@@ -126,16 +132,18 @@
         <div class="hud-top">
           <div class="hud-title">
             <span class="eb">Selected work · <span id="ch-count">01 / 03</span></span>
-            <h3 id="ch-name" class="rl">Project</h3>
-            <p id="ch-sub"></p>
+            <h3 id="ch-name" class="rl">PDFsage — Ask Questions From Your Documents</h3>
+            <p id="ch-sub">AI-powered document intelligence platform: upload PDFs and query them through natural-language conversations. Retrieval-Augmented Generation (RAG), semantic search and LLMs return accurate, context-aware answers, summaries and insights.</p>
           </div>
           <div class="hud-side"><span class="note note-sm hud-hint">Keep scrolling</span><div class="dots" id="ch-dots" role="group" aria-label="Projects"></div></div>
         </div>
         <ol class="ch-stages" id="ch-stages" aria-label="Steps"></ol>
         <div class="hud-bottom">
-          <p class="note ch-note" id="ch-note"></p>
+          <p class="note ch-note" id="ch-note">Python · RAG · LangChain · FastAPI · 2026</p>
           <div class="row hud-ctl">
             <button type="button" class="go" id="ch-open">View full archive</button>
+            <a class="btn" id="ch-gh" hidden target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn go" id="ch-demo" hidden target="_blank" rel="noopener">Live demo ↗</a>
             <button type="button" id="ch-prev" aria-label="Previous project">←</button><button type="button" id="ch-next" aria-label="Next project">→</button>
           </div>
         </div>
@@ -144,18 +152,22 @@
     </div>
   </section>
 
-  <!-- MORE PROJECTS · the full archive in a list (filled from /api) -->
+  <!-- MORE PROJECTS · the full archive list (baked from /data/projects.json; JS refreshes it) -->
   <section id="more" class="sheet" aria-labelledby="mp-h">
     <div class="sh"><h2 id="mp-h">More projects</h2><span class="eb">From the archive</span></div>
     <ul class="more" id="more-list">
-      <li data-pp="0"><div class="more-row"><a class="more-n" href="projects.html"><span>Intelligent Solutions</span></a><div class="more-w">Machine learning models and data-driven applications that automate complex tasks.<small>AI / Machine learning</small></div><div class="more-m">ML · Data<br><i>→</i></div></div></li>
-      <li data-pp="1"><div class="more-row"><a class="more-n" href="projects.html"><span>Backend Systems</span></a><div class="more-w">Scalable architectures and robust APIs built for performance and reliability.<small>Python / Backend</small></div><div class="more-m">APIs · Scale<br><i>→</i></div></div></li>
-      <li data-pp="2"><div class="more-row"><a class="more-n" href="projects.html"><span>Data Analysis</span></a><div class="more-w">Complex datasets translated into actionable insights and professional visualization.<small>NumPy · Pandas</small></div><div class="more-m">Insight<br><i>→</i></div></div></li>
+      <li data-pp="0" data-cat="ml"><div class="more-row"><a class="more-n" href="projects.html#p-pdfsage"><span>PDFsage — Ask Questions From Your Documents</span></a><div class="more-w">AI-powered document intelligence platform: upload PDFs and query them through natural-language conversations. Retrieval-Augmented Generation (RAG), semantic search and LLMs return accurate, context-aware answers, summaries and insights.<small>Python · RAG · LangChain · 2026</small></div><div class="more-m">ML<br><i>→</i></div></div></li>
+      <li data-pp="1" data-cat="ml"><div class="more-row"><a class="more-n" href="projects.html#p-articlelab"><span>ArticleLab — Multi-Agent Article Writing System</span></a><div class="more-w">Multi-agent system that automates the complete article workflow — research, planning, writing, editing, fact-checking and SEO — producing publication-ready articles with minimal human intervention.<small>Python · RAG · LangChain · 2026</small></div><div class="more-m">ML<br><i>→</i></div></div></li>
+      <li data-pp="2" data-cat="ml"><div class="more-row"><a class="more-n" href="projects.html#p-clipforge"><span>ClipForge AI — Social Media Automation Engine</span></a><div class="more-w">AI content automation pipeline that tracks top creators, detects high-performing moments, generates optimized short-form clips, and auto-publishes to YouTube Shorts, TikTok and Instagram Reels.<small>Python · Flask · JavaScript · 2026</small></div><div class="more-m">ML<br><i>→</i></div></div></li>
+      <li data-pp="3" data-cat="backend"><div class="more-row"><a class="more-n" href="projects.html#p-keychain"><span>KeyChain — Password Manager Web App</span></a><div class="more-w">Secure local password manager built with Python and Flask: master-password authentication, PBKDF2 key derivation and Fernet (AES) encryption, with full management of stored credentials.<small>Python · Flask · JavaScript · 2026</small></div><div class="more-m">API<br><i>→</i></div></div></li>
+      <li data-pp="4" data-cat="backend"><div class="more-row"><a class="more-n" href="projects.html#p-youtube-downloader"><span>YouTube Playlist Downloader</span></a><div class="more-w">Web application for downloading complete YouTube playlists or individual videos in 480p–1080p, with selectable quality and real-time download progress, built on a Flask backend.<small>Python · Flask · JavaScript · 2026</small></div><div class="more-m">API<br><i>→</i></div></div></li>
     </ul>
     <div class="pp" aria-hidden="true"><div class="pp-card"><div class="pp-win"><div class="pp-strip">
-      <div class="pp-f"><div class="pp-v"><img src="AA.jpg" alt="" loading="lazy" decoding="async"></div><div class="pp-num"><b>ML</b>machine learning</div></div>
-      <div class="pp-f"><div class="pp-v"><img src="AA.jpg" alt="" loading="lazy" decoding="async"></div><div class="pp-num"><b>API</b>backend systems</div></div>
-      <div class="pp-f"><div class="pp-v"><img src="AA.jpg" alt="" loading="lazy" decoding="async"></div><div class="pp-num"><b>Data</b>analysis</div></div>
+      <div class="pp-f"><div class="pp-v"><img src="/images/projects/pdfsage.webp" data-cat="ml" alt="" loading="lazy" decoding="async"></div><div class="pp-num"><b>ML</b>machine learning</div></div>
+      <div class="pp-f"><div class="pp-v"><img src="/images/projects/articlelab.webp" data-cat="ml" alt="" loading="lazy" decoding="async"></div><div class="pp-num"><b>ML</b>machine learning</div></div>
+      <div class="pp-f"><div class="pp-v"><img src="/images/projects/clipforge.webp" data-cat="ml" alt="" loading="lazy" decoding="async"></div><div class="pp-num"><b>ML</b>machine learning</div></div>
+      <div class="pp-f"><div class="pp-v"><img src="/images/projects/keychain.webp" data-cat="backend" alt="" loading="lazy" decoding="async"></div><div class="pp-num"><b>API</b>backend systems</div></div>
+      <div class="pp-f"><div class="pp-v"><img src="/images/projects/youtube-downloader.webp" data-cat="backend" alt="" loading="lazy" decoding="async"></div><div class="pp-num"><b>API</b>backend systems</div></div>
     </div></div></div></div>
   </section>
 
@@ -181,12 +193,14 @@
       <div class="sf-page">
         <div class="hf-top"><svg class="hf-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.4 7.4-8 9-4.6-1.6-8-4-8-9V7z" fill="#ff5a1f" opacity=".9"/><path d="M8.5 12.5l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2"/></svg><b>The Blog</b><span class="hf-search">Search articles…</span></div>
         <div class="hf-profile"><span class="hf-av">AF</span><div><b>Ahmad Fahim</b><span>AI Engineer &amp; Python Developer</span></div></div>
-        <div class="hf-tabs"><span>Articles <i id="art-count">2</i></span></div>
+        <div class="hf-tabs"><span>Articles <i id="art-count">17</i></span></div>
         <ul class="hf-grid" id="articles-grid">
           <li class="hf-card art k-tts"><div class="hf-prev"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8h24l8 8v40H16z" stroke-linejoin="round"/><path d="M24 26h16M24 34h16M24 42h10"/></svg></div>
-          <div class="hf-body"><span class="hf-date">FEBRUARY 16, 2026</span><a class="hf-id" href="blog.html">Insights into AI Evolution</a><p>Exploring the intersection of modern machine learning and efficient software engineering practices.</p><a class="btn" href="blog.html" style="justify-self:start;min-height:34px;font-size:13px">Continue reading</a></div></li>
-          <li class="hf-card art k-ser"><div class="hf-prev"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 54V26l12-8 12 8v28"/><path d="M28 54V38h8v16"/></svg></div>
-          <div class="hf-body"><span class="hf-date">JANUARY 13, 2026</span><a class="hf-id" href="blog.html">The Python Advantage</a><p>Why Python remains the gold standard for AI development and data science in today's landscape.</p><a class="btn" href="blog.html" style="justify-self:start;min-height:34px;font-size:13px">Continue reading</a></div></li>
+          <div class="hf-body"><span class="hf-date">AUGUST 19, 2026</span><a class="hf-id" href="blog/the-open-source-ai-landscape.html">The Open Source AI Landscape</a><p>Open Source AI, Local AI &amp; the Hardware Ceiling — Explained LOCAL · AI / FIELD REPORT Landscape Frontier Local AI Hardware Optimiz…</p><a class="btn" href="blog/the-open-source-ai-landscape.html" style="justify-self:start;min-height:34px;font-size:13px">Continue reading</a></div></li>
+          <li class="hf-card art k-tts"><div class="hf-prev"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8h24l8 8v40H16z" stroke-linejoin="round"/><path d="M24 26h16M24 34h16M24 42h10"/></svg></div>
+          <div class="hf-body"><span class="hf-date">JUNE 15, 2026</span><a class="hf-id" href="blog/the-2026-ai-supercycle-which-flagship-llm-actually.html">The 2026 AI Supercycle: Which Flagship LLM Actually Deserves Your API Key?</a><p>The 2026 AI Supercycle: Which Flagship LLM Actually Deserves Your API Key? AI Systems Review The 2026 AI Supercycle: Which Flagshi…</p><a class="btn" href="blog/the-2026-ai-supercycle-which-flagship-llm-actually.html" style="justify-self:start;min-height:34px;font-size:13px">Continue reading</a></div></li>
+          <li class="hf-card art k-tts"><div class="hf-prev"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8h24l8 8v40H16z" stroke-linejoin="round"/><path d="M24 26h16M24 34h16M24 42h10"/></svg></div>
+          <div class="hf-body"><span class="hf-date">MAY 22, 2026</span><a class="hf-id" href="blog/ai-agents-become-the-new-race.html">AI Agents Become the New Race</a><p>AI Agents Become the New Race Technology / Artificial Intelligence AI Agents Become the New Race May 22, 2026 - AUTHOR: AHMAD FAHI…</p><a class="btn" href="blog/ai-agents-become-the-new-race.html" style="justify-self:start;min-height:34px;font-size:13px">Continue reading</a></div></li>
           <li class="hf-card art k-ocr"><div class="hf-prev"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="32" cy="32" r="20"/><path d="M20 26h24M20 34h16M20 42h12"/></svg></div>
           <div class="hf-body"><span class="hf-date">BLOG ARCHIVE</span><a class="hf-id" href="blog.html">Read all articles</a><p>Every article, one page — open the full archive.</p><a class="btn" href="blog.html" style="justify-self:start;min-height:34px;font-size:13px">Open the blog</a></div></li>
         </ul>
@@ -231,61 +245,61 @@
       <li class="badge" style="--tilt:-1.2deg;--bc:#c2410c"><div class="bd-drop">
         <span class="bd-strap"></span><span class="bd-clip"></span>
         <div class="bd-card">
-          <button class="bd-face bd-front" type="button">
+          <button class="bd-face bd-front" type="button" aria-pressed="false">
             <div class="bd-art"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="r-draw" pathLength="1" d="M20 80V40l40-22 40 22v40"/><circle class="r-pop" cx="60" cy="14" r="7"/><path class="r-flow" d="M34 96h52"/></svg></div>
             <span class="bd-no">01 · CORE CRAFT</span><strong>AI Engineer</strong>
             <p class="bd-line">Predictive models and neural networks, trained and served.</p>
             <span class="bd-turn">Turn over <i>↻</i></span>
           </button>
-          <div class="bd-face bd-back"><b>Proof</b><ul><li>Predictive modeling across the archive</li><li>Algorithmic problem solving</li></ul><button class="bd-turn" type="button">↩ Back</button></div>
+          <div class="bd-face bd-back"><b>Proof</b><ul><li><a href="projects.html#p-pdfsage">Predictive modeling across the archive · PDFsage</a></li><li><a href="projects.html#p-articlelab">Algorithmic problem solving · ArticleLab</a></li></ul><button class="bd-turn" type="button">↩ Back</button></div>
         </div>
       </div></li>
       <li class="badge" style="--tilt:1deg;--bc:#3b6fd6"><div class="bd-drop">
         <span class="bd-strap"></span><span class="bd-clip"></span>
         <div class="bd-card">
-          <button class="bd-face bd-front" type="button">
+          <button class="bd-face bd-front" type="button" aria-pressed="false">
             <div class="bd-art"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="r-wave" d="M28 60q8-16 16 0t16 0 16 0 16 0"/><circle class="r-pop" cx="92" cy="60" r="6"/><path class="r-draw" pathLength="1" d="M24 88h72"/></svg></div>
             <span class="bd-no">02</span><strong>ML Developer</strong>
             <p class="bd-line">Features in, forecasts out — measured, not guessed.</p>
             <span class="bd-turn">Turn over <i>↻</i></span>
           </button>
-          <div class="bd-face bd-back"><b>Proof</b><ul><li>Data-driven applications</li><li>Model evaluation and tuning</li></ul><button class="bd-turn" type="button">↩ Back</button></div>
+          <div class="bd-face bd-back"><b>Proof</b><ul><li><a href="projects.html#p-clipforge">Data-driven applications · ClipForge</a></li><li><a href="projects.html#p-pdfsage">Model evaluation and tuning · PDFsage</a></li></ul><button class="bd-turn" type="button">↩ Back</button></div>
         </div>
       </div></li>
       <li class="badge" style="--tilt:-.8deg;--bc:#2a9d5c"><div class="bd-drop">
         <span class="bd-strap"></span><span class="bd-clip"></span>
         <div class="bd-card">
-          <button class="bd-face bd-front" type="button">
+          <button class="bd-face bd-front" type="button" aria-pressed="false">
             <div class="bd-art"><svg viewBox="0 0 120 120" aria-hidden="true"><rect class="r-bar" x="24" y="70" width="14" height="26" rx="3"/><rect class="r-bar" x="44" y="52" width="14" height="44" rx="3"/><rect class="r-bar" x="64" y="60" width="14" height="36" rx="3"/><rect class="r-bar" x="84" y="40" width="14" height="56" rx="3"/></svg></div>
             <span class="bd-no">03</span><strong>Python Expert</strong>
             <p class="bd-line">Core programming, scripting and automation — the backbone.</p>
             <span class="bd-turn">Turn over <i>↻</i></span>
           </button>
-          <div class="bd-face bd-back"><b>Proof</b><ul><li>The backbone of every project</li><li>Modern stacks, clean code</li></ul><button class="bd-turn" type="button">↩ Back</button></div>
+          <div class="bd-face bd-back"><b>Proof</b><ul><li><a href="projects.html#p-keychain">The backbone of every project · KeyChain</a></li><li><a href="projects.html#p-youtube-downloader">Modern stacks, clean code · YouTube Downloader</a></li></ul><button class="bd-turn" type="button">↩ Back</button></div>
         </div>
       </div></li>
       <li class="badge" style="--tilt:1.2deg;--bc:#7a3fd6"><div class="bd-drop">
         <span class="bd-strap"></span><span class="bd-clip"></span>
         <div class="bd-card">
-          <button class="bd-face bd-front" type="button">
+          <button class="bd-face bd-front" type="button" aria-pressed="false">
             <div class="bd-art"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="r-pop" cx="36" cy="46" r="10"/><circle class="r-pop" cx="84" cy="46" r="10"/><path class="r-flow" d="M40 84q20 18 40 0"/></svg></div>
             <span class="bd-no">04</span><strong>Backend Developer</strong>
             <p class="bd-line">Robust APIs and server-side logic, Flask to Django.</p>
             <span class="bd-turn">Turn over <i>↻</i></span>
           </button>
-          <div class="bd-face bd-back"><b>Proof</b><ul><li>Scalable architectures</li><li>REST patterns, MySQL and SQLite</li></ul><button class="bd-turn" type="button">↩ Back</button></div>
+          <div class="bd-face bd-back"><b>Proof</b><ul><li><a href="projects.html#p-articlelab">Scalable architectures · ArticleLab</a></li><li><a href="projects.html#p-keychain">REST patterns, MySQL and SQLite · KeyChain</a></li></ul><button class="bd-turn" type="button">↩ Back</button></div>
         </div>
       </div></li>
       <li class="badge" style="--tilt:-1deg;--bc:#d69a2a"><div class="bd-drop">
         <span class="bd-strap"></span><span class="bd-clip"></span>
         <div class="bd-card">
-          <button class="bd-face bd-front" type="button">
+          <button class="bd-face bd-front" type="button" aria-pressed="false">
             <div class="bd-art"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="r-draw" pathLength="1" d="M24 88c14-24 22 10 34-6s18-12 24 4"/><circle class="r-pop" cx="94" cy="34" r="7"/></svg></div>
             <span class="bd-no">05</span><strong>Data Analyst</strong>
             <p class="bd-line">Complex datasets into decisions you can defend.</p>
             <span class="bd-turn">Turn over <i>↻</i></span>
           </button>
-          <div class="bd-face bd-back"><b>Proof</b><ul><li>NumPy and Pandas pipelines</li><li>Professional visualization</li></ul><button class="bd-turn" type="button">↩ Back</button></div>
+          <div class="bd-face bd-back"><b>Proof</b><ul><li><a href="projects.html#p-pdfsage">NumPy and Pandas pipelines · PDFsage</a></li><li><a href="projects.html#p-clipforge">Professional visualization · ClipForge</a></li></ul><button class="bd-turn" type="button">↩ Back</button></div>
         </div>
       </div></li>
     </ul>
@@ -297,17 +311,17 @@
     <div class="binder">
       <span class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
       <ol>
-        <li><span class="when">2026</span><div><b>Projects</b><span class="rev">Vol. VIII</span><p>Machine learning models and backend systems — the full archive.</p></div><a class="btn" href="projects.html">Open</a></li>
-        <li><span class="when">2026</span><div><b>Articles</b><span class="rev">Vol. VIII</span><p>Notes on AI evolution and the Python advantage.</p></div><a class="btn" href="blog.html">Read</a></li>
-        <li><span class="when">2026</span><div><b>Skills</b><span class="rev">No. 02</span><p>Six domains, from neural networks to databases.</p></div><a class="btn" href="#skills">See</a></li>
-        <li><span class="when">2026</span><div><b>Contact</b><span class="rev">Open</span><p>Inquiries, collaborations, general questions.</p></div><a class="btn" href="#signoff">Write</a></li>
+        <li><span class="when">2026</span><div><b>Projects</b><p>Machine learning models and backend systems — the full archive.</p></div><a class="btn" href="projects.html">Open</a></li>
+        <li><span class="when">2026</span><div><b>Articles</b><p>Notes on AI evolution and the Python advantage.</p></div><a class="btn" href="blog.html">Read</a></li>
+        <li><span class="when">2026</span><div><b>Skills</b><p>Fifteen tools, from neural networks to databases.</p></div><a class="btn" href="#skills">See</a></li>
+        <li><span class="when">2026</span><div><b>Contact</b><p>Inquiries, collaborations, general questions.</p></div><a class="btn" href="#contact">Write</a></li>
       </ol>
     </div>
   </section>
 
   <!-- SHEET 07 · the toolkit — visionOS-style window of round coins -->
   <section id="certs" class="sheet" aria-labelledby="c-h">
-    <div class="sh"><h2 id="c-h">The toolkit</h2><span class="eb">Tap one to turn it over</span></div>
+    <div class="sh"><h2 id="c-h">The toolkit</h2><span class="eb">Tap one to turn it over · the core six of 15</span></div>
     <div class="certs-env">
       <div class="vwin">
         <div class="seg vseg" id="cert-filter" role="group" aria-label="Filter tools by kind"><i class="seg-thumb" aria-hidden="true"></i>
@@ -317,27 +331,27 @@
           <button type="button" data-f="api" aria-pressed="false">APIs <span>2</span></button>
         </div>
         <ul class="certgrid">
-          <li class="cert" data-issuer="code"><button class="cert-icon" type="button" aria-label="Git"><span class="cert-coin">
+          <li class="cert" data-issuer="code"><button class="cert-icon" type="button" aria-label="Git: version control for every project — commits, branches, PRs" aria-pressed="false"><span class="cert-coin">
             <span class="cert-face front"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#f05033"/><path d="M24 14v20M17 20h14" stroke="#fff" stroke-width="4"/></svg></span>
             <span class="cert-face back">Version control for every project — commits, branches, PRs.</span></span></button>
             <span class="cert-t">Git</span><span class="cert-m">VERSION CONTROL</span></li>
-          <li class="cert" data-issuer="code"><button class="cert-icon" type="button" aria-label="Jupyter"><span class="cert-coin">
+          <li class="cert" data-issuer="code"><button class="cert-icon" type="button" aria-label="Jupyter: notebooks where the models are prototyped and evaluated" aria-pressed="false"><span class="cert-coin">
             <span class="cert-face front"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="28" rx="5" fill="#f7931e"/><path d="M12 16h16M12 24h24" stroke="#fff" stroke-width="3"/></svg></span>
             <span class="cert-face back">Notebooks where the models are prototyped and evaluated.</span></span></button>
             <span class="cert-t">Jupyter</span><span class="cert-m">NOTEBOOKS</span></li>
-          <li class="cert" data-issuer="data"><button class="cert-icon" type="button" aria-label="NumPy"><span class="cert-coin">
+          <li class="cert" data-issuer="data"><button class="cert-icon" type="button" aria-label="NumPy: numerical computing under every analysis in the archive" aria-pressed="false"><span class="cert-coin">
             <span class="cert-face front"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 34L24 12l14 22" fill="none" stroke="#4dabf7" stroke-width="5"/></svg></span>
             <span class="cert-face back">Numerical computing under every analysis in the archive.</span></span></button>
             <span class="cert-t">NumPy</span><span class="cert-m">NUMERICAL</span></li>
-          <li class="cert" data-issuer="data"><button class="cert-icon" type="button" aria-label="Pandas"><span class="cert-coin">
+          <li class="cert" data-issuer="data"><button class="cert-icon" type="button" aria-label="Pandas: DataFrames that turn raw files into defensible tables" aria-pressed="false"><span class="cert-coin">
             <span class="cert-face front"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="28" height="28" rx="4" fill="#150458"/><path d="M18 24h12M24 18v12" stroke="#fff" stroke-width="3"/></svg></span>
             <span class="cert-face back">DataFrames that turn raw files into defensible tables.</span></span></button>
             <span class="cert-t">Pandas</span><span class="cert-m">DATAFRAMES</span></li>
-          <li class="cert" data-issuer="api"><button class="cert-icon" type="button" aria-label="Flask"><span class="cert-coin">
+          <li class="cert" data-issuer="api"><button class="cert-icon" type="button" aria-label="Flask: lightweight APIs — from notebook prototype to service" aria-pressed="false"><span class="cert-coin">
             <span class="cert-face front"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8h20l6 16-16 16L8 24z" fill="#000" opacity=".85"/></svg></span>
             <span class="cert-face back">Lightweight APIs — from notebook prototype to service.</span></span></button>
             <span class="cert-t">Flask</span><span class="cert-m">MICRO API</span></li>
-          <li class="cert" data-issuer="api"><button class="cert-icon" type="button" aria-label="Django"><span class="cert-coin">
+          <li class="cert" data-issuer="api"><button class="cert-icon" type="button" aria-label="Django: the batteries-included framework behind robust backends" aria-pressed="false"><span class="cert-coin">
             <span class="cert-face front"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#0c4b33"/><path d="M19 30V17M29 30V17" stroke="#44b78b" stroke-width="4"/></svg></span>
             <span class="cert-face back">The batteries-included framework behind robust backends.</span></span></button>
             <span class="cert-t">Django</span><span class="cert-m">FRAMEWORK</span></li>
@@ -347,12 +361,14 @@
   </section>
 
   <!-- CONNECT · QR card, socials, and the demo form -->
-  <section id="cv" class="sheet" aria-labelledby="cv-h">
+  <section id="contact" class="sheet" aria-labelledby="cv-h">
     <div class="sh"><h2 id="cv-h">Get in touch</h2><span class="eb">Scan or write</span></div>
     <div class="cvgrid">
       <div class="qrcard pinned" id="qrcard">
         <span class="note note-sm qr-note" style="--note:#FFE27A;--tilt:6deg">Scan to connect</span>
-        <div class="qr" id="qr" role="img" aria-label="QR code linking to my LinkedIn profile"></div>
+        <a class="qr-link" href="https://linkedin.com/in/ahmad-fahim-594188350" target="_blank" rel="noopener" aria-label="Scan to connect — opens my LinkedIn profile">
+        <img class="qr-img" src="images/qr-linkedin.svg" alt="QR code linking to Ahmad Fahim's LinkedIn profile" width="600" height="600" loading="lazy" decoding="async">
+      </a>
         <span class="eb">LinkedIn · ahmad-fahim</span>
       </div>
       <div class="cvside">
@@ -362,12 +378,13 @@
           <a class="btn" href="https://github.com/Ahmad-fahim-dev" target="_blank" rel="noopener">GitHub ↗</a>
           <a class="btn" href="https://x.com/AhmadFahim64754" target="_blank" rel="noopener">X ↗</a>
         </div>
-        <form class="cform" id="contact-form" aria-label="Contact form (demo)">
-          <div class="fg"><label for="sender-name">Sender name</label><input type="text" id="sender-name" placeholder="Jane Doe"></div>
-          <div class="fg"><label for="sender-email">Electronic mail</label><input type="email" id="sender-email" placeholder="jane@example.com"></div>
-          <div class="fg"><label for="sender-message">Message content</label><textarea id="sender-message" rows="4" placeholder="Your message here…"></textarea></div>
-          <button type="submit" class="btn go">Send dispatch</button>
-          <p class="demo-note" id="form-note">* NOTE: THIS FORM IS FOR VISUAL DEMONSTRATION ONLY.</p>
+        <form class="cform" id="contact-form" aria-label="Contact form" novalidate>
+          <div class="fg"><label for="sender-name">Name</label><input type="text" id="sender-name" name="name" placeholder="Jane Doe" required autocomplete="name"></div>
+          <div class="fg"><label for="sender-email">Email</label><input type="email" id="sender-email" name="email" placeholder="jane@example.com" required autocomplete="email"></div>
+          <div class="fg"><label for="sender-message">Message</label><textarea id="sender-message" name="message" rows="4" placeholder="Your message here…" required></textarea></div>
+          <span class="hp"><label for="form-gotcha">Leave this field empty</label><input type="text" id="form-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></span>
+          <button type="submit" class="btn go" id="form-submit">Send message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
@@ -378,7 +395,7 @@
     <div class="so-stage">
       <img class="so-photo" src="AA.jpg" width="896" height="1200" alt="" loading="lazy" decoding="async">
       <h2 id="s-h" class="so-big"><span>Let's talk</span></h2>
-      <div class="so-mask" aria-hidden="true" style="--pm:url(AA.jpg)"><div class="so-big"><span>Let's talk</span></div></div>
+      <div class="so-mask" aria-hidden="true" style="--pm:url(/AA.webp)"><div class="so-big"><span>Let's talk</span></div></div>
     </div>
     <div class="so-r">
       <div class="so-sign"><svg class="sig" viewBox="0 0 200 50" aria-hidden="true"><path pathLength="1" d="M8 34c14-22 22 14 34-4s16-16 22 2 12 10 22-6 14-10 20 4 14 8 24-6 18-4 30 6"/></svg><p>Tell me the problem you want solved. I'll reply with how I'd start.</p></div>
@@ -394,66 +411,12 @@
   </section>
 </main>
 
-<footer><span>© 1925–2026 Ahmad Fahim</span><span>Printed in global network · <a href="projects.html">Archive</a> · <a href="blog.html">Articles</a> · Vol. VIII</span><a href="#s01">Back to the top ↑</a></footer>
+<footer><span>© 2026 Ahmad Fahim</span><span><a href="projects.html">Archive</a> · <a href="blog.html">Articles</a></span><a href="#s01">Back to the top ↑</a></footer>
 <noscript><p style="padding:24px">This page works without JavaScript too — every section is readable.</p></noscript>
 
-<!-- Chapters for the cinematic stage (from the current homepage's two project
-     blocks plus the data-analysis craft); the live list below is fetched by JS. -->
-<script>
-window.CHAPTERS = [
-  { name:'Intelligent Solutions', kind:'AI / Machine learning', sub:'A curated collection of machine learning models and data-driven applications that automate complex tasks.',
-    color:'#ff5a1f', metric:'ML · Data-driven apps', stages:['Model','Train','Evaluate','Deploy'],
-    noteHead:'Data-driven, always.', note:'Predictive modeling and neural networks, with the analysis to defend each choice.',
-    cta:'View full archive', href:'projects.html', stageY:0 },
-  { name:'Backend Systems', kind:'Python / Backend', sub:'Scalable architectures and robust APIs built for performance and reliability across sectors.',
-    color:'#2a9d5c', metric:'APIs · Scale · Reliability', stages:['Design','Build','Test','Serve'],
-    noteHead:'Robust by default.', note:'Flask and Django, REST patterns, MySQL and SQLite under the same roof.',
-    cta:'Browse implementation details', href:'projects.html', stageY:0 },
-  { name:'Data Analysis', kind:'NumPy · Pandas', sub:'Complex datasets translated into actionable insights with professional visualization.',
-    color:'#3b6fd6', metric:'Insight · Visualization', stages:['Collect','Clean','Analyse','Present'],
-    noteHead:'Insight you can defend.', note:'From raw files to decisions, with the notebook to prove every step.',
-    cta:'View full archive', href:'projects.html', stageY:0 },
-];
-window.RUN = 612;
-</script>
-<script>
-/* LinkedIn QR, 33x33 modules, encoded row-wise */
-window.QRMATRIX = [
-'111111100101100000111101001111111',
-'100000100100000100101100001000001',
-'101110101111001110011100001011101',
-'101110101000100100110100001011101',
-'101110101101111111001101101011101',
-'100000101011101000110110001000001',
-'111111101010101010101010101111111',
-'000000001111001010011100000000000',
-'101111100111011001010010101111100',
-'011011001011010011110001001101101',
-'001001110100011111001010010010110',
-'111111000110110101101001100011100',
-'000001101100101110011111000011001',
-'011010000111100101100001111100011',
-'010100101011110111001100011001110',
-'101110000011001100100111111111100',
-'111100110100111101100010110110001',
-'000101001100100010111101001101101',
-'110001101101101110101100100110110',
-'100010010010011110011111010111110',
-'110101100101111000110101000011000',
-'110110001010001111001011111101001',
-'101011101011000001010010111001110',
-'100001010011100010011100100000110',
-'100100101110100001010001111110011',
-'000000001101000011111000100010101',
-'111111100010100101001011101010110',
-'100000101110111101110001100011101',
-'101110101100000010001110111111010',
-'101110101110100100100001110011001',
-'101110101010011110101010001101100',
-'100000100010011100000101001010100',
-'111111101011000101000010100101010',
-].map(r => [...r].map(Number));
-</script>
+<!-- Work slides come from /data/projects.json (the featured projects);
+     RUN is the scroll-run length of the cinematic stage, in svh units. -->
+<script>window.RUN = 612;</script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
