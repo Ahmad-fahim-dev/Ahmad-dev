@@ -8,34 +8,35 @@
 
     <!-- Primary Meta Tags -->
     <meta name="title" content="Work Archive — Ahmad Fahim">
-    <meta name="description"
-        content="Explore the portfolio and technical implementations of Ahmad Fahim, featuring Machine Learning models, robust backend APIs, and data science projects.">
-    <meta name="keywords"
-        content="Ahmad Fahim Projects, AI Portfolio, Machine Learning Projects, Python Backend Portfolio">
+    <meta name="description" content="Explore the portfolio and technical implementations of Ahmad Fahim, featuring Machine Learning models, robust backend APIs, and data science projects.">
     <meta name="author" content="Ahmad Fahim">
-    <meta name="theme-color" content="#f4f1ea">
+    <meta name="theme-color" content="#e8e2d7">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ahmad-dev-two.vercel.app/projects.html">
     <meta property="og:title" content="Work Archive — Ahmad Fahim">
-    <meta property="og:description"
-        content="Explore the portfolio and technical implementations of Ahmad Fahim, featuring Machine Learning models, robust backend APIs, and data science projects.">
-    <meta property="og:image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
+    <meta property="og:description" content="Explore the portfolio and technical implementations of Ahmad Fahim, featuring Machine Learning models, robust backend APIs, and data science projects.">
+    <meta property="og:image" content="https://ahmad-dev-two.vercel.app/og-image.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://ahmad-dev-two.vercel.app/projects.html">
     <meta property="twitter:title" content="Work Archive — Ahmad Fahim">
-    <meta property="twitter:description"
-        content="Explore the portfolio and technical implementations of Ahmad Fahim, featuring Machine Learning models, robust backend APIs, and data science projects.">
-    <meta property="twitter:image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
+    <meta property="twitter:description" content="Explore the portfolio and technical implementations of Ahmad Fahim, featuring Machine Learning models, robust backend APIs, and data science projects.">
+    <meta property="twitter:image" content="https://ahmad-dev-two.vercel.app/og-image.png">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://ahmad-dev-two.vercel.app/projects.html">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-    <link rel="stylesheet" href="style.css">
-    <script src="animations.js" defer></script>
+    <!-- Fonts: non-render-blocking swap -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/animations.js" defer></script>
     <!-- Vercel Web Analytics -->
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -44,19 +45,34 @@
 </head>
 
 <body>
-    <div class="page-wrapper">
+<script>
+/* Theme before first paint: the visitor's last choice, else the OS setting */
+(function () {
+    var dark = false;
+    try {
+        dark = localStorage.getItem('theme') === 'dark' ||
+            (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    } catch (e) { }
+    if (dark) document.body.classList.add('dark-mode');
+})();
+</script>
+<a class="skip" href="#main">Skip to content</a>
+
+    <div class="page-wrapper" id="main">
         <header>
-            <nav>
+            <nav aria-label="Primary">
                 <div class="nav-container">
                     <div class="nav-links">
-                        <a href="index.html">Cover</a>
-                        <a href="index.html#about">About</a>
-                        <a href="index.html#skills">Skills</a>
-                        <a href="projects.html" class="active">Work</a>
-                        <a href="blog.html">Articles</a>
-                        <a href="index.html#contact">Contact</a>
+                        <a href="/#about">About</a>
+                        <a href="/projects.html" class="active">Work</a>
+                        <a href="/#skills">Skills</a>
+                        <a href="/blog.html">Articles</a>
+                        <a href="/#contact">Contact</a>
                     </div>
-                    <button class="theme-toggle" id="theme-toggle">Dark Mode</button>
+                    <div class="nav-tools">
+                        <button class="theme-toggle" id="motion-toggle" type="button" aria-pressed="true">Motion: on</button>
+                        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+                    </div>
                 </div>
             </nav>
         </header>
@@ -70,7 +86,7 @@
 
         <div class="hr-double"></div>
 
-        <!-- Editorial ticker strip -->
+<!-- Editorial ticker strip -->
         <div class="ticker" aria-hidden="true">
             <div class="ticker-track">
                 <div class="ticker-half">
@@ -96,74 +112,107 @@
             </div>
         </div>
 
+
+        <!-- Project grid — baked from /data/projects.json (works without JS);
+             the chips below enhance it with filtering. -->
+        <div class="filter-chips" role="group" aria-label="Filter projects by discipline">
+            <button type="button" data-filter="all" class="active" aria-pressed="true">All</button>
+            <button type="button" data-filter="ml" aria-pressed="false">Machine Learning</button>
+            <button type="button" data-filter="backend" aria-pressed="false">Backend</button>
+            <button type="button" data-filter="data" aria-pressed="false">Data</button>
+        </div>
+        <p class="projects-count" id="projects-count" role="status" aria-live="polite">5 projects</p>
+
         <div id="projects-container" class="editorial-grid">
-            <div style="font-family: 'Special Elite';">Loading dispatch from server...</div>
+            <article class="editorial-block" id="p-pdfsage" data-cat="ml">
+                <img src="/images/projects/pdfsage.webp" data-cat="ml" alt="PDFsage document question-and-answer interface screenshot" width="1280" height="853" loading="lazy" decoding="async">
+                <div class="meta">Machine learning · Python · RAG · LangChain · FastAPI · 2026</div>
+                <h3>PDFsage — Ask Questions From Your Documents</h3>
+                <p>AI-powered document intelligence platform: upload PDFs and query them through natural-language conversations. Retrieval-Augmented Generation (RAG), semantic search and LLMs return accurate, context-aware answers, summaries and insights.</p>
+                <div class="card-links"><a href="https://github.com/Ahmad-fahim-dev/PDFsage-ask-from-your-uploads" target="_blank" rel="noopener noreferrer" class="read-more">SOURCE CODE &nearr;</a></div>
+            </article>
+            <article class="editorial-block" id="p-articlelab" data-cat="ml">
+                <img src="/images/projects/articlelab.webp" data-cat="ml" alt="ArticleLab multi-agent article generation dashboard screenshot" width="1280" height="853" loading="lazy" decoding="async">
+                <div class="meta">Machine learning · Python · RAG · LangChain · TypeScript · 2026</div>
+                <h3>ArticleLab — Multi-Agent Article Writing System</h3>
+                <p>Multi-agent system that automates the complete article workflow — research, planning, writing, editing, fact-checking and SEO — producing publication-ready articles with minimal human intervention.</p>
+                <div class="card-links"><a href="https://github.com/Ahmad-fahim-dev/ArticleLab-Multiagent-Article-writing-system" target="_blank" rel="noopener noreferrer" class="read-more">SOURCE CODE &nearr;</a></div>
+            </article>
+            <article class="editorial-block" id="p-clipforge" data-cat="ml">
+                <img src="/images/projects/clipforge.webp" data-cat="ml" alt="ClipForge AI social media automation dashboard screenshot" width="1280" height="853" loading="lazy" decoding="async">
+                <div class="meta">Machine learning · Python · Flask · JavaScript · React · 2026</div>
+                <h3>ClipForge AI — Social Media Automation Engine</h3>
+                <p>AI content automation pipeline that tracks top creators, detects high-performing moments, generates optimized short-form clips, and auto-publishes to YouTube Shorts, TikTok and Instagram Reels.</p>
+                <div class="card-links"><a href="https://github.com/Ahmad-fahim-dev/ClipForge-auto-social-engine" target="_blank" rel="noopener noreferrer" class="read-more">SOURCE CODE &nearr;</a></div>
+            </article>
+            <article class="editorial-block" id="p-keychain" data-cat="backend">
+                <img src="/images/projects/keychain.webp" data-cat="backend" alt="KeyChain password manager application interface screenshot" width="1280" height="706" loading="lazy" decoding="async">
+                <div class="meta">Backend · Python · Flask · JavaScript · React · 2026</div>
+                <h3>KeyChain — Password Manager Web App</h3>
+                <p>Secure local password manager built with Python and Flask: master-password authentication, PBKDF2 key derivation and Fernet (AES) encryption, with full management of stored credentials.</p>
+                <div class="card-links"><a href="https://github.com/Ahmad-fahim-dev/-Password-Manage" target="_blank" rel="noopener noreferrer" class="read-more">SOURCE CODE &nearr;</a></div>
+            </article>
+            <article class="editorial-block" id="p-youtube-downloader" data-cat="backend">
+                <img src="/images/projects/youtube-downloader.webp" data-cat="backend" alt="YouTube Playlist Downloader web application interface screenshot" width="1280" height="640" loading="lazy" decoding="async">
+                <div class="meta">Backend · Python · Flask · JavaScript · 2026</div>
+                <h3>YouTube Playlist Downloader</h3>
+                <p>Web application for downloading complete YouTube playlists or individual videos in 480p–1080p, with selectable quality and real-time download progress, built on a Flask backend.</p>
+                <div class="card-links"><a href="https://github.com/Ahmad-fahim-dev/Youtube_Playist_Dowloader" target="_blank" rel="noopener noreferrer" class="read-more">SOURCE CODE &nearr;</a></div>
+            </article>
         </div>
 
         <footer>
-            <div>&copy; 1925-2026 AHMAD FAHIM</div>
-            <div>PRINTED IN GLOBAL NETWORK</div>
-            <div>VOL. VIII</div>
+            <div>&copy; 2026 Ahmad Fahim</div>
+            <div><a href="/projects.html">Archive</a> &middot; <a href="/blog.html">Articles</a></div>
+            <div><a href="/">Back to the cover &uarr;</a></div>
         </footer>
     </div>
 
-    <script>
-        const API_URL = '/api';
-
-        async function fetchProjects() {
-            const container = document.getElementById('projects-container');
-            try {
-                const response = await fetch(`${API_URL}/projects`);
-
-                if (!response.ok) {
-                    const errorData = await response.json().catch(() => ({}));
-                    throw new Error(errorData.error || `Server error: ${response.status}`);
-                }
-
-                const projects = await response.json();
-
-                if (projects.length === 0) {
-                    container.innerHTML = '<div style="font-family: \'Special Elite\'; grid-column: span 2;">NO RECORDS FOUND IN ARCHIVE.</div>';
-                    return;
-                }
-
-                container.innerHTML = projects.map(project => `
-                    <div class="editorial-block">
-                        ${project.image ? `<img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ''}
-                        <div class="meta">${project.technologies ? project.technologies.join(' / ') : 'GENERAL'}</div>
-                        <h3>${project.title}</h3>
-                        <p>${project.description}</p>
-                        <div style="display: flex; gap: 15px;">
-                            ${project.githubLink ? `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="read-more">SOURCE CODE</a>` : ''}
-                            ${project.liveLink ? `<a href="${project.liveLink}" target="_blank" rel="noopener noreferrer" class="read-more">LIVE DEMO</a>` : ''}
-                        </div>
-                    </div>
-                `).join('');
-            } catch (error) {
-                console.error('Error fetching projects:', error);
-                container.innerHTML = `<div style="font-family: 'Special Elite'; grid-column: span 2; color: #d9534f;">⚠️ ERROR RETRIEVING ARCHIVE: ${error.message}</div>`;
-            }
-        }
-
-        fetchProjects();
-
-        // Theme Toggle Logic
-        const themeToggle = document.getElementById('theme-toggle');
-        const body = document.body;
-
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'dark') {
-            body.classList.add('dark-mode');
-            themeToggle.textContent = 'Light Mode';
-        }
-
-        themeToggle.addEventListener('click', () => {
-            body.classList.toggle('dark-mode');
-            const isDark = body.classList.contains('dark-mode');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            themeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+<script>
+/* Filter chips: progressive enhancement over the static grid */
+(function () {
+    var chips = document.querySelectorAll('.filter-chips button');
+    var cards = document.querySelectorAll('.editorial-grid .editorial-block');
+    var count = document.getElementById('projects-count');
+    if (!chips.length || !cards.length) return;
+    chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            chips.forEach(function (c) {
+                c.classList.toggle('active', c === chip);
+                c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+            });
+            var f = chip.getAttribute('data-filter');
+            var shown = 0;
+            cards.forEach(function (card) {
+                var match = f === 'all' || card.getAttribute('data-cat') === f;
+                card.hidden = !match;
+                if (match) shown++;
+            });
+            if (count) count.textContent = shown + (shown === 1 ? ' project' : ' projects');
         });
-    </script>
+    });
+})();
+</script>
+
+<script>
+/* Theme toggle (bound after DOM is parsed; class applied at body open) */
+(function () {
+    var themeBtn = document.getElementById('theme-toggle');
+    function syncBtn() {
+        var dark = document.body.classList.contains('dark-mode');
+        if (themeBtn) {
+            themeBtn.textContent = dark ? 'Light Mode' : 'Dark Mode';
+            themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+    }
+    syncBtn();
+    if (themeBtn) themeBtn.addEventListener('click', function () {
+        var dark = document.body.classList.toggle('dark-mode');
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) { }
+        syncBtn();
+    });
+})();
+</script>
 </body>
 
 </html>
