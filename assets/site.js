@@ -301,7 +301,7 @@ function smoothState(){
 }
 smoothState();
 new MutationObserver(smoothState).observe(document.documentElement, { attributes:true, attributeFilter:['class'] });
-$$('aref*="#"]').forEach(a => {
+$$('a[href*="#"]').forEach(a => {
   /* both "#id" and "/#id" forms glide smoothly when they stay on this page */
   const url = new URL(a.href, location.href);
   const id = url.hash;
