@@ -14,6 +14,37 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE    = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
 /* ------------------------------------------------------------
+   0b. SHARED HELPERS — timeout-guarded JSON fetch + HTML escaper
+   + global broken-image fallback (swaps a failed project image to
+   its on-brand category placeholder).                      */
+function fetchJSON(url, timeout = 6000){
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeout);
+  return fetch(url, { signal: ctl.signal })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status + ' for ' + url); return r.json(); })
+    .finally(() => clearTimeout(t));
+}
+function esc(s){
+  const d = document.createElement('div');
+  d.textContent = s == null ? '' : String(s);
+  return d.innerHTML;
+}
+const CAT_PLACEHOLDER = {
+  ml: '/images/projects/placeholder-ml.svg',
+  backend: '/images/projects/placeholder-api.svg',
+  data: '/images/projects/placeholder-data.svg',
+};
+addEventListener('error', e => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || img.dataset.fb) return;
+  const cat = img.dataset.cat || (img.closest ? (img.closest('[data-cat]') || {}).dataset?.cat : '');
+  img.dataset.fb = '1';
+  if (cat && CAT_PLACEHOLDER[cat]) img.src = CAT_PLACEHOLDER[cat];
+  else img.hidden = true;          /* non-project image: hide gracefully */
+}, true);
+
+
+/* ------------------------------------------------------------
    0. MOTION SWITCH — html.mo gates every animation on the page
    (the reference site's own "Motion" toggle). Persisted.      */
 const motionBtn = $('#motion');
@@ -270,14 +301,20 @@ function smoothState(){
 }
 smoothState();
 new MutationObserver(smoothState).observe(document.documentElement, { attributes:true, attributeFilter:['class'] });
-$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-  const id = a.getAttribute('href');
-  if (id.length < 2) return;
-  const el = $(id);
-  if (!el) return;
-  e.preventDefault();
-  Smooth.scrollTo(el.getBoundingClientRect().top + window.scrollY - 0, false);
-}));
+$$('aref*="#"]').forEach(a => {
+  /* both "#id" and "/#id" forms glide smoothly when they stay on this page */
+  const url = new URL(a.href, location.href);
+  const id = url.hash;
+  if (!id || id.length < 2) return;
+  const page = url.pathname.replace(/\/index\.html$/, '/');
+  if (page !== location.pathname.replace(/\/index\.html$/, '/')) return;
+  a.addEventListener('click', e => {
+    const el = $(id);
+    if (!el) return;
+    e.preventDefault();
+    Smooth.scrollTo(el.getBoundingClientRect().top + window.scrollY - 0, false);
+  });
+});
 
 /* ------------------------------------------------------------
    8. SCROLL PROGRESS BAR — #prog scaleX(0→1), updated on scroll
@@ -319,119 +356,203 @@ updProg();
 /* ------------------------------------------------------------
    10. MOBILE MENU (button #menu → header.open)               */
 const menuBtn = $('#menu');
-if (menuBtn) menuBtn.addEventListener('click', () => {
-  const open = $('header').classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', open);
-});
+(function menu(){
+  if (!menuBtn) return;
+  const headerEl = menuBtn.closest('header') || $('header');
+  function focusables(){ return $$('a, button', headerEl).filter(el => !el.disabled && el.offsetParent !== null); }
+  function setMenu(open){
+    headerEl.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    if (open){
+      const firstLink = $('nav a', headerEl);
+      if (firstLink) firstLink.focus();
+    } else { menuBtn.focus(); }
+  }
+  menuBtn.addEventListener('click', () => setMenu(!headerEl.classList.contains('open')));
+  /* Escape closes; Tab stays trapped inside the open header */
+  addEventListener('keydown', e => {
+    if (!headerEl.classList.contains('open')) return;
+    if (e.key === 'Escape'){ setMenu(false); return; }
+    if (e.key !== 'Tab') return;
+    const f = focusables();
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+  $$('nav a', headerEl).forEach(a => a.addEventListener('click', () => setMenu(false)));
+})();
 
 /* ------------------------------------------------------------
-   11. WORK — the cinematic deck.
-   The #work section is tall (100svh + RUN*1svh). Scroll position
-   drives a continuous value p ∈ [0, chapters):
-     • HUD chapter counter + title line-swap (.45s mask reveal)
-     • stage list highlight (translate 8px, .35s)
-     • progress bar scaleX = p / chapters
-     • room colour (--room) crossfades .9s
-     • each card's 3D transform (front / behind / outgoing)
-   Buttons jump the scroll (via the smooth scroller).          */
-const CH = window.CHAPTERS || [];
+   11. WORK — the cinematic deck, driven by /data/projects.json.
+   Each slide shows the project title, summary, tech tags, a
+   screenshot and GitHub / Live demo buttons (hidden when the URL
+   is empty). The HUD counter and arrows reflect the real slide
+   count; arrows also work by keyboard (←/→ while the stage is in
+   view) and by horizontal swipe on touch. Vertical scroll keeps
+   driving the stage (100svh + RUN*1svh). The fetch has a 6s
+   timeout, logs to the console and shows a retry button.    */
 const RUN = window.RUN || 160;   /* scroll-run in svh units */
 (function deck(){
-  const stage = $('.chapters');
-  const workSec = $('#work');
-  if (!stage || !CH.length) return;
-  /* the scroll-run length of the stage, in viewport heights */
+  const stage = $('.chapters'), workSec = $('#work'), deckEl = $('.deck');
+  if (!stage || !deckEl || !workSec) return;
   workSec.style.setProperty('--run', String(RUN));
-  /* build pages */
-  const deckEl = $('.deck');
-  CH.forEach((c, i) => {
-    const page = document.createElement('article');
-    page.className = 'page';
-    page.dataset.i = i;
-    page.style.setProperty('--pc', c.color);
-    page.innerHTML = `
+
+  const els = {
+    name: $('#ch-name'), sub: $('#ch-sub'), count: $('#ch-count'),
+    stages: $('#ch-stages'), note: $('#ch-note'), dots: $('#ch-dots'),
+    bar: $('#ch-bar'), open: $('#ch-open'), prev: $('#ch-prev'), next: $('#ch-next'),
+    gh: $('#ch-gh'), demo: $('#ch-demo'),
+  };
+  const CAT_LABEL = { ml: 'Machine learning', backend: 'Backend systems', data: 'Data analysis' };
+  let CH = [], cur = -1, pages = [];
+
+  function slideHTML(p, i){
+    const cat = p.category || 'ml';
+    const tags = (p.tags || []).slice(0, 4).map(t => `<span class="ch-tag">${esc(t)}</span>`).join('');
+    /* GitHub / Live demo buttons live in the HUD (focusable, announced);
+       the aria-hidden deck card stays purely visual */
+    return `
       <div class="face">
-        <span class="eb" style="color:var(--mute)">0${i+1} — ${c.kind}</span>
-        <div class="art"><div class="float"></div>${c.art || ''}</div>
-        <div><h3 style="font-size:clamp(22px,2vw,30px)">${c.name}</h3>
-        <p class="mut small" style="margin-top:6px">${c.metric}</p></div>
+        <span class="eb" style="color:var(--mute)">0${i + 1} — ${esc(CAT_LABEL[cat] || 'Project')}</span>
+        <div class="art"><div class="float"></div><img src="${esc(p.image || '')}" data-cat="${cat}" alt="${esc(p.imageAlt || p.title + ' screenshot')}" width="1280" height="853" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async"></div>
+        <div>
+          <h3 style="font-size:clamp(18px,1.6vw,24px)">${esc(p.title)}</h3>
+          <p class="mut small" style="margin-top:4px">${esc(p.summary || '')}</p>
+          <div class="ch-tags">${tags}</div>
+        </div>
       </div>`;
-    deckEl.appendChild(page);
-  });
-  /* HUD from data */
-  const nameEl = $('#ch-name'), subEl = $('#ch-sub'), countEl = $('#ch-count'),
-        stagesEl = $('#ch-stages'), noteEl = $('#ch-note'), dotsEl = $('#ch-dots'),
-        barEl = $('#ch-bar'), openBtn = $('#ch-open'), repoLink = $('#ch-repo');
-  CH.forEach((c, i) => {
-    const d = document.createElement('button');
-    d.type = 'button'; d.textContent = String(i+1);
-    d.addEventListener('click', () => goTo(i));
-    dotsEl.appendChild(d);
-    const li = document.createElement('li');
-    li.innerHTML = `<span>0${i+1}</span> ${c.name}`; li.dataset.i = i;
-    stagesEl.appendChild(li);
-  });
-  stagesEl.addEventListener('click', e => {
-    const li = e.target.closest('li');
-    if (li) goTo(CH[+li.dataset.i].stageY || 0, true);
-  });
-  const nameIO = new IntersectionObserver(() => {}, {});
-  let cur = -1;
+  }
+
+  function buildPages(){
+    deckEl.textContent = '';
+    CH.forEach((p, i) => {
+      const page = document.createElement('article');
+      page.className = 'page';
+      page.dataset.i = i;
+      page.style.setProperty('--pc', p.color || '#ff5a1f');
+      page.innerHTML = slideHTML(p, i);
+      deckEl.appendChild(page);
+    });
+    pages = $$('.page', deckEl);
+  }
+  function buildIndex(){
+    els.dots.textContent = '';
+    els.stages.textContent = '';
+    CH.forEach((p, i) => {
+      const d = document.createElement('button');
+      d.type = 'button'; d.textContent = String(i + 1);
+      d.setAttribute('aria-label', 'Go to ' + p.title);
+      d.addEventListener('click', () => goTo(i));
+      els.dots.appendChild(d);
+      const li = document.createElement('li');
+      li.innerHTML = `<span>0${i + 1}</span> ${esc(p.title)}`; li.dataset.i = i;
+      els.stages.appendChild(li);
+    });
+  }
+
   function setChapter(i){
     if (i === cur) return;
     cur = i;
-    const c = CH[i];
+    const p = CH[i];
     /* ANIMATION: title line swap — old line absolutely positioned (.out),
        new line rises from .6em (.45s cubic-bezier(.16,1,.3,1)) */
-    if (nameEl){
-      const old = nameEl.querySelector('.rl');
-      if (old){
-        old.classList.add('out');
-        setTimeout(() => old.remove(), 500);
+    if (els.name){
+      /* strip the baked static title text once — no ghost line above the real title */
+      if (!els.name.dataset.stripped){
+        els.name.dataset.stripped = '1';
+        [...els.name.childNodes].forEach(n => { if (n.nodeType === Node.TEXT_NODE && n.textContent.trim()) n.remove(); });
       }
+      const old = els.name.querySelector('.rl');
+      if (old){ old.classList.add('out'); setTimeout(() => old.remove(), 500); }
       const line = document.createElement('span');
       line.className = 'rl in';
-      line.textContent = c.name;
-      nameEl.appendChild(line);
+      line.textContent = p.title;
+      els.name.appendChild(line);
       requestAnimationFrame(() => requestAnimationFrame(() => line.classList.add('in')));
-      setTimeout(() => line.classList.remove('out'), 0);
     }
-    countEl.textContent = `0${i+1} / 0${CH.length}`;
-    subEl.textContent = c.sub;
-    noteEl.innerHTML = `<b>${c.noteHead}</b>${c.note}`;
-    stage.style.setProperty('--pc', c.color);
-    $$('li', stagesEl).forEach((li, k) => {
+    els.count.textContent = `0${i + 1} / 0${CH.length}`;
+    els.sub.textContent = p.summary || '';
+    els.note.innerHTML = `<b>${esc((p.tags || []).join(' · ') || 'Project')}</b>${esc(p.year != null ? p.year : '')}`;
+    stage.style.setProperty('--pc', p.color || '#ff5a1f');
+    $$('li', els.stages).forEach((li, k) => {
       li.classList.toggle('on', k === i);
       li.classList.toggle('done', k < i);
     });
-    $$('button', dotsEl).forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
-    openBtn.textContent = c.cta || 'Read the case study';
-    if (repoLink){ repoLink.hidden = !c.repo; if (c.repo){ repoLink.href = c.repo; } }
+    $$('button', els.dots).forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    els.open.textContent = 'View in the archive';
+    if (els.gh){ els.gh.hidden = !p.github; if (p.github) els.gh.href = p.github; }
+    if (els.demo){ els.demo.hidden = !p.demo; if (p.demo) els.demo.href = p.demo; }
     blip(560, .05);
   }
-  function goTo(i, toStage=false){
-    const y = workSec.offsetTop + (toStage ? CH[i].stageY : 0);
-    Smooth.scrollTo(toStage ? y : workSec.offsetTop + innerHeight * (i + .5) * RUN / 100, false);
+
+  function goTo(i, toStage = false){
+    if (!CH.length) return;
+    const y = workSec.offsetTop + (toStage ? 0 : innerHeight * (i + .5) * RUN / 100);
+    Smooth.scrollTo(y, false);
   }
-  const nextBtn = $('#ch-next'), prevBtn = $('#ch-prev'), stepBtn = $('#ch-stepbtn');
-  if (nextBtn) nextBtn.addEventListener('click', () => goTo(Math.min(cur + 1, CH.length - 1)));
-  if (prevBtn) prevBtn.addEventListener('click', () => goTo(Math.max(cur - 1, 0)));
-  if (stepBtn) stepBtn.addEventListener('click', () => { if (cur >= 0) goTo(cur, true); });
-  openBtn.addEventListener('click', () => { if (CH[cur] && CH[cur].href) location.href = CH[cur].href; });
+
+  async function load(){
+    try {
+      const all = await fetchJSON('/data/projects.json');
+      CH = (Array.isArray(all) ? all : []).filter(p => p && p.featured !== false);
+    } catch (err) {
+      CH = [];
+      console.error('Carousel: could not load /data/projects.json —', err);
+    }
+    const retryBtn = $('#ch-retry');
+    if (retryBtn) retryBtn.remove();
+    if (!CH.length){
+      els.note.innerHTML = '<b>Could not load the selected work.</b>The projects data failed to load — retry, or open the full archive.';
+      const retry = document.createElement('button');
+      retry.type = 'button'; retry.id = 'ch-retry'; retry.className = 'go';
+      retry.textContent = 'Retry';
+      retry.addEventListener('click', () => load());
+      els.prev.parentNode.insertBefore(retry, els.prev);
+      return;
+    }
+    buildPages(); buildIndex(); drive(); setChapter(0);
+  }
+
+  /* one-time controls */
+  if (els.prev) els.prev.addEventListener('click', () => goTo(Math.max(cur - 1, 0)));
+  if (els.next) els.next.addEventListener('click', () => goTo(Math.min(cur + 1, CH.length - 1)));
+  if (els.open) els.open.addEventListener('click', () => { const p = CH[cur]; if (p) location.href = 'projects.html#p-' + p.id; });
+  els.stages.addEventListener('click', e => { const li = e.target.closest('li'); if (li) goTo(+li.dataset.i, true); });
+
+  /* keyboard: ←/→ while the stage is on screen */
+  addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (/^(input|textarea|select|button)$/i.test((document.activeElement || {}).tagName || '')) return;
+    if (!CH.length) return;
+    const r = workSec.getBoundingClientRect();
+    if (r.top > innerHeight * .8 || r.bottom < innerHeight * .2) return;
+    e.preventDefault();
+    (e.key === 'ArrowRight' ? els.next : els.prev).click();
+  });
+
+  /* touch: horizontal swipe = prev/next (vertical scroll keeps driving the deck) */
+  let swX = null, swY = null;
+  stage.addEventListener('pointerdown', e => { if (e.pointerType === 'touch'){ swX = e.clientX; swY = e.clientY; } }, { passive: true });
+  stage.addEventListener('pointerup', e => {
+    if (swX === null || e.pointerType !== 'touch') return;
+    const dx = e.clientX - swX, dy = e.clientY - swY; swX = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) && CH.length){
+      (dx < 0 ? els.next : els.prev).click();
+    }
+  }, { passive: true });
 
   /* per-frame driver */
-  const pages = $$('.page', deckEl);
   let ticking = false;
   function drive(){
     ticking = false;
+    if (!CH.length) return;
     const vh = innerHeight;
     const top = workSec.getBoundingClientRect().top + window.scrollY;
     const total = vh * RUN / 100;
     const p = clamp((window.scrollY - top) / total * CH.length, 0, CH.length - 0.0001);
     setChapter(Math.floor(p));
-    const frac = p - Math.floor(p);
-    /* progress bar */
-    barEl.style.transform = `scaleX(${p / CH.length})`;
+    els.bar.style.transform = `scaleX(${p / CH.length})`;
     /* card transforms — transform-only, 60fps */
     pages.forEach(page => {
       const i = +page.dataset.i;
@@ -445,9 +566,9 @@ const RUN = window.RUN || 160;   /* scroll-run in svh units */
       page.style.zIndex = String(100 - Math.min(Math.abs(d), 2) * 10 | 0);
     });
   }
-  addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(drive); } }, { passive:true });
+  addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(drive); } }, { passive: true });
   addEventListener('resize', drive);
-  drive();
+  load();
 })();
 
 /* ------------------------------------------------------------
@@ -514,9 +635,16 @@ const RUN = window.RUN || 160;   /* scroll-run in svh units */
    arrow (CSS .6s) and runs the badge-art micro-animations (CSS). */
 $$('.badge').forEach(badge => {
   const btn = $('.bd-front', badge);
-  if (btn) btn.addEventListener('click', () => { badge.classList.toggle('flip'); blip(480, .05); });
+  if (btn) btn.addEventListener('click', () => {
+    const on = badge.classList.toggle('flip');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    blip(480, .05);
+  });
   const back = $('.bd-back button.bd-turn', badge);
-  if (back) back.addEventListener('click', () => badge.classList.remove('flip'));
+  if (back) back.addEventListener('click', () => {
+    badge.classList.remove('flip');
+    if (btn) btn.setAttribute('aria-pressed', 'false');
+  });
 });
 
 /* ------------------------------------------------------------
@@ -546,7 +674,11 @@ $$('.badge').forEach(badge => {
     requestAnimationFrame(() => active && moveThumb(active));
   }
   $$('.cert-icon').forEach(icon => {
-    icon.addEventListener('click', () => { icon.closest('.cert').classList.toggle('flip'); blip(720, .04); });
+    icon.addEventListener('click', () => {
+      const on = icon.closest('.cert').classList.toggle('flip');
+      icon.setAttribute('aria-pressed', on ? 'true' : 'false');
+      blip(720, .04);
+    });
   });
 })();
 
@@ -565,41 +697,6 @@ $$('.badge').forEach(badge => {
     move(btn);
   }));
   requestAnimationFrame(() => move(seg.querySelector('button[aria-pressed=true]')));
-})();
-
-/* ------------------------------------------------------------
-   17. QR PATTERN — decorative module grid (41×41) with the three
-   finder squares; a placeholder standing in for a real QR.     */
-(function qr(){
-  const qr = $('#qr');
-  if (!qr) return;
-  const n = 41, cells = [];
-  let seed = 42;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const finder = (cx, cy) => {
-    for (let y = -1; y <= 7; y++) for (let x = -1; x <= 7; x++){
-      const edge = (x === 0 || x === 6 || y === 0 || y === 6);
-      const core = (x >= 2 && x <= 4 && y >= 2 && y <= 4);
-      const inside = x >= 0 && x <= 6 && y >= 0 && y <= 6;
-      cells.push([cx + x, cy + y, inside && (edge || core)]);
-    }
-  };
-  finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
-  const set = new Set(cells.filter(c => c[2]).map(c => c[0] + ',' + c[1]));
-  for (let y = 8; y < n - 8; y++) for (let x = 8; x < n - 8; x++){
-    if (rnd() > .48) set.add(x + ',' + y);
-  }
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++){
-    if (set.has(x + ',' + y)){
-      const i = document.createElement('i');
-      qr.appendChild(i);
-    } else {
-      qr.appendChild(document.createTextNode(''));
-      const i = document.createElement('b');
-      i.style.cssText = 'display:block';
-      qr.appendChild(i);
-    }
-  }
 })();
 
 /* ------------------------------------------------------------
@@ -656,15 +753,17 @@ if (copyBtn) copyBtn.addEventListener('click', () => {
 });
 
 /* ============================================================
-   APPLIED-SITE EXTRAS — Ahmad Fahim's content adapters.
-   Appended after the template core; same file scope.
+   APPLIED-SITE EXTRAS — content adapters for Ahmad Fahim's data.
+   Every list and stat is loaded from the static /data files with a
+   6s timeout; the baked HTML stays as the no-JS / failed-fetch
+   fallback (failures are logged to the console).
    ============================================================ */
 
+const CAT_SHORT = { ml: 'ML · AI', backend: 'APIs · Scale', data: 'Insight' };
+
 /* ------------------------------------------------------------
-   A1. LATEST PROJECTS → the "More projects" list (as the current
-   site does): fetched from /api/projects; the static rows already
-   in the HTML stay as the fallback if the API is empty.      */
-/* Re-bind the photo-print hover for rows injected by the API */
+   A1. LATEST PROJECTS — the "More projects" rows (top 6 by data
+   order). Re-binds the photo-print hover for injected rows.    */
 window.ppRebind = function(){
   if (!FINE) return;
   $$('.more li').forEach(li => {
@@ -681,93 +780,120 @@ window.ppRebind = function(){
 (function latestProjects(){
   const list = $('#more-list');
   if (!list) return;
-  fetch('/api/projects').then(r => r.ok ? r.json() : null).then(projects => {
-    if (!projects || !projects.length) return;
+  fetchJSON('/data/projects.json').then(projects => {
+    if (!Array.isArray(projects) || !projects.length) return;
     list.innerHTML = projects.slice(0, 6).map((p, i) => {
-      const tech = (p.technologies && p.technologies.length ? p.technologies.join(' · ') : 'AI / Python');
-      const when = new Date(p.createdAt).toLocaleDateString('en-US', { year:'numeric', month:'short' });
-      return `<li data-pp="0"><div class="more-row">
-        <a class="more-n" href="projects.html"><span>${p.title}</span></a>
-        <div class="more-w">${(p.description || p.title).split(/[.!?]/)[0]}.<small>${when}</small></div>
-        <div class="more-m">${tech}<br><i>→</i></div>
+      const tail = (p.tags || []).slice(0, 3).join(' · ') + (p.year ? ' · ' + p.year : '');
+      return `<li data-pp="${i}" data-cat="${p.category || 'ml'}"><div class="more-row">
+        <a class="more-n" href="projects.html#p-${esc(p.id)}"><span>${esc(p.title)}</span></a>
+        <div class="more-w">${esc(p.summary)}<small>${esc(tail)}</small></div>
+        <div class="more-m">${esc(CAT_SHORT[p.category] || 'ML · AI')}<br><i>→</i></div>
       </div></li>`;
     }).join('');
     ppRebind();
-  }).catch(() => {});
+  }).catch(err => console.error('More projects: could not load /data/projects.json —', err));
 })();
 
 /* ------------------------------------------------------------
-   A2. LATEST ARTICLES → the browser-window cards.
-   Fetched from /api/blogs; static cards in the HTML are the
-   fallback.                                                    */
+   A2. LATEST ARTICLES — the browser-window cards (3 newest) and
+   the live article count in the tab strip.                     */
 (function latestArticles(){
   const grid = $('#articles-grid');
   if (!grid) return;
-  fetch('/api/blogs').then(r => r.ok ? r.json() : null).then(blogs => {
-    if (!blogs || !blogs.length) return;
-    grid.innerHTML = blogs.slice(0, 3).map((b, i) => {
-      const when = new Date(b.createdAt).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+  fetchJSON('/data/articles.json').then(articles => {
+    if (!Array.isArray(articles) || !articles.length) return;
+    grid.innerHTML = articles.slice(0, 3).map(a => {
+      const when = new Date(a.date + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
       return `<li class="hf-card art k-tts"><div class="hf-prev">
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8h24l8 8v40H16z" stroke-linejoin="round"/><path d="M24 26h16M24 34h16M24 42h10"/></svg>
       </div><div class="hf-body">
         <span class="hf-date">${when.toUpperCase()}</span>
-        <a class="hf-id" href="blog-detail.html?id=${b.id}">${b.title}</a>
-        <p>${(b.excerpt || b.title)}</p>
-        <a class="btn" href="blog-detail.html?id=${b.id}" style="justify-self:start;min-height:34px;font-size:13px">Read the article</a>
+        <a class="hf-id" href="blog/${esc(a.slug)}.html">${esc(a.title)}</a>
+        <p>${esc(a.excerpt)}</p>
+        <a class="btn" href="blog/${esc(a.slug)}.html" style="justify-self:start;min-height:34px;font-size:13px">Continue reading</a>
       </div></li>`;
     }).join('');
     const count = $('#art-count');
-    if (count) count.textContent = blogs.length;
-  }).catch(() => {});
+    if (count) count.textContent = String(articles.length);
+  }).catch(err => console.error('Latest articles: could not load /data/articles.json —', err));
 })();
 
 /* ------------------------------------------------------------
-   A3. CONTACT FORM — visual demonstration only (as on the
-   current site): submitting shows a note instead of sending.  */
+   A3. CONTACT FORM — posts to FORM_ENDPOINT (Formspree /
+   Web3Forms). Replace the TODO value with your endpoint to go
+   live. States are announced in the #form-status aria-live line;
+   the hidden honeypot silently discards bots.                  */
+const FORM_ENDPOINT = 'TODO';   /* e.g. https://formspree.io/f/xxxxxxxx */
 (function contactForm(){
   const form = $('#contact-form');
   if (!form) return;
-  form.addEventListener('submit', e => {
+  const status = $('#form-status');
+  const btn = form.querySelector('button[type=submit]');
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    const note = $('#form-note');
-    if (note){
-      note.textContent = '* NOTE: THIS FORM IS FOR VISUAL DEMONSTRATION ONLY. REACH OUT VIA LINKEDIN OR GITHUB.';
-      setTimeout(() => note.textContent = '* NOTE: THIS FORM IS FOR VISUAL DEMONSTRATION ONLY.', 4000);
+    if (status) status.textContent = '';
+    /* honeypot: humans never see or fill #form-gotcha */
+    const trap = form.querySelector('#form-gotcha');
+    if (trap && trap.value){ form.reset(); return; }
+    if (!form.checkValidity()){ form.reportValidity(); return; }
+    const label = btn ? btn.textContent : 'Send message';
+    if (btn){ btn.disabled = true; btn.textContent = 'Sending…'; }
+    if (status) status.textContent = 'Sending your message…';
+    try {
+      if (FORM_ENDPOINT === 'TODO') throw new Error('FORM_ENDPOINT is still the TODO placeholder — set it at the top of the A3 block in assets/site.js');
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 6000);
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: $('#sender-name').value,
+          email: $('#sender-email').value,
+          message: $('#sender-message').value,
+        }),
+        signal: ctl.signal,
+      });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (status) status.textContent = 'Message sent — thank you. I will get back to you soon.';
+      form.reset();
+    } catch (err) {
+      console.error('Contact form: message could not be sent —', err);
+      if (status) status.textContent = 'Could not send the message just now — please reach me on LinkedIn or GitHub instead.';
+    } finally {
+      if (btn){ btn.disabled = false; btn.textContent = label; }
     }
-    blip(760, .06);
   });
 })();
 
 /* ------------------------------------------------------------
-   A4. REAL QR — if a module matrix was embedded (window.QRMATRIX),
-   render it instead of the decorative pattern.                */
-(function realQR(){
-  const qr = $('#qr');
-  if (!qr || !window.QRMATRIX) return;
-  const m = window.QRMATRIX, n = m.length;
-  qr.textContent = '';
-  qr.style.setProperty('--n', n);
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++){
-    const c = document.createElement(m[y][x] ? 'i' : 'b');
-    if (m[y][x]) c.style.background = '#16181d';
-    else { c.style.background = 'transparent'; c.style.display = 'block'; }
-    qr.appendChild(c);
-  }
-})();
-
-/* ------------------------------------------------------------
-   A5. HERO PROOF COUNTERS — count-up over 900ms when the hero
-   enters (a small nod to the reference's "proof" strip).       */
-(function counters(){
-  $$('.proof b').forEach(b => {
-    const end = +b.textContent || 0;
-    if (!end || end < 3) return;
-    b.textContent = '0';
-    const t0 = performance.now();
-    (function tick(t){
-      const k = Math.min(1, (t - t0) / 900);
-      b.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(tick);
-    })(t0);
+   A4. HERO PROOF STATS — computed from the data files, not
+   hard-coded: projects (→ #work), articles (→ #articles) and the
+   live count of tools on the pegboard (→ #skills). Count-up over
+   900ms when the hero enters.                                 */
+(function heroStats(){
+  const bs = $$('.proof b');
+  if (!bs.length) return;
+  Promise.all([
+    fetchJSON('/data/projects.json').catch(err => { console.error('Hero stats: projects failed —', err); return null; }),
+    fetchJSON('/data/articles.json').catch(err => { console.error('Hero stats: articles failed —', err); return null; }),
+  ]).then(([projects, articles]) => {
+    const values = [
+      Array.isArray(projects) ? projects.length : null,
+      Array.isArray(articles) ? articles.length : null,
+      $$('.tool').length || null,
+    ];
+    values.forEach((v, i) => { if (bs[i] && v != null) bs[i].dataset.target = String(v); });
+    $$('.proof b').forEach(b => {
+      const end = +(b.dataset.target || b.textContent) || 0;
+      if (!end || end < 3) return;
+      b.textContent = '0';
+      const t0 = performance.now();
+      (function tick(t){
+        const k = Math.min(1, (t - t0) / 900);
+        b.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    });
   });
 })();
