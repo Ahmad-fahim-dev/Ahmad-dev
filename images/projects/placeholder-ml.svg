@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img">
+  <rect width="1200" height="750" fill="#f4f1ea"/>
+  <rect x="24" y="24" width="1152" height="702" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  <circle cx="1152" cy="52" r="6" fill="#d9534f"/>
+  <g transform="translate(492,175) scale(5.7)" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="square">
+    <path d="M8 56V20M8 56h48M16 50l10-16 10 10 16-24"/>
+  </g>
+  <text x="600" y="490" font-family="'DejaVu Sans',Arial,sans-serif" font-size="64" font-weight="700" fill="#1a1a1a" text-anchor="middle" letter-spacing="2">MACHINE LEARNING</text>
+  <text x="600" y="540" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="24" fill="#3a3a3a" text-anchor="middle">Neural networks · Models · Prediction</text>
+  <rect x="560" y="570" width="80" height="6" fill="#d9534f"/>
+  <text x="600" y="660" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="20" fill="#3a3a3a" text-anchor="middle">AHMAD FAHIM · PORTFOLIO</text>
+</svg>
