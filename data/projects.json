@@ -1,1 +1,95 @@
-[]
+[
+  {
+    "id": "pdfsage",
+    "title": "PDFsage — Ask Questions From Your Documents",
+    "summary": "AI-powered document intelligence platform: upload PDFs and query them through natural-language conversations. Retrieval-Augmented Generation (RAG), semantic search and LLMs return accurate, context-aware answers, summaries and insights.",
+    "category": "ml",
+    "tags": [
+      "Python",
+      "RAG",
+      "LangChain",
+      "FastAPI",
+      "React",
+      "TypeScript"
+    ],
+    "image": "/images/projects/pdfsage.webp",
+    "imageAlt": "PDFsage document question-and-answer interface screenshot",
+    "github": "https://github.com/Ahmad-fahim-dev/PDFsage-ask-from-your-uploads",
+    "demo": "",
+    "featured": true,
+    "year": 2026
+  },
+  {
+    "id": "articlelab",
+    "title": "ArticleLab — Multi-Agent Article Writing System",
+    "summary": "Multi-agent system that automates the complete article workflow — research, planning, writing, editing, fact-checking and SEO — producing publication-ready articles with minimal human intervention.",
+    "category": "ml",
+    "tags": [
+      "Python",
+      "RAG",
+      "LangChain",
+      "TypeScript",
+      "React",
+      "FastAPI"
+    ],
+    "image": "/images/projects/articlelab.webp",
+    "imageAlt": "ArticleLab multi-agent article generation dashboard screenshot",
+    "github": "https://github.com/Ahmad-fahim-dev/ArticleLab-Multiagent-Article-writing-system",
+    "demo": "",
+    "featured": true,
+    "year": 2026
+  },
+  {
+    "id": "clipforge",
+    "title": "ClipForge AI — Social Media Automation Engine",
+    "summary": "AI content automation pipeline that tracks top creators, detects high-performing moments, generates optimized short-form clips, and auto-publishes to YouTube Shorts, TikTok and Instagram Reels.",
+    "category": "ml",
+    "tags": [
+      "Python",
+      "Flask",
+      "JavaScript",
+      "React"
+    ],
+    "image": "/images/projects/clipforge.webp",
+    "imageAlt": "ClipForge AI social media automation dashboard screenshot",
+    "github": "https://github.com/Ahmad-fahim-dev/ClipForge-auto-social-engine",
+    "demo": "",
+    "featured": true,
+    "year": 2026
+  },
+  {
+    "id": "keychain",
+    "title": "KeyChain — Password Manager Web App",
+    "summary": "Secure local password manager built with Python and Flask: master-password authentication, PBKDF2 key derivation and Fernet (AES) encryption, with full management of stored credentials.",
+    "category": "backend",
+    "tags": [
+      "Python",
+      "Flask",
+      "JavaScript",
+      "React"
+    ],
+    "image": "/images/projects/keychain.webp",
+    "imageAlt": "KeyChain password manager application interface screenshot",
+    "github": "https://github.com/Ahmad-fahim-dev/-Password-Manage",
+    "demo": "",
+    "featured": false,
+    "year": 2026
+  },
+  {
+    "id": "youtube-downloader",
+    "title": "YouTube Playlist Downloader",
+    "summary": "Web application for downloading complete YouTube playlists or individual videos in 480p–1080p, with selectable quality and real-time download progress, built on a Flask backend.",
+    "category": "backend",
+    "tags": [
+      "Python",
+      "Flask",
+      "JavaScript"
+    ],
+    "image": "/images/projects/youtube-downloader.webp",
+    "imageAlt": "YouTube Playlist Downloader web application interface screenshot",
+    "github": "https://github.com/Ahmad-fahim-dev/Youtube_Playist_Dowloader",
+    "demo": "",
+    "featured": false,
+    "year": 2026
+  }
+]
