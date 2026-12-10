@@ -1,0 +1,5 @@
+# robots.txt for https://ahmad-dev-two.vercel.app
+User-agent: *
+Disallow: /admin.html
+
+Sitemap: https://ahmad-dev-two.vercel.app/sitemap.xml
