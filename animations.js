@@ -22,9 +22,32 @@
         reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     } catch (err) { /* very old engines */ }
 
+    /* The Motion switch (shared with the homepage): motion is on unless the
+       visitor prefers reduced motion or explicitly turned it off. */
+    var motionOff = false;
+    try {
+        motionOff = window.localStorage.getItem('motion') === '0';
+    } catch (err) { /* storage unavailable */ }
+    var motionOn = !reduceMotion && !motionOff;
+
     // Gate every hidden initial state behind this class. Without JS the
     // page stays fully visible and static.
-    doc.documentElement.classList.add('has-animations');
+    if (motionOn) doc.documentElement.classList.add('has-animations');
+
+    /* Bind the Motion toggle button when a page provides one. */
+    var motionBtn = doc.getElementById('motion-toggle');
+    if (motionBtn) {
+        motionBtn.setAttribute('aria-pressed', motionOn ? 'true' : 'false');
+        motionBtn.textContent = motionOn ? 'Motion: on' : 'Motion: off';
+        motionBtn.addEventListener('click', function () {
+            var on = doc.documentElement.classList.toggle('has-animations');
+            try {
+                window.localStorage.setItem('motion', on ? '1' : '0');
+            } catch (err) { }
+            motionBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            motionBtn.textContent = on ? 'Motion: on' : 'Motion: off';
+        });
+    }
 
     /* ------------------------------------------------------------------ */
     /* Scroll-reveal engine                                               */
@@ -135,7 +158,7 @@
 
     function initTypewriter() {
         var el = doc.querySelector('.hero .subtitle');
-        if (!el || reduceMotion) return;
+        if (!el || !motionOn) return;
 
         var full = el.textContent;
         el.textContent = '';
@@ -171,7 +194,7 @@
     /* ------------------------------------------------------------------ */
 
     function initScrollSpy() {
-        if (!observer || reduceMotion) return;
+        if (!observer || !motionOn) return;
         var links = doc.querySelectorAll('.nav-links a[href^="#"]');
         if (!links.length) return;
 
@@ -204,7 +227,7 @@
     /* ------------------------------------------------------------------ */
 
     function initReadingProgress() {
-        if (reduceMotion) return;
+        if (!motionOn) return;
         var bar = doc.createElement('div');
         bar.className = 'reading-progress';
         bar.setAttribute('aria-hidden', 'true');
