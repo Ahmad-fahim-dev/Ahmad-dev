@@ -8,34 +8,35 @@
 
     <!-- Primary Meta Tags -->
     <meta name="title" content="The Editorial Feed — Ahmad Fahim">
-    <meta name="description"
-        content="Read dispatches from Ahmad Fahim on Artificial Intelligence, Python development, modern computing, and software engineering.">
-    <meta name="keywords"
-        content="Ahmad Fahim Blog, AI Articles, Machine Learning Blog, Python Tutorials, Software Engineering Thoughts">
+    <meta name="description" content="Read dispatches from Ahmad Fahim on Artificial Intelligence, Python development, modern computing, and software engineering.">
     <meta name="author" content="Ahmad Fahim">
-    <meta name="theme-color" content="#f4f1ea">
+    <meta name="theme-color" content="#e8e2d7">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ahmad-dev-two.vercel.app/blog.html">
     <meta property="og:title" content="The Editorial Feed — Ahmad Fahim">
-    <meta property="og:description"
-        content="Read dispatches from Ahmad Fahim on Artificial Intelligence, Python development, modern computing, and software engineering.">
-    <meta property="og:image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
+    <meta property="og:description" content="Read dispatches from Ahmad Fahim on Artificial Intelligence, Python development, modern computing, and software engineering.">
+    <meta property="og:image" content="https://ahmad-dev-two.vercel.app/og-image.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://ahmad-dev-two.vercel.app/blog.html">
     <meta property="twitter:title" content="The Editorial Feed — Ahmad Fahim">
-    <meta property="twitter:description"
-        content="Read dispatches from Ahmad Fahim on Artificial Intelligence, Python development, modern computing, and software engineering.">
-    <meta property="twitter:image" content="https://ahmad-dev-two.vercel.app/AA.jpg">
+    <meta property="twitter:description" content="Read dispatches from Ahmad Fahim on Artificial Intelligence, Python development, modern computing, and software engineering.">
+    <meta property="twitter:image" content="https://ahmad-dev-two.vercel.app/og-image.png">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://ahmad-dev-two.vercel.app/blog.html">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-    <link rel="stylesheet" href="style.css">
-    <script src="animations.js" defer></script>
+    <!-- Fonts: non-render-blocking swap -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/animations.js" defer></script>
     <!-- Vercel Web Analytics -->
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -44,25 +45,40 @@
 </head>
 
 <body>
-    <div class="page-wrapper">
+<script>
+/* Theme before first paint: the visitor's last choice, else the OS setting */
+(function () {
+    var dark = false;
+    try {
+        dark = localStorage.getItem('theme') === 'dark' ||
+            (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    } catch (e) { }
+    if (dark) document.body.classList.add('dark-mode');
+})();
+</script>
+<a class="skip" href="#main">Skip to content</a>
+
+    <div class="page-wrapper" id="main">
         <header>
-            <nav>
+            <nav aria-label="Primary">
                 <div class="nav-container">
                     <div class="nav-links">
-                        <a href="index.html">Cover</a>
-                        <a href="index.html#about">About</a>
-                        <a href="index.html#skills">Skills</a>
-                        <a href="projects.html">Work</a>
-                        <a href="blog.html" class="active">Articles</a>
-                        <a href="index.html#contact">Contact</a>
+                        <a href="/#about">About</a>
+                        <a href="/projects.html">Work</a>
+                        <a href="/#skills">Skills</a>
+                        <a href="/blog.html" class="active">Articles</a>
+                        <a href="/#contact">Contact</a>
                     </div>
-                    <button class="theme-toggle" id="theme-toggle">Dark Mode</button>
+                    <div class="nav-tools">
+                        <button class="theme-toggle" id="motion-toggle" type="button" aria-pressed="true">Motion: on</button>
+                        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+                    </div>
                 </div>
             </nav>
         </header>
 
         <section id="blog-header">
-            <h1 class="huge-title">ARTICLES<br>& FEED</h1>
+            <h1 class="huge-title">ARTICLES<br>&amp; FEED</h1>
             <div class="tagline-box">
                 DISPATCHES ON ARTIFICIAL INTELLIGENCE, PYTHON, AND MODERN COMPUTING
             </div>
@@ -70,7 +86,7 @@
 
         <div class="hr-double"></div>
 
-        <!-- Editorial ticker strip -->
+<!-- Editorial ticker strip -->
         <div class="ticker" aria-hidden="true">
             <div class="ticker-track">
                 <div class="ticker-half">
@@ -96,79 +112,239 @@
             </div>
         </div>
 
+        <!-- Article list — baked from /data/articles.json (works without JS);
+             the search box below enhances it. -->
+        <div class="blog-tools">
+            <div class="search-box">
+                <label class="sr-only" for="article-search">Search articles</label>
+                <input type="search" id="article-search" placeholder="Search articles&hellip;" autocomplete="off">
+            </div>
+            <p class="search-count" id="search-count" role="status" aria-live="polite">17 articles</p>
+        </div>
+
         <div id="blog-container" class="editorial-grid">
-            <div style="font-family: 'Special Elite';">Retrieving latest dispatches...</div>
+            <article class="editorial-block" data-search="the open source ai landscape llms ai hardware open source ai, local ai &amp; the hardware ceiling — explained local · ai / field report landscape frontier local ai hardware optimization faq field report · updated august 2026 open source ai, local…">
+                <a href="/blog/the-open-source-ai-landscape.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/the-open-source-ai-landscape.webp" alt="Cover image for The Open Source AI Landscape" width="1280" height="853" loading="lazy" decoding="async">
+                    <div class="meta">AUGUST 19, 2026 — 19 MIN READ</div>
+                    <h3>The Open Source AI Landscape</h3>
+                    <p>Open Source AI, Local AI &amp; the Hardware Ceiling — Explained LOCAL · AI / FIELD REPORT Landscape Frontier Local AI Hardware Optimization FAQ Field Report · Updated August 2026 Open Source AI, Local…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>LLMs</span><span>AI</span><span>Hardware</span></div>
+            </article>
+            <article class="editorial-block" data-search="the 2026 ai supercycle: which flagship llm actually deserves your api key? llms ai hardware the 2026 ai supercycle: which flagship llm actually deserves your api key? ai systems review the 2026 ai supercycle: which flagship llm actually deserves your api key? senior ai correspondent april…">
+                <a href="/blog/the-2026-ai-supercycle-which-flagship-llm-actually.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/the-2026-ai-supercycle-which-flagship-llm-actually.webp" alt="Cover image for The 2026 AI Supercycle: Which Flagship LLM Actually Deserves Your API Key?" width="1280" height="714" loading="lazy" decoding="async">
+                    <div class="meta">JUNE 15, 2026 — 8 MIN READ</div>
+                    <h3>The 2026 AI Supercycle: Which Flagship LLM Actually Deserves Your API Key?</h3>
+                    <p>The 2026 AI Supercycle: Which Flagship LLM Actually Deserves Your API Key? AI Systems Review The 2026 AI Supercycle: Which Flagship LLM Actually Deserves Your API Key? Senior AI Correspondent April…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>LLMs</span><span>AI</span><span>Hardware</span></div>
+            </article>
+            <article class="editorial-block" data-search="ai agents become the new race llms ai ai &amp; markets ai agents become the new race technology / artificial intelligence ai agents become the new race may 22, 2026 - author: ahmad fahim the next fight in artificial intelligence is no longer just about…">
+                <a href="/blog/ai-agents-become-the-new-race.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/ai-agents-become-the-new-race.webp" alt="Cover image for AI Agents Become the New Race" width="1200" height="580" loading="lazy" decoding="async">
+                    <div class="meta">MAY 22, 2026 — 6 MIN READ</div>
+                    <h3>AI Agents Become the New Race</h3>
+                    <p>AI Agents Become the New Race Technology / Artificial Intelligence AI Agents Become the New Race May 22, 2026 - AUTHOR: AHMAD FAHIM The next fight in artificial intelligence is no longer just about…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>LLMs</span><span>AI</span><span>AI &amp; Markets</span></div>
+            </article>
+            <article class="editorial-block" data-search="deepseek v4: a giant leap in open ai llms ai tools deepseek v4 explained: what the new open-weight model means in 2026 ai systems report deepseek v4 explained deepseek’s new v4 family is no longer rumor. on april 24, 2026, the company moved from…">
+                <a href="/blog/deepseek-v4-a-giant-leap-in-open-ai.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/deepseek-v4-a-giant-leap-in-open-ai.webp" alt="Cover image for DeepSeek V4: A Giant Leap in Open AI" width="1280" height="720" loading="lazy" decoding="async">
+                    <div class="meta">APRIL 24, 2026 — 8 MIN READ</div>
+                    <h3>DeepSeek V4: A Giant Leap in Open AI</h3>
+                    <p>DeepSeek V4 Explained: What the New Open-Weight Model Means in 2026 AI Systems Report DeepSeek V4 Explained DeepSeek’s new V4 family is no longer rumor. On April 24, 2026, the company moved from…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>LLMs</span><span>AI</span><span>Tools</span></div>
+            </article>
+            <article class="editorial-block" data-search="claude opus 4.7 llms ai claude opus 4.7: the next frontier in ai intelligence ai intelligence review overview capabilities comparison use cases faq deep dive — april 2026 claude opus 4.7 author ai intelligence review…">
+                <a href="/blog/claude-opus-4-7.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/claude-opus-4-7.webp" alt="Cover image for Claude Opus 4.7" width="1200" height="675" loading="lazy" decoding="async">
+                    <div class="meta">APRIL 17, 2026 — 18 MIN READ</div>
+                    <h3>Claude Opus 4.7</h3>
+                    <p>Claude Opus 4.7: The Next Frontier in AI Intelligence AI INTELLIGENCE REVIEW Overview Capabilities Comparison Use Cases FAQ Deep Dive — April 2026 Claude Opus 4.7 Author AI Intelligence Review…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>LLMs</span><span>AI</span></div>
+            </article>
+            <article class="editorial-block" data-search="gemma 4 vs glm 5.1 — the new battle of open ai models llms ai ai &amp; markets gemma 4 vs glm 5.1: the definitive open-weight model comparison for 2026 ai model comparison · 2026 gemma 4 vs glm 5.1 the definitive open-weight model comparison — benchmarks, architecture, coding,…">
+                <a href="/blog/gemma-4-vs-glm-5-1-the-new-battle-of-open-ai-models.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/gemma-4-vs-glm-5-1-the-new-battle-of-open-ai-models.webp" alt="Cover image for Gemma 4 vs GLM 5.1 — The New Battle of Open AI Models" width="1280" height="853" loading="lazy" decoding="async">
+                    <div class="meta">APRIL 13, 2026 — 14 MIN READ</div>
+                    <h3>Gemma 4 vs GLM 5.1 — The New Battle of Open AI Models</h3>
+                    <p>Gemma 4 vs GLM 5.1: The Definitive Open-Weight Model Comparison for 2026 AI Model Comparison · 2026 Gemma 4 vs GLM 5.1 The definitive open-weight model comparison — benchmarks, architecture, coding,…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>LLMs</span><span>AI</span><span>AI &amp; Markets</span></div>
+            </article>
+            <article class="editorial-block" data-search="your ai stack is obsolete — here&#x27;s what to build instead llms ai data your ai stack is obsolete — here&#x27;s what to build instead your ai stack is obsolete — here&#x27;s what to build instead april 09, 2026 — author: ahmad fahim introduction overview a practical guide to…">
+                <a href="/blog/your-ai-stack-is-obsolete-here-s-what-to-build-instead.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/your-ai-stack-is-obsolete-here-s-what-to-build-instead.webp" alt="Cover image for Your AI Stack Is Obsolete — Here&#x27;s What to Build Instead" width="1280" height="853" loading="lazy" decoding="async">
+                    <div class="meta">APRIL 09, 2026 — 13 MIN READ</div>
+                    <h3>Your AI Stack Is Obsolete — Here&#x27;s What to Build Instead</h3>
+                    <p>Your AI Stack Is Obsolete — Here&#x27;s What to Build Instead Your AI Stack Is Obsolete — Here&#x27;s What to Build Instead April 09, 2026 — Author: Ahmad Fahim Introduction Overview A practical guide to…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>LLMs</span><span>AI</span><span>Data</span></div>
+            </article>
+            <article class="editorial-block" data-search="qwen3: think deeper, act faster | hybrid thinking ai model llms ai ai &amp; markets the intelligence report saturday, april 4, 2026 tir technology ai &amp; models open source markets analysis exclusive analysis · artificial intelligence · open-weight models breaking coverage · model…">
+                <a href="/blog/qwen3-think-deeper-act-faster-hybrid-thinking-ai-model.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/qwen3-think-deeper-act-faster-hybrid-thinking-ai-model.webp" alt="Cover image for Qwen3: Think Deeper, Act Faster | Hybrid Thinking AI Model" width="1280" height="607" loading="lazy" decoding="async">
+                    <div class="meta">APRIL 04, 2026 — 6 MIN READ</div>
+                    <h3>Qwen3: Think Deeper, Act Faster | Hybrid Thinking AI Model</h3>
+                    <p>The Intelligence Report Saturday, April 4, 2026 TIR Technology AI &amp; Models Open Source Markets Analysis Exclusive Analysis · Artificial Intelligence · Open-Weight Models Breaking Coverage · Model…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>LLMs</span><span>AI</span><span>AI &amp; Markets</span></div>
+            </article>
+            <article class="editorial-block" data-search="global ai race is accelerating: a defining battle for technological supremacy ai security ai &amp; markets the global ai race is accelerating at an unprecedented scale in 2026, evolving beyond a competition of innovation into a high-stakes geopolitical and economic contest that is reshaping the balance of…">
+                <a href="/blog/global-ai-race-is-accelerating-a-defining-battle-for.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/global-ai-race-is-accelerating-a-defining-battle-for.webp" alt="Cover image for Global AI Race Is Accelerating: A Defining Battle for Technological Supremacy" width="1280" height="720" loading="lazy" decoding="async">
+                    <div class="meta">MARCH 31, 2026 — 4 MIN READ</div>
+                    <h3>Global AI Race Is Accelerating: A Defining Battle for Technological Supremacy</h3>
+                    <p>The global AI race is accelerating at an unprecedented scale in 2026, evolving beyond a competition of innovation into a high-stakes geopolitical and economic contest that is reshaping the balance of…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>AI</span><span>Security</span><span>AI &amp; Markets</span></div>
+            </article>
+            <article class="editorial-block" data-search="figma + cursor just changed frontend development forever ai ai &amp; markets tools f rontend development is evolving rapidly, and the combination of figma and cursor is proving to be a major shift in how modern interfaces are built. tasks that once required hours of manual coding,…">
+                <a href="/blog/figma-cursor-just-changed-frontend-development-forever.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/figma-cursor-just-changed-frontend-development-forever.webp" alt="Cover image for Figma + Cursor Just Changed Frontend Development Forever" width="1280" height="853" loading="lazy" decoding="async">
+                    <div class="meta">MARCH 24, 2026 — 2 MIN READ</div>
+                    <h3>Figma + Cursor Just Changed Frontend Development Forever</h3>
+                    <p>F rontend development is evolving rapidly, and the combination of Figma and Cursor is proving to be a major shift in how modern interfaces are built. Tasks that once required hours of manual coding,…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>AI</span><span>AI &amp; Markets</span><span>Tools</span></div>
+            </article>
+            <article class="editorial-block" data-search="meta’s new ai chips: a big move in the artificial intelligence race ai ai &amp; markets hardware in the global race to build powerful artificial intelligence, hardware is becoming just as important as software. this week, meta announced a major step in that direction: the company is developing…">
+                <a href="/blog/meta-s-new-ai-chips-a-big-move-in-the-artificial.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/meta-s-new-ai-chips-a-big-move-in-the-artificial.webp" alt="Cover image for Meta’s New AI Chips: A Big Move in the Artificial Intelligence Race" width="1200" height="720" loading="lazy" decoding="async">
+                    <div class="meta">MARCH 11, 2026 — 3 MIN READ</div>
+                    <h3>Meta’s New AI Chips: A Big Move in the Artificial Intelligence Race</h3>
+                    <p>In the global race to build powerful artificial intelligence, hardware is becoming just as important as software. This week, Meta announced a major step in that direction: the company is developing…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>AI</span><span>AI &amp; Markets</span><span>Hardware</span></div>
+            </article>
+            <article class="editorial-block" data-search="chatgpt 5.4: a new era of intelligent ai assistants llms ai ai &amp; markets artificial intelligence continues to evolve at a breathtaking pace, transforming the way people interact with technology. from answering simple questions to helping developers build complex software,…">
+                <a href="/blog/chatgpt-5-4-a-new-era-of-intelligent-ai-assistants.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/chatgpt-5-4-a-new-era-of-intelligent-ai-assistants.webp" alt="Cover image for ChatGPT 5.4: A New Era of Intelligent AI Assistants" width="1280" height="853" loading="lazy" decoding="async">
+                    <div class="meta">MARCH 06, 2026 — 3 MIN READ</div>
+                    <h3>ChatGPT 5.4: A New Era of Intelligent AI Assistants</h3>
+                    <p>Artificial intelligence continues to evolve at a breathtaking pace, transforming the way people interact with technology. From answering simple questions to helping developers build complex software,…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>LLMs</span><span>AI</span><span>AI &amp; Markets</span></div>
+            </article>
+            <article class="editorial-block" data-search="ai stocks &amp; market impact ai ai &amp; markets hardware artificial intelligence is no longer just a technology trend — it has become a driving force in global financial markets. over the past year, investors have increasingly shifted their attention…">
+                <a href="/blog/ai-stocks-market-impact.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/ai-stocks-market-impact.webp" alt="Cover image for AI Stocks &amp; Market Impact" width="728" height="397" loading="lazy" decoding="async">
+                    <div class="meta">MARCH 01, 2026 — 2 MIN READ</div>
+                    <h3>AI Stocks &amp; Market Impact</h3>
+                    <p>Artificial intelligence is no longer just a technology trend — it has become a driving force in global financial markets. Over the past year, investors have increasingly shifted their attention…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>AI</span><span>AI &amp; Markets</span><span>Hardware</span></div>
+            </article>
+            <article class="editorial-block" data-search="cybersecurity gets the spotlight as ai expands the digital world ai security ai &amp; markets for years, artificial intelligence was mostly discussed as a productivity revolution — smarter chatbots, faster coding assistants, automatic image creation. but this week, the conversation changed…">
+                <a href="/blog/cybersecurity-gets-the-spotlight-as-ai-expands-the.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/cybersecurity-gets-the-spotlight-as-ai-expands-the.webp" alt="Cover image for Cybersecurity Gets the Spotlight as AI Expands the Digital World" width="1280" height="720" loading="lazy" decoding="async">
+                    <div class="meta">FEBRUARY 23, 2026 — 4 MIN READ</div>
+                    <h3>Cybersecurity Gets the Spotlight as AI Expands the Digital World</h3>
+                    <p>For years, artificial intelligence was mostly discussed as a productivity revolution — smarter chatbots, faster coding assistants, automatic image creation. But this week, the conversation changed…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>AI</span><span>Security</span><span>AI &amp; Markets</span></div>
+            </article>
+            <article class="editorial-block" data-search="gemini 3.1 — the ai assistant that actually feels useful llms ai python when people first hear about a new ai model, they usually think “okay… another chatbot.” but gemini 3.1 is different. google didn’t just improve replies — they tried to build something closer to a…">
+                <a href="/blog/gemini-3-1-the-ai-assistant-that-actually-feels-useful.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/gemini-3-1-the-ai-assistant-that-actually-feels-useful.webp" alt="Cover image for Gemini 3.1 — The AI Assistant That Actually Feels Useful" width="1200" height="675" loading="lazy" decoding="async">
+                    <div class="meta">FEBRUARY 22, 2026 — 4 MIN READ</div>
+                    <h3>Gemini 3.1 — The AI Assistant That Actually Feels Useful</h3>
+                    <p>When people first hear about a new AI model, they usually think “okay… another chatbot.” But Gemini 3.1 is different. Google didn’t just improve replies — they tried to build something closer to a…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>LLMs</span><span>AI</span><span>Python</span></div>
+            </article>
+            <article class="editorial-block" data-search="pandas library in python — the backbone of real-world data analysis ai python tools in the modern software world, data is everywhere: websites track user activity, businesses analyze sales trends, and machine learning models depend on structured datasets. python has become the…">
+                <a href="/blog/pandas-library-in-python-the-backbone-of-real-world-data.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/pandas-library-in-python-the-backbone-of-real-world-data.webp" alt="Cover image for Pandas Library in Python — The Backbone of Real-World Data Analysis" width="1200" height="600" loading="lazy" decoding="async">
+                    <div class="meta">FEBRUARY 21, 2026 — 2 MIN READ</div>
+                    <h3>Pandas Library in Python — The Backbone of Real-World Data Analysis</h3>
+                    <p>In the modern software world, data is everywhere: websites track user activity, businesses analyze sales trends, and machine learning models depend on structured datasets. Python has become the…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>AI</span><span>Python</span><span>Tools</span></div>
+            </article>
+            <article class="editorial-block" data-search="the python advantage ai python security python is no longer just a beginner-friendly language for learning loops and printing “hello world.” in modern software engineering, python sits at the center of advanced computing. its strength…">
+                <a href="/blog/the-python-advantage.html" style="text-decoration:none;color:inherit;display:block">
+                    <img src="/images/articles/the-python-advantage.webp" alt="Cover image for The Python Advantage" width="1200" height="675" loading="lazy" decoding="async">
+                    <div class="meta">FEBRUARY 16, 2026 — 2 MIN READ</div>
+                    <h3>The Python Advantage</h3>
+                    <p>Python is no longer just a beginner-friendly language for learning loops and printing “Hello World.” In modern software engineering, Python sits at the center of advanced computing. Its strength…</p>
+                    <span class="read-more">CONTINUE READING &rarr;</span>
+                </a>
+                <div class="article-tags"><span>AI</span><span>Python</span><span>Security</span></div>
+            </article>
         </div>
 
         <footer>
-            <div>&copy; 1925-2026 AHMAD FAHIM</div>
-            <div>PRINTED IN GLOBAL NETWORK</div>
-            <div>VOL. VIII</div>
+            <div>&copy; 2026 Ahmad Fahim</div>
+            <div><a href="/projects.html">Archive</a> &middot; <a href="/blog.html">Articles</a></div>
+            <div><a href="/">Back to the cover &uarr;</a></div>
         </footer>
     </div>
 
-    <script>
-        const API_URL = '/api';
-
-        async function fetchBlogs() {
-            const container = document.getElementById('blog-container');
-            try {
-                const response = await fetch(`${API_URL}/blogs`);
-
-                if (!response.ok) {
-                    const errorData = await response.json().catch(() => ({}));
-                    throw new Error(errorData.error || `Server error: ${response.status}`);
-                }
-
-                const blogs = await response.json();
-
-                if (blogs.length === 0) {
-                    container.innerHTML = '<div style="font-family: \'Special Elite\'; grid-column: span 2;">NO ARTICLES FOUND IN FEED.</div>';
-                    return;
-                }
-
-                container.innerHTML = blogs.map(blog => `
-                    <div class="editorial-block">
-                        <a href="blog-detail.html?id=${blog.id}" style="text-decoration: none; color: inherit;">
-                            ${blog.image ? `<img src="${blog.image}" alt="${blog.title}" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ''}
-                            <div class="meta">
-                                ${new Date(blog.createdAt).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric'
-                })} — ${blog.author}
-                            </div>
-                            <h3>${blog.title}</h3>
-                            <p>${blog.excerpt}</p>
-                            <span class="read-more">CONTINUE READING →</span>
-                        </a>
-                    </div>
-                `).join('');
-            } catch (error) {
-                console.error('Error fetching blogs:', error);
-                container.innerHTML = `<div style="font-family: 'Special Elite'; grid-column: span 2; color: #d9534f;">⚠️ ERROR RETRIEVING FEED: ${error.message}</div>`;
-            }
-        }
-
-        fetchBlogs();
-
-        // Theme Toggle Logic
-        const themeToggle = document.getElementById('theme-toggle');
-        const body = document.body;
-
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'dark') {
-            body.classList.add('dark-mode');
-            themeToggle.textContent = 'Light Mode';
-        }
-
-        themeToggle.addEventListener('click', () => {
-            body.classList.toggle('dark-mode');
-            const isDark = body.classList.contains('dark-mode');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            themeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+<script>
+/* Search: progressive enhancement over the static list */
+(function () {
+    var input = document.getElementById('article-search');
+    var cards = document.querySelectorAll('#blog-container .editorial-block');
+    var count = document.getElementById('search-count');
+    if (!input || !cards.length) return;
+    var total = cards.length;
+    input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (card) {
+            var hay = card.getAttribute('data-search') || '';
+            var match = !q || hay.indexOf(q) !== -1;
+            card.hidden = !match;
+            if (match) shown++;
         });
-    </script>
+        if (count) count.textContent = q
+            ? shown + (shown === 1 ? ' match' : ' matches') + ' for “' + input.value + '”'
+            : total + ' articles';
+    });
+})();
+</script>
+
+<script>
+/* Theme toggle (bound after DOM is parsed; class applied at body open) */
+(function () {
+    var themeBtn = document.getElementById('theme-toggle');
+    function syncBtn() {
+        var dark = document.body.classList.contains('dark-mode');
+        if (themeBtn) {
+            themeBtn.textContent = dark ? 'Light Mode' : 'Dark Mode';
+            themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+    }
+    syncBtn();
+    if (themeBtn) themeBtn.addEventListener('click', function () {
+        var dark = document.body.classList.toggle('dark-mode');
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) { }
+        syncBtn();
+    });
+})();
+</script>
 </body>
 
 </html>
