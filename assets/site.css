@@ -67,7 +67,7 @@ p{max-width:62ch;margin:0}
 .eb{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .mut{color:var(--mute)}
 .small{font-size:13px}
-idden]{display:none!important}
+[hidden]{display:none!important}
 .row{flex-wrap:wrap;align-items:center;gap:10px;display:flex}
 main{overflow-x:clip}
 
