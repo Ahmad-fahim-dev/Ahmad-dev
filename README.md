@@ -2,6 +2,62 @@
 
 A simple portfolio website with blog and project management capabilities. Built with HTML, CSS, JavaScript, and Node.js/Express backend.
 
+
+## Static content layer (public pages)
+
+The public pages no longer depend on the API to render:
+
+- `data/projects.json` — the single source for the "Selected work" carousel,
+  the projects grid (`projects.html`) and the homepage stats. Fields:
+  `id, title, summary, category (ml|backend|data), tags[], image, imageAlt,
+  github, demo, featured, year`.
+- `data/articles.json` — the blog list (`blog.html`). Fields:
+  `slug, title, date, excerpt, readingTime, tags[]`.
+- `blog/<slug>.html` — one static page per article, generated from the shared
+  article template (styles in `style.css`, `.blog-content`).
+- After editing either data file, refresh the baked HTML lists the same way
+  (or edit the static markup by hand).
+
+Placeholders on purpose (fill these in):
+
+- `demo` URLs in `data/projects.json` (the "Live demo" button hides itself
+  while empty);
+- `FORM_ENDPOINT` in `assets/site.js` (Formspree/Web3Forms endpoint for the
+  contact form);
+- project screenshots live at `/images/projects/<id>.webp` — replace the
+  files, keep the names.
+
+## Binary assets — one-time push with authenticated git
+
+The deployment pipeline that produced this commit could only push text files
+(UTF-8). Raster assets are therefore served through transitional
+`vercel.json` rewrites that point each missing binary URL at an on-brand SVG
+stand-in. Vercel checks the filesystem **before** rewrites, so the moment
+the real files below are pushed, they win automatically — no other change is
+needed.
+
+Run this once from your local clone (you have the files in your working copy):
+
+```bash
+git add AA.webp og-image.png favicon.ico favicon-32.png apple-touch-icon.png \
+        images/projects/*.webp images/articles/*.webp AA.jpg
+git commit -m "Add raster assets: project screenshots, article covers, og-image, favicon set"
+git push origin main
+```
+
+What each file is:
+
+- `images/projects/<id>.webp` — real project screenshots (the carousel and
+  `projects.html` cards use them);
+- `images/articles/<slug>.webp` — real article cover images;
+- `og-image.png` — 1200x630 social preview card (link previews);
+- `favicon.ico` / `favicon-32.png` / `apple-touch-icon.png` — AF monogram
+  icon set (until pushed, the SVG `favicon.svg` serves via rewrite);
+- `AA.webp` — WebP version of the hero photo (<150KB; `AA.jpg` is the
+  fallback);
+- `AA.jpg` — optimized hero photo (the repo currently carries the original
+  5.6MB file; the optimized one is smaller).
+
 ## Features
 
 - **Portfolio Homepage** - Showcase your skills and experience
