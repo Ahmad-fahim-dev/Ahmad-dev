@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Page not found | Ahmad Fahim</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="The page you were looking for does not exist on Ahmad Fahim's portfolio site.">
+<meta name="theme-color" content="#e8e2d7">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#0F2C23'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<style>
+:root{color-scheme:light;--bg:#e8e2d7;--surface:#fff;--ink:#16171a;--mute:#474d52;--acc:#ff5a1f;--acc-ink:#a83608;--line:#16171a1f;--r:20px;--head:"Inter Tight","Inter",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f2c23;--surface:#17382d;--ink:#fcf6e9;--mute:#d0c8b4;--acc-ink:#ffb488;--line:#fff3d92e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc-ink);text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:20px 24px}
+.eb{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.switch{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+.switch:hover{color:var(--ink)}
+main{flex:1;display:grid;place-items:center;padding:24px}
+.card{max-width:560px;width:100%;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 48px -28px #16171a47;padding:56px 40px}
+h1{font-family:var(--head);font-weight:700;letter-spacing:-.025em;font-size:clamp(72px,18vw,128px);line-height:.95;margin:14px 0 10px}
+h1 i{font-style:normal;color:var(--acc)}
+p{margin:0 auto;max-width:40ch;color:var(--mute)}
+code{font:500 13px var(--mono);color:var(--acc-ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;word-break:break-all}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+.btn{display:inline-block;font:600 14px var(--head);text-transform:uppercase;letter-spacing:.04em;border-radius:12px;padding:14px 24px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{box-shadow:0 8px 24px -12px #16171a4d}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.primary:hover{background:var(--acc-ink);border-color:var(--acc-ink)}
+footer{padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="eb">AF — Ahmad Fahim</span>
+  <button id="t" class="switch" type="button" aria-pressed="false">Lights</button>
+</div>
+<main>
+  <div class="card">
+    <span class="eb">Error — page not found</span>
+    <h1><i>4</i>0<i>4</i></h1>
+    <p>This sheet never made it to press. The page you asked for — <code id="u"></code> — does not exist, moved, or was never published.</p>
+    <div class="cta">
+      <a class="btn primary" href="/">Back to the portfolio</a>
+      <a class="btn" href="/projects.html">Work</a>
+      <a class="btn" href="/blog.html">Articles</a>
+    </div>
+  </div>
+</main>
+<footer><span class="eb">Ahmad Fahim · AI Engineer &amp; Python Developer</span></footer>
+<script>
+try{var t=document.documentElement.dataset.theme==='dark';var b=document.getElementById('t');b.setAttribute('aria-pressed',String(t));b.textContent=t?'Lights on':'Lights off';b.addEventListener('click',function(){var d=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=d?'dark':'light';try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#0F2C23':'#e8e2d7';b.setAttribute('aria-pressed',String(d));b.textContent=d?'Lights on':'Lights off'})}catch(e){}
+try{document.getElementById('u').textContent=decodeURIComponent(location.pathname)}catch(e){}
+</script>
+</body>
+</html>
