@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Dossier — Ahmad Fahim</title>
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://ahmad-dev-two.vercel.app/projects.html">
+    <meta name="author" content="Ahmad Fahim">
+    <meta name="theme-color" content="#e8e2d7">
+
+    <!-- Fonts: non-render-blocking swap -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/animations.js" defer></script>
+    <!-- Vercel Web Analytics -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body>
+<script>
+/* Theme before first paint: the visitor's last choice, else the OS setting */
+(function () {
+    var dark = false;
+    try {
+        dark = localStorage.getItem('theme') === 'dark' ||
+            (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    } catch (e) { }
+    if (dark) document.body.classList.add('dark-mode');
+})();
+</script>
+<a class="skip" href="#main">Skip to content</a>
+
+    <div class="page-wrapper" id="main">
+        <header>
+            <nav aria-label="Primary">
+                <div class="nav-container">
+                    <div class="nav-links">
+                        <a href="/#about">About</a>
+                        <a href="/projects.html" class="active">Work</a>
+                        <a href="/#skills">Skills</a>
+                        <a href="/services.html">Services</a>
+                        <a href="/blog.html">Articles</a>
+                        <a href="/#contact">Contact</a>
+                    </div>
+                    <div class="nav-tools">
+                        <button class="theme-toggle" id="motion-toggle" type="button" aria-pressed="true">Motion: on</button>
+                        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <section id="dossier-header">
+            <h1 class="huge-title">PROJECT<br>DOSSIER</h1>
+            <div class="tagline-box">
+                ONE PAGE PER PROJECT — READ FROM THE WORK ARCHIVE
+            </div>
+        </section>
+
+        <div class="hr-double"></div>
+
+        <a href="/projects.html" class="read-more" style="display:block;margin-bottom:40px">&larr; RETURN TO THE ARCHIVE</a>
+
+        <!-- Fallback shell: with JavaScript, the record below is replaced by the
+             project pulled from /data/projects.json (?p=slug). -->
+        <article id="dossier" class="editorial-block">
+            <h3>Open a project to read its dossier</h3>
+            <p>This page renders the record for one project at a time. Pick any card in the work archive, or if scripts are unavailable, read the project summaries there directly.</p>
+            <div class="card-links"><a href="/projects.html" class="read-more">OPEN THE WORK ARCHIVE &rarr;</a></div>
+        </article>
+
+        <nav id="dossier-nav" aria-label="Adjacent projects" class="editorial-block" style="display:none;justify-content:space-between;border:none">
+            <a id="prev-project" class="read-more" href="/projects.html">&larr; PREVIOUS</a>
+            <a id="next-project" class="read-more" href="/projects.html">NEXT &rarr;</a>
+        </nav>
+
+        <footer style="flex-wrap:wrap;row-gap:12px">
+            <div>&copy; 2026 Ahmad Fahim</div>
+            <div><a href="/projects.html">Archive</a> &middot; <a href="/blog.html">Articles</a> &middot; <a href="/services.html">Services</a> &middot; <a href="/resume.html">Resume</a> &middot; <a href="/testimonials.html">Testimonials</a> &middot; <a href="/privacy.html">Privacy</a></div>
+            <div><a href="/">Back to the cover &uarr;</a></div>
+        </footer>
+    </div>
+
+<script>
+/* Theme toggle (bound after DOM is parsed; class applied at body open) */
+(function () {
+    var themeBtn = document.getElementById('theme-toggle');
+    function syncBtn() {
+        var dark = document.body.classList.contains('dark-mode');
+        if (themeBtn) {
+            themeBtn.textContent = dark ? 'Light Mode' : 'Dark Mode';
+            themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+    }
+    syncBtn();
+    if (themeBtn) themeBtn.addEventListener('click', function () {
+        var dark = document.body.classList.toggle('dark-mode');
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) { }
+        syncBtn();
+    });
+})();
+</script>
+
+<script>
+/* Dossier renderer: fetch /data/projects.json, locate ?p=<slug>, fill the page. */
+(function () {
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+    function q(id) { return document.getElementById(id); }
+
+    var slug = null;
+    try { slug = new URLSearchParams(window.location.search).get('p'); } catch (e) { }
+    if (!slug) return;
+
+    fetch('/data/projects.json', { headers: { 'Accept': 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (projects) {
+            if (!Array.isArray(projects)) throw new Error('bad data');
+            var i = -1;
+            for (var k = 0; k < projects.length; k++) {
+                if (projects[k].id === slug) { i = k; break; }
+            }
+            var host = q('dossier');
+            if (!host) return;
+
+            if (i === -1) {
+                host.innerHTML = '<h3>No such dossier</h3>'
+                    + '<p>No project matches <code>' + esc(slug) + '</code> in the archive.</p>'
+                    + '<div class="card-links"><a href="/projects.html" class="read-more">OPEN THE WORK ARCHIVE &rarr;</a></div>';
+                return;
+            }
+
+            var p = projects[i];
+            var catLabel = p.category === 'ml' ? 'Machine learning'
+                : p.category === 'backend' ? 'Backend' : 'Data';
+            var meta = [catLabel, p.year, (p.tags || []).join(' &middot; ')].filter(Boolean).join(' &middot; ');
+
+            var links = [];
+            if (p.github) links.push('<a href="' + esc(p.github) + '" target="_blank" rel="noopener noreferrer" class="read-more">SOURCE CODE &nearr;</a>');
+            /* TODO (Ahmad): when a project has a live deployment, it ships in data/projects.json
+               as "demo" and renders here automatically. */
+            links.push(p.demo
+                ? '<a href="' + esc(p.demo) + '" target="_blank" rel="noopener noreferrer" class="read-more">LIVE DEMO &nearr;</a>'
+                : '<span class="read-more" style="text-decoration:none;color:var(--ink-muted)">LIVE DEMO &mdash; TO BE PUBLISHED</span>');
+
+            host.innerHTML =
+                '<img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || p.title) + '" width="1280" height="853" decoding="async">'
+                + '<div class="meta">' + meta + '</div>'
+                + '<h2 style="font-size:clamp(2.2rem,5vw,3.5rem);margin-bottom:20px">' + esc(p.title) + '</h2>'
+                + '<p style="max-width:760px">' + esc(p.summary) + '</p>'
+                + '<p style="max-width:760px;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-muted)">ROLE &mdash; design and implementation, as documented in the repository. PROBLEM &amp; SOLUTION &mdash; see the summary above and the source.</p>'
+                + '<div class="card-links" style="display:flex;gap:24px;flex-wrap:wrap">' + links.join('') + '</div>';
+
+            var title = (p.title || 'Project') + ' — Ahmad Fahim';
+            document.title = title;
+            var md = document.querySelector('meta[name="description"]');
+            if (md) md.setAttribute('content', (p.summary || '').slice(0, 155));
+
+            /* Prev / next across the archive order */
+            var nav = q('dossier-nav');
+            if (nav && projects.length > 1) {
+                var prev = projects[(i - 1 + projects.length) % projects.length];
+                var next = projects[(i + 1) % projects.length];
+                var a = q('prev-project'), b = q('next-project');
+                a.href = '/project-detail.html?p=' + encodeURIComponent(prev.id);
+                a.textContent = '\u2190 ' + (prev.title || '').split(' \u2014 ')[0].toUpperCase();
+                b.href = '/project-detail.html?p=' + encodeURIComponent(next.id);
+                b.textContent = (next.title || '').split(' \u2014 ')[0].toUpperCase() + ' \u2192';
+                nav.style.display = 'flex';
+            }
+        })
+        .catch(function (err) {
+            console.error('Dossier: could not load /data/projects.json —', err);
+            var host = q('dossier');
+            if (host) {
+                host.innerHTML = '<h3>The archive could not be reached</h3>'
+                    + '<p>The dossier needs the project records, which could not be loaded just now. The summaries are also available in the work archive.</p>'
+                    + '<div class="card-links"><a href="/projects.html" class="read-more">OPEN THE WORK ARCHIVE &rarr;</a></div>';
+            }
+        });
+})();
+</script>
+</body>
+
+</html>
