@@ -6,7 +6,7 @@
     "excerpt": "The AI space moves fast… but sometimes a model release actually changes expectations.\r\nThat’s what happened with Claude Opus 4.6, the newest flagship ...",
     "image": "/images/articles/placeholder.svg",
     "author": "AHMAD FAHIM",
-    "createdAt": "2022026-02-11T19:06:19.530Z".replace("2022026","2026"),
+    "createdAt": "2026-02-11T19:06:19.530Z",
     "updatedAt": "2026-02-11T19:06:19.530Z",
     "_image_note": "TODO (Ahmad): original upload was never persisted (multer memoryStorage). Re-upload via admin or set image to a static path, then remove this key.",
     "_originalImage": "/uploads/808c129c-e9c7-46f2-9a22-0a6ee5a22e63-claude opus 4.6 (1).jpg"
