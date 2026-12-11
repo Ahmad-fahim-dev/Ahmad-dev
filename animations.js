@@ -250,8 +250,55 @@
     }
 
     /* ------------------------------------------------------------------ */
+    /* Site-navigation enrichment                                          */
+    /*                                                                    */
+    /* Newer pages (Services, Résumé, Testimonials, Privacy) are baked   */
+    /* into the nav/footer of pages that ship them statically. For every  */
+    /* older page that shares the standard header/footer, the links are   */
+    /* injected here instead — one script, uniform navigation everywhere. */
+    /* ------------------------------------------------------------------ */
+
+    function enrichNavigation() {
+        // Navbar: add a Services link before the Articles entry.
+        doc.querySelectorAll('nav .nav-links').forEach(function (links) {
+            if (links.querySelector('a[href="/services.html"]')) return;
+            var anchor = links.querySelector('a[href="/blog.html"]');
+            var link = doc.createElement('a');
+            link.href = '/services.html';
+            link.textContent = 'Services';
+            if (anchor) links.insertBefore(link, anchor);
+            else links.appendChild(link);
+        });
+
+        // Footer: append the newer pages to the archive row.
+        doc.querySelectorAll('footer a[href="/projects.html"]').forEach(function (a) {
+            var holder = a.parentNode;
+            if (!holder || holder.querySelector('a[href="/services.html"]')) return;
+            // Let the longer row wrap cleanly on narrow screens.
+            var foot = holder.parentNode;
+            if (foot && foot.tagName === 'FOOTER') {
+                foot.style.flexWrap = 'wrap';
+                foot.style.rowGap = '12px';
+            }
+            [
+                ['/services.html', 'Services'],
+                ['/resume.html', 'Resume'],
+                ['/testimonials.html', 'Testimonials'],
+                ['/privacy.html', 'Privacy']
+            ].forEach(function (item) {
+                holder.appendChild(doc.createTextNode(' \u00b7 '));
+                var l = doc.createElement('a');
+                l.href = item[0];
+                l.textContent = item[1];
+                holder.appendChild(l);
+            });
+        });
+    }
+
+    /* ------------------------------------------------------------------ */
 
     function init() {
+        enrichNavigation();
         maskTitleLines();
         initTypewriter();
         initStaticReveals();
