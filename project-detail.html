@@ -49,7 +49,7 @@
 </script>
 <a class="skip" href="#main">Skip to content</a>
 
-    <div class="page-wrapper" id="main">
+    <div class="page-wrapper">
         <header>
             <nav aria-label="Primary">
                 <div class="nav-container">
@@ -68,6 +68,7 @@
                 </div>
             </nav>
         </header>
+        <main id="main">
 
         <section id="dossier-header">
             <h1 class="huge-title">PROJECT<br>DOSSIER</h1>
@@ -83,7 +84,7 @@
         <!-- Fallback shell: with JavaScript, the record below is replaced by the
              project pulled from /data/projects.json (?p=slug). -->
         <article id="dossier" class="editorial-block">
-            <h3>Open a project to read its dossier</h3>
+            <h2 class="card-title">Open a project to read its dossier</h2>
             <p>This page renders the record for one project at a time. Pick any card in the work archive, or if scripts are unavailable, read the project summaries there directly.</p>
             <div class="card-links"><a href="/projects.html" class="read-more">OPEN THE WORK ARCHIVE &rarr;</a></div>
         </article>
@@ -100,6 +101,7 @@
             <p class="pd-lb-cap" id="pd-light-cap"></p>
         </div>
 
+        </main>
         <footer style="flex-wrap:wrap;row-gap:12px">
             <div>&copy; 2026 Ahmad Fahim</div>
             <div><a href="/projects.html">Archive</a> &middot; <a href="/blog.html">Articles</a> &middot; <a href="/services.html">Services</a> &middot; <a href="/resume.html">Resume</a> &middot; <a href="/testimonials.html">Testimonials</a> &middot; <a href="/privacy.html">Privacy</a></div>
@@ -153,7 +155,7 @@
             if (!host) return;
 
             if (i === -1) {
-                host.innerHTML = '<h3>No such dossier</h3>'
+                host.innerHTML = '<h2 class="card-title">No such dossier</h2>'
                     + '<p>No project matches <code>' + esc(slug) + '</code> in the archive.</p>'
                     + '<div class="card-links"><a href="/projects.html" class="read-more">OPEN THE WORK ARCHIVE &rarr;</a></div>';
                 return;
@@ -205,7 +207,7 @@
             console.error('Dossier: could not load /data/projects.json —', err);
             var host = q('dossier');
             if (host) {
-                host.innerHTML = '<h3>The archive could not be reached</h3>'
+                host.innerHTML = '<h2 class="card-title">The archive could not be reached</h2>'
                     + '<p>The dossier needs the project records, which could not be loaded just now. The summaries are also available in the work archive.</p>'
                     + '<div class="card-links"><a href="/projects.html" class="read-more">OPEN THE WORK ARCHIVE &rarr;</a></div>';
             }
