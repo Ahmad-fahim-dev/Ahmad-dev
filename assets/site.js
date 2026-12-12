@@ -813,7 +813,7 @@ window.ppRebind = function(){
         <a class="btn" href="blog/${esc(a.slug)}.html" style="justify-self:start;min-height:34px;font-size:13px">Continue reading</a>
       </div></li>`;
     }).join('');
-    count = $('#art-count');
+    const count = $('#art-count');
     if (count) count.textContent = String(articles.length);
   }).catch(err => console.error('Latest articles: could not load /data/articles.json —', err));
 })();
