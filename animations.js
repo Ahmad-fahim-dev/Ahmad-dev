@@ -348,6 +348,37 @@
     }
 
     /* ------------------------------------------------------------------ */
+    /* Current-page marking                                               */
+    /*                                                                    */
+    /* Pages highlight their own nav entry with .active; assistive tech  */
+    /* reads the same state from aria-current="page". Marked here so    */
+    /* one script covers every page, and guarded so markup that already  */
+    /* carries the attribute is left untouched. Blog articles credit the */
+    /* Articles entry; project dossiers credit Work.                     */
+    /* ------------------------------------------------------------------ */
+
+    function markCurrentNav() {
+        var path = location.pathname;
+        var wanted = '';
+        if (path === '/about.html') {
+            wanted = '/about.html';
+        } else if (path === '/projects.html' || path === '/project-detail.html') {
+            wanted = '/projects.html';
+        } else if (path === '/blog.html' || path.indexOf('/blog/') === 0) {
+            wanted = '/blog.html';
+        } else if (path === '/services.html') {
+            wanted = '/services.html';
+        }
+        if (!wanted) return;
+        doc.querySelectorAll('nav .nav-links a[href="' + wanted + '"]')
+            .forEach(function (a) {
+                if (!a.hasAttribute('aria-current')) {
+                    a.setAttribute('aria-current', 'page');
+                }
+            });
+    }
+
+    /* ------------------------------------------------------------------ */
     /* Pull-cord switch state (homepage only)                             */
     /*                                                                    */
     /* The cord is a role="switch", so its aria-checked must mirror the   */
@@ -376,6 +407,7 @@
 
     function init() {
         enrichNavigation();
+        markCurrentNav();
         fixLandmarks();
         syncCordSwitch();
         maskTitleLines();
