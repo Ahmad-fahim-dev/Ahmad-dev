@@ -7,6 +7,7 @@
  *  - IntersectionObserver scroll-reveal engine with per-grid stagger
  *  - MutationObserver support for API-injected cards (projects / articles)
  *  - Scroll-spy navigation highlighting + reading progress bar
+ *  - ARIA landmark repair (main/banner/contentinfo) on div-wrapped pages
  *
  * Degrades gracefully: hidden initial states only apply while <html>
  * carries .has-animations (set below), so a no-JS visit renders the
@@ -315,9 +316,68 @@
     }
 
     /* ------------------------------------------------------------------ */
+    /* Landmark repair                                                    */
+    /*                                                                    */
+    /* Older pages wrap the whole page in <div class="page-wrapper">,     */
+    /* so assistive tech sees no main/banner/contentinfo landmarks. A    */
+    /* guarded pass upgrades the wrapper and its header/footer with the  */
+    /* equivalent ARIA roles. The homepage ships a real <main> and        */
+    /* body-level header/footer, which keep their implicit roles and     */
+    /* are skipped by the guards below.                                  */
+    /* ------------------------------------------------------------------ */
+
+    function fixLandmarks() {
+        var main = doc.getElementById('main');
+        if (main && main.tagName === 'DIV' && !main.hasAttribute('role')) {
+            main.setAttribute('role', 'main');
+        }
+        var header = doc.querySelector('.page-wrapper > header');
+        if (header && !header.hasAttribute('role')) {
+            header.setAttribute('role', 'banner');
+        }
+        var footer = doc.querySelector('.page-wrapper > footer');
+        if (footer && !footer.hasAttribute('role')) {
+            footer.setAttribute('role', 'contentinfo');
+        }
+        // CMS article bodies open with a display <h1> that echoes the
+        // real title above .blog-content. Keep the visuals, drop the
+        // duplicate heading semantics (text stays available to AT).
+        doc.querySelectorAll('.blog-content h1').forEach(function (h) {
+            if (!h.hasAttribute('role')) h.setAttribute('role', 'presentation');
+        });
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Pull-cord switch state (homepage only)                             */
+    /*                                                                    */
+    /* The cord is a role="switch", so its aria-checked must mirror the   */
+    /* theme. assets/site.js owns the theme and flips <html data-theme>; */
+    /* this shared layer mirrors it whenever it changes, whatever the     */
+    /* boot order of the two scripts.                                     */
+    /* ------------------------------------------------------------------ */
+
+    function syncCordSwitch() {
+        var cordBtn = doc.getElementById('cord');
+        if (!cordBtn) return;
+        var sync = function () {
+            cordBtn.setAttribute('aria-checked',
+                doc.documentElement.dataset.theme === 'dark' ? 'true' : 'false');
+        };
+        sync();
+        if ('MutationObserver' in window) {
+            new MutationObserver(sync).observe(doc.documentElement, {
+                attributes: true,
+                attributeFilter: ['data-theme']
+            });
+        }
+    }
+
+    /* ------------------------------------------------------------------ */
 
     function init() {
         enrichNavigation();
+        fixLandmarks();
+        syncCordSwitch();
         maskTitleLines();
         initTypewriter();
         initStaticReveals();
