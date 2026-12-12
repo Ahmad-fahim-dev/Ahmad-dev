@@ -813,7 +813,7 @@ window.ppRebind = function(){
         <a class="btn" href="blog/${esc(a.slug)}.html" style="justify-self:start;min-height:34px;font-size:13px">Continue reading</a>
       </div></li>`;
     }).join('');
-    const count = $('#art-count');
+    count = $('#art-count');
     if (count) count.textContent = String(articles.length);
   }).catch(err => console.error('Latest articles: could not load /data/articles.json —', err));
 })();
@@ -857,6 +857,9 @@ const FORM_ENDPOINT = 'TODO';   /* e.g. https://formspree.io/f/xxxxxxxx */
       if (!res.ok) throw new Error('HTTP ' + res.status);
       if (status) status.textContent = 'Message sent — thank you. I will get back to you soon.';
       form.reset();
+      /* Confirmation page: a successful send lands on /thank-you.html.
+         (Formspree's own _next is not needed — this redirect covers it.) */
+      window.location.assign('/thank-you.html');
     } catch (err) {
       console.error('Contact form: message could not be sent —', err);
       if (status) status.textContent = 'Could not send the message just now — please reach me on LinkedIn or GitHub instead.';
