@@ -15,6 +15,19 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="/style.css">
     <script src="/animations.js" defer></script>
+    <style>
+        /* Screenshot lightbox — self-contained, no dependencies.
+           The dossier image is rendered inside a button (see the renderer
+           below); clicking it opens this overlay. */
+        .pd-shot { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+        .pd-shot img { cursor: zoom-in; }
+        .pd-hint { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink-muted); margin: 10px 0 28px; }
+        .pd-lightbox { position: fixed; inset: 0; z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(24, 20, 16, 0.93); padding: 24px; }
+        .pd-lightbox[hidden] { display: none; }
+        .pd-lightbox img { max-width: min(96vw, 1280px); max-height: 76vh; width: auto; height: auto; background: #e8e2d7; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5); }
+        .pd-lb-cap { color: #e8e2d7; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-align: center; max-width: 90vw; }
+        .pd-lb-close { position: fixed; top: 18px; right: 22px; }
+    </style>
     <!-- Vercel Web Analytics -->
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -79,6 +92,13 @@
             <a id="prev-project" class="read-more" href="/projects.html">&larr; PREVIOUS</a>
             <a id="next-project" class="read-more" href="/projects.html">NEXT &rarr;</a>
         </nav>
+
+        <!-- Full-size screenshot overlay (opened from the dossier image) -->
+        <div id="lightbox" class="pd-lightbox" hidden role="dialog" aria-modal="true" aria-label="Full-size screenshot">
+            <button class="theme-toggle pd-lb-close" id="pd-close" type="button">Close</button>
+            <img id="pd-light-img" src="" alt="">
+            <p class="pd-lb-cap" id="pd-light-cap"></p>
+        </div>
 
         <footer style="flex-wrap:wrap;row-gap:12px">
             <div>&copy; 2026 Ahmad Fahim</div>
@@ -153,7 +173,10 @@
                 : '<span class="read-more" style="text-decoration:none;color:var(--ink-muted)">LIVE DEMO &mdash; TO BE PUBLISHED</span>');
 
             host.innerHTML =
-                '<img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || p.title) + '" width="1280" height="853" decoding="async">'
+                '<button type="button" class="pd-shot" aria-label="View the screenshot full size">'
+                + '<img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || p.title) + '" data-title="' + esc(p.title) + '" width="1280" height="853" decoding="async">'
+                + '</button>'
+                + '<p class="pd-hint">CLICK THE SCREENSHOT TO VIEW IT FULL SIZE &middot; ESC OR CLOSE TO DISMISS</p>'
                 + '<div class="meta">' + meta + '</div>'
                 + '<h2 style="font-size:clamp(2.2rem,5vw,3.5rem);margin-bottom:20px">' + esc(p.title) + '</h2>'
                 + '<p style="max-width:760px">' + esc(p.summary) + '</p>'
@@ -187,6 +210,55 @@
                     + '<div class="card-links"><a href="/projects.html" class="read-more">OPEN THE WORK ARCHIVE &rarr;</a></div>';
             }
         });
+})();
+</script>
+
+<script>
+/* Screenshot lightbox: the dossier image opens full-size; Esc, the backdrop
+   or the Close button dismiss it; focus returns to the image that opened it. */
+(function () {
+    var box = document.getElementById('lightbox');
+    var host = document.getElementById('dossier');
+    if (!box || !host) return;
+    var img = document.getElementById('pd-light-img');
+    var cap = document.getElementById('pd-light-cap');
+    var opener = null;
+
+    function open(src, alt, title) {
+        if (!src) return;
+        img.src = src;
+        img.alt = alt || '';
+        cap.textContent = title || '';
+        opener = document.activeElement;
+        box.hidden = false;
+        document.body.style.overflow = 'hidden';
+        var close = document.getElementById('pd-close');
+        if (close) close.focus();
+    }
+
+    function close() {
+        box.hidden = true;
+        img.src = '';
+        cap.textContent = '';
+        document.body.style.overflow = '';
+        if (opener && opener.focus) opener.focus();
+        opener = null;
+    }
+
+    host.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t && t.tagName === 'IMG') {
+            e.preventDefault();
+            open(t.currentSrc || t.src, t.alt, t.getAttribute('data-title') || document.title);
+        }
+    });
+
+    var btn = document.getElementById('pd-close');
+    if (btn) btn.addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && !box.hidden) close();
+    });
 })();
 </script>
 </body>
