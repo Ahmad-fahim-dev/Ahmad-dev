@@ -270,6 +270,13 @@
             else links.appendChild(link);
         });
 
+        // Navbar: the standalone About page now exists, so point the About
+        // entry there instead of the homepage anchor. Pages already linking
+        // /about.html, and the homepage's own section nav, are left alone.
+        doc.querySelectorAll('nav .nav-links a[href="/#about"]').forEach(function (a) {
+            a.setAttribute('href', '/about.html');
+        });
+
         // Footer: append the newer pages to the archive row.
         doc.querySelectorAll('footer a[href="/projects.html"]').forEach(function (a) {
             var holder = a.parentNode;
@@ -292,6 +299,18 @@
                 l.textContent = item[1];
                 holder.appendChild(l);
             });
+        });
+
+        // Footer: prepend an About link to the archive row, skipped when
+        // the footer already carries one.
+        doc.querySelectorAll('footer a[href="/projects.html"]').forEach(function (a) {
+            var holder = a.parentNode;
+            if (!holder || holder.querySelector('a[href="/about.html"]')) return;
+            var about = doc.createElement('a');
+            about.href = '/about.html';
+            about.textContent = 'About';
+            holder.insertBefore(about, a);
+            holder.insertBefore(doc.createTextNode(' \u00b7 '), a);
         });
     }
 
