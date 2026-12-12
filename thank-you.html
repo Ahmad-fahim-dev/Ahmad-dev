@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank you — Ahmad Fahim</title>
+
+    <!-- Primary Meta Tags (transactional page: kept out of search) -->
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Message received — thank you for writing. The reply follows on LinkedIn.">
+    <meta name="author" content="Ahmad Fahim">
+    <meta name="theme-color" content="#e8e2d7">
+
+    <!-- The form lives on the cover page; that is the ranking URL. -->
+    <link rel="canonical" href="https://ahmad-dev-two.vercel.app/">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Fonts: non-render-blocking swap -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/animations.js" defer></script>
+    <!-- Vercel Web Analytics -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body>
+<script>
+/* Theme before first paint: the visitor's last choice, else the OS setting */
+(function () {
+    var dark = false;
+    try {
+        dark = localStorage.getItem('theme') === 'dark' ||
+            (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    } catch (e) { }
+    if (dark) document.body.classList.add('dark-mode');
+})();
+</script>
+<a class="skip" href="#main">Skip to content</a>
+
+    <div class="page-wrapper" id="main">
+        <header>
+            <nav aria-label="Primary">
+                <div class="nav-container">
+                    <div class="nav-links">
+                        <a href="/about.html">About</a>
+                        <a href="/projects.html">Work</a>
+                        <a href="/#skills">Skills</a>
+                        <a href="/services.html">Services</a>
+                        <a href="/blog.html">Articles</a>
+                        <a href="/#contact">Contact</a>
+                    </div>
+                    <div class="nav-tools">
+                        <button class="theme-toggle" id="motion-toggle" type="button" aria-pressed="true">Motion: on</button>
+                        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <section id="thanks-header">
+            <h1 class="huge-title">THANK<br>YOU</h1>
+            <div class="tagline-box">
+                MESSAGE RECEIVED — THE REPLY IS NEXT
+            </div>
+        </section>
+
+        <div class="hr-double"></div>
+
+        <section id="thanks">
+            <h2 data-label="01 — RECEIVED">Received</h2>
+            <div class="about-grid">
+                <div class="about-intro">
+                    <div class="tagline-box">THE FORM WENT THROUGH<br>NOTHING MORE TO SEND</div>
+                </div>
+                <div class="about-text">
+                    <p>Your message is on my desk — thank you for writing. I read everything, and I reply on LinkedIn first, usually within a day or two.</p>
+                    <p><span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted)">If nothing was sent from this browser just now, you followed this link directly — the form itself lives on the cover page.</span></p>
+                    <p><a class="read-more" href="/">BACK TO THE COVER &rarr;</a> &nbsp; <a class="read-more" href="https://linkedin.com/in/ahmad-fahim-594188350" target="_blank" rel="noopener noreferrer">REPLY FASTER ON LINKEDIN &nearr;</a> &nbsp; <a class="read-more" href="/projects.html">BROWSE THE ARCHIVE &rarr;</a></p>
+                </div>
+            </div>
+        </section>
+
+        <footer style="flex-wrap:wrap;row-gap:12px">
+            <div>&copy; 2026 Ahmad Fahim</div>
+            <div><a href="/projects.html">Archive</a> &middot; <a href="/blog.html">Articles</a> &middot; <a href="/services.html">Services</a> &middot; <a href="/resume.html">Resume</a> &middot; <a href="/testimonials.html">Testimonials</a> &middot; <a href="/privacy.html">Privacy</a></div>
+            <div><a href="/">Back to the cover &uarr;</a></div>
+        </footer>
+    </div>
+
+<script>
+/* Theme toggle (bound after DOM is parsed; class applied at body open) */
+(function () {
+    var themeBtn = document.getElementById('theme-toggle');
+    function syncBtn() {
+        var dark = document.body.classList.contains('dark-mode');
+        if (themeBtn) {
+            themeBtn.textContent = dark ? 'Light Mode' : 'Dark Mode';
+            themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+    }
+    syncBtn();
+    if (themeBtn) themeBtn.addEventListener('click', function () {
+        var dark = document.body.classList.toggle('dark-mode');
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) { }
+        syncBtn();
+    });
+})();
+</script>
+</body>
+
+</html>
