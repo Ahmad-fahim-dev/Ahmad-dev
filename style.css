@@ -312,7 +312,7 @@ nav a.active::after {
     filter: grayscale(0%);
 }
 
-.editorial-block h3 {
+.editorial-block h3, .editorial-block h2.card-title {
     font-size: 2rem;
     margin-bottom: 10px;
 }
@@ -799,12 +799,12 @@ footer {
     transform: scale(1.04);
 }
 
-.editorial-block h3 {
+.editorial-block h3, .editorial-block h2.card-title {
     position: relative;
     display: inline-block;
 }
 
-.editorial-block h3::after {
+.editorial-block h3::after, .editorial-block h2.card-title::after {
     content: "";
     position: absolute;
     left: 0;
@@ -815,7 +815,7 @@ footer {
     transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.editorial-block:hover h3::after {
+.editorial-block:hover h3::after, .editorial-block:hover h2.card-title::after {
     width: 100%;
 }
 
