@@ -265,6 +265,22 @@
     var btn = document.getElementById('pd-close');
     if (btn) btn.addEventListener('click', close);
     box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    /* Focus trap: Tab cycles inside the dialog while aria-modal is set */
+    box.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var nodes = box.querySelectorAll('button, a, input, select, textarea');
+        var items = [];
+        for (var j = 0; j < nodes.length; j++) {
+            var el = nodes[j];
+            if (el.tagName === 'A' && !el.getAttribute('href')) continue;
+            if (el.disabled) continue;
+            items.push(el);
+        }
+        if (!items.length) return;
+        var first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     document.addEventListener('keydown', function (e) {
         if ((e.key === 'Escape' || e.key === 'Esc') && !box.hidden) close();
     });
