@@ -27,6 +27,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css">
+<style>/* Screen-reader-only helper (new-tab link hints) */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>
 <!-- Vercel Web Analytics -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -143,8 +145,8 @@
           <p class="note ch-note" id="ch-note">Python · RAG · LangChain · FastAPI · 2026</p>
           <div class="row hud-ctl">
             <button type="button" class="go" id="ch-open">View full archive</button>
-            <a class="btn" id="ch-gh" hidden target="_blank" rel="noopener">GitHub ↗</a>
-            <a class="btn go" id="ch-demo" hidden target="_blank" rel="noopener">Live demo ↗</a>
+            <a class="btn" id="ch-gh" hidden target="_blank" rel="noopener">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="btn go" id="ch-demo" hidden target="_blank" rel="noopener">Live demo ↗<span class="sr-only"> (opens in a new tab)</span></a>
             <button type="button" id="ch-prev" aria-label="Previous project">←</button><button type="button" id="ch-next" aria-label="Next project">→</button>
           </div>
         </div>
@@ -193,7 +195,7 @@
       </div>
       <div class="sf-page">
         <div class="hf-top"><svg class="hf-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.4 7.4-8 9-4.6-1.6-8-4-8-9V7z" fill="#ff5a1f" opacity=".9"/><path d="M8.5 12.5l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2"/></svg><b>The Blog</b><span class="hf-search">Search articles…</span></div>
-        <div class="hf-profile"><span class="hf-av">AF</span><div><b>Ahmad Fahim</b><span>AI Engineer &amp; Python Developer</span></div></div>
+        <div class="hf-profile"><span class="hf-av" aria-hidden="true">AF</span><div><b>Ahmad Fahim</b><span>AI Engineer &amp; Python Developer</span></div></div>
         <div class="hf-tabs"><span>Articles <i id="art-count">17</i></span></div>
         <ul class="hf-grid" id="articles-grid">
           <li class="hf-card art k-tts"><div class="hf-prev"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8h24l8 8v40H16z" stroke-linejoin="round"/><path d="M24 26h16M24 34h16M24 42h10"/></svg></div>
@@ -202,7 +204,7 @@
           <div class="hf-body"><span class="hf-date">JUNE 15, 2026</span><a class="hf-id" href="blog/the-2026-ai-supercycle-which-flagship-llm-actually.html">The 2026 AI Supercycle: Which Flagship LLM Actually Deserves Your API Key?</a><p>The 2026 AI Supercycle: Which Flagship LLM Actually Deserves Your API Key? AI Systems Review The 2026 AI Supercycle: Which Flagshi…</p><a class="btn" href="blog/the-2026-ai-supercycle-which-flagship-llm-actually.html" style="justify-self:start;min-height:34px;font-size:13px">Continue reading</a></div></li>
           <li class="hf-card art k-tts"><div class="hf-prev"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8h24l8 8v40H16z" stroke-linejoin="round"/><path d="M24 26h16M24 34h16M24 42h10"/></svg></div>
           <div class="hf-body"><span class="hf-date">MAY 22, 2026</span><a class="hf-id" href="blog/ai-agents-become-the-new-race.html">AI Agents Become the New Race</a><p>AI Agents Become the New Race Technology / Artificial Intelligence AI Agents Become the New Race May 22, 2026 - AUTHOR: AHMAD FAHI…</p><a class="btn" href="blog/ai-agents-become-the-new-race.html" style="justify-self:start;min-height:34px;font-size:13px">Continue reading</a></div></li>
-          <li class="hf-card art k-ocr"><div class="hf-prev"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="32" cy="32" r="20"/><path d="M20 26h24M20 34h16M20 42h12"/></svg></div>
+          <li class="hf-card k-ocr"><div class="hf-prev"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="32" cy="32" r="20"/><path d="M20 26h24M20 34h16M20 42h12"/></svg></div>
           <div class="hf-body"><span class="hf-date">BLOG ARCHIVE</span><a class="hf-id" href="blog.html">Read all articles</a><p>Every article, one page — open the full archive.</p><a class="btn" href="blog.html" style="justify-self:start;min-height:34px;font-size:13px">Open the blog</a></div></li>
         </ul>
       </div>
@@ -375,9 +377,9 @@
       <div class="cvside">
         <p>For inquiries, collaborations, or general questions — point your phone at the code, or use the form. I reply on LinkedIn first.</p>
         <div class="row">
-          <a class="btn go" href="https://linkedin.com/in/ahmad-fahim-594188350" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="btn" href="https://github.com/Ahmad-fahim-dev" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="btn" href="https://x.com/AhmadFahim64754" target="_blank" rel="noopener">X ↗</a>
+          <a class="btn go" href="https://linkedin.com/in/ahmad-fahim-594188350" target="_blank" rel="noopener">LinkedIn ↗<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn" href="https://github.com/Ahmad-fahim-dev" target="_blank" rel="noopener">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn" href="https://x.com/AhmadFahim64754" target="_blank" rel="noopener">X ↗<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
         <form class="cform" id="contact-form" aria-label="Contact form" novalidate>
           <div class="fg"><label for="sender-name">Name</label><input type="text" id="sender-name" name="name" placeholder="Jane Doe" required autocomplete="name"></div>
@@ -400,7 +402,7 @@
     </div>
     <div class="so-r">
       <div class="so-sign"><svg class="sig" viewBox="0 0 200 50" aria-hidden="true"><path pathLength="1" d="M8 34c14-22 22 14 34-4s16-16 22 2 12 10 22-6 14-10 20 4 14 8 24-6 18-4 30 6"/></svg><p>Tell me the problem you want solved. I'll reply with how I'd start.</p></div>
-      <div class="row"><a class="btn go" href="https://linkedin.com/in/ahmad-fahim-594188350" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn" href="projects.html">See the archive</a></div>
+      <div class="row"><a class="btn go" href="https://linkedin.com/in/ahmad-fahim-594188350" target="_blank" rel="noopener">Connect on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><a class="btn" href="projects.html">See the archive</a></div>
     </div>
     <div class="so-l">
       <p class="note signoff-note" style="--note:#FFC59E;--tilt:-3deg"><b>One archive. Make it yours.</b><br>Inquiries, collaborations, questions.</p>
