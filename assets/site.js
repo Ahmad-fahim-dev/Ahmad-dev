@@ -93,6 +93,7 @@ try{ if (localStorage.getItem('sound') === '1' && soundBtn) soundBtn.setAttribut
 const cord = $('#cord'), root = document.documentElement;
 function applyTheme(t, meta=true){
   root.dataset.theme = t;
+  if (cord) cord.setAttribute('aria-checked', t === 'dark' ? 'true' : 'false');
   if (meta){
     const m = $('meta[name=theme-color]');
     if (m) m.content = t === 'dark' ? '#0f2c23' : '#e8e2d7';
@@ -900,3 +901,20 @@ const FORM_ENDPOINT = 'TODO';   /* e.g. https://formspree.io/f/xxxxxxxx */
     });
   });
 })();
+
+/* ---------- Phase 3 a11y: skip-link target + keyboard focus (index) ----------
+   #main becomes programmatically focusable so skip links move real focus;
+   contact inputs regain a strong :focus-visible outline; the mock search
+   chip text is darkened to pass WCAG AA contrast on its light chip. */
+(function phase3A11y(doc){
+  var m = doc.getElementById('main');
+  if (m && !m.hasAttribute('tabindex')) m.setAttribute('tabindex', '-1');
+  if (!doc.getElementById('a11y-focus-guard')) {
+    var st = doc.createElement('style');
+    st.id = 'a11y-focus-guard';
+    st.textContent = 'main:focus,main:focus-visible{outline:none}'
+      + '.cform input:focus-visible,.cform textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:14px}'
+      + '.hf-search{color:#6b7280}';
+    doc.head.appendChild(st);
+  }
+})(document);
