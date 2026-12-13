@@ -168,11 +168,11 @@
             var meta = [catLabel, p.year, (p.tags || []).join(' &middot; ')].filter(Boolean).join(' &middot; ');
 
             var links = [];
-            if (p.github) links.push('<a href="' + esc(p.github) + '" target="_blank" rel="noopener noreferrer" class="read-more">SOURCE CODE &nearr;</a>');
+            if (p.github) links.push('<a href="' + esc(p.github) + '" target="_blank" rel="noopener noreferrer" class="read-more">SOURCE CODE &nearr;<span class="sr-only"> (opens in a new tab)</span></a>');
             /* TODO (Ahmad): when a project has a live deployment, it ships in data/projects.json
                as "demo" and renders here automatically. */
             links.push(p.demo
-                ? '<a href="' + esc(p.demo) + '" target="_blank" rel="noopener noreferrer" class="read-more">LIVE DEMO &nearr;</a>'
+                ? '<a href="' + esc(p.demo) + '" target="_blank" rel="noopener noreferrer" class="read-more">LIVE DEMO &nearr;<span class="sr-only"> (opens in a new tab)</span></a>'
                 : '<span class="read-more" style="text-decoration:none;color:var(--ink-muted)">LIVE DEMO &mdash; TO BE PUBLISHED</span>');
 
             host.innerHTML =
@@ -183,7 +183,7 @@
                 + '<div class="meta">' + meta + '</div>'
                 + '<h2 style="font-size:clamp(2.2rem,5vw,3.5rem);margin-bottom:20px">' + esc(p.title) + '</h2>'
                 + '<p style="max-width:760px">' + esc(p.summary) + '</p>'
-                + '<p style="max-width:760px;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-muted)">ROLE &mdash; design and implementation, as documented in the repository. PROBLEM &amp; SOLUTION &mdash; see the summary above and the source.</p>'
+                + '<p style="max-width:760px;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-muted)">ROLE &mdash; design and implementation, as documented in the repository. PROBLEM &amp; SOLUTION — see the summary above and the source.</p>'
                 + '<div class="card-links" style="display:flex;gap:24px;flex-wrap:wrap">' + links.join('') + '</div>';
 
             var title = (p.title || 'Project') + ' — Ahmad Fahim';
@@ -250,7 +250,13 @@
 
     host.addEventListener('click', function (e) {
         var t = e.target;
-        if (t && t.tagName === 'IMG') {
+        if (t && t.tagName !== 'IMG') {
+            /* keyboard activation of the .pd-shot button reports the button,
+               not the image inside it; resolve the image either way */
+            var shot = t.closest ? t.closest('.pd-shot') : null;
+            t = shot ? shot.querySelector('img') : null;
+        }
+        if (t) {
             e.preventDefault();
             open(t.currentSrc || t.src, t.alt, t.getAttribute('data-title') || document.title);
         }
