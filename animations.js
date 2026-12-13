@@ -424,3 +424,18 @@
         init();
     }
 })();
+
+/* ---------- Phase 3 a11y: skip-link focus target + focus guards ----------
+   The skip link targets #main. Making <main> programmatically focusable
+   (tabindex=-1) lets every browser move real focus there on skip, and the
+   injected rule keeps the huge block outline from flashing while doing so. */
+(function phase3A11y(doc){
+  var m = doc.getElementById('main');
+  if (m && !m.hasAttribute('tabindex')) m.setAttribute('tabindex', '-1');
+  if (!doc.getElementById('a11y-focus-guard')) {
+    var st = doc.createElement('style');
+    st.id = 'a11y-focus-guard';
+    st.textContent = 'main:focus,main:focus-visible{outline:none}';
+    doc.head.appendChild(st);
+  }
+})(document);
