@@ -23,6 +23,8 @@ a{color:var(--acc-ink);text-decoration:none}
 .eb{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .switch{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
 .switch:hover{color:var(--ink)}
+.skip{position:fixed;top:10px;left:10px;z-index:200;background:#1a1a1a;color:#fff;border-radius:6px;padding:10px 16px;font:500 13px var(--mono);letter-spacing:.05em;text-decoration:none;transform:translateY(-300%);transition:transform .2s}
+.skip:focus-visible{transform:none}
 main{flex:1;display:grid;place-items:center;padding:24px}
 .card{max-width:560px;width:100%;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 48px -28px #16171a47;padding:56px 40px}
 h1{font-family:var(--head);font-weight:700;letter-spacing:-.025em;font-size:clamp(72px,18vw,128px);line-height:.95;margin:14px 0 10px}
@@ -32,17 +34,18 @@ code{font:500 13px var(--mono);color:var(--acc-ink);background:var(--bg);border:
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
 .btn{display:inline-block;font:600 14px var(--head);text-transform:uppercase;letter-spacing:.04em;border-radius:12px;padding:14px 24px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .btn:hover{box-shadow:0 8px 24px -12px #16171a4d}
-.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn.primary:hover{background:var(--acc-ink);border-color:var(--acc-ink)}
+.btn.primary{background:#d4400c;border-color:#d4400c;color:#fff}
+.btn.primary:hover{background:#a83608;border-color:#a83608}
 footer{padding:24px;text-align:center}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="bar">
   <span class="eb">AF — Ahmad Fahim</span>
   <button id="t" class="switch" type="button" aria-pressed="false">Lights</button>
 </div>
-<main>
+<main id="main">
   <div class="card">
     <span class="eb">Error — page not found</span>
     <h1><i>4</i>0<i>4</i></h1>
