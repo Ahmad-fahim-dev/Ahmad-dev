@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel - Ahmad Fahim</title>
     <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Admin panel for managing blog posts and projects on Ahmad Fahim's portfolio.">
     <style>
         * {
             margin: 0;
@@ -563,6 +564,12 @@
                 /* Prevents zoom on iOS */
             }
         }
+        .skip { position: absolute; left: -9999px; top: 0; background: #ffffff; color: #0a0a0a; padding: 10px 16px; z-index: 1001; border: 2px solid #0a0a0a; font-weight: 600; }
+        .skip:focus { left: 8px; top: 8px; }
+        :focus-visible { outline: 2px solid #4a9eff; outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) {
+            body { animation: none; }
+        }
     </style>
     <!-- Vercel Web Analytics -->
     <script>
@@ -572,6 +579,8 @@
 </head>
 
 <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <main id="main">
     <div class="container">
         <header>
             <h1>ADMIN PANEL</h1>
@@ -582,14 +591,14 @@
         <div id="login-section" class="login-container">
             <div class="login-box">
                 <h2>Admin Login</h2>
-                <div id="login-error"></div>
+                <div id="login-error" role="alert"></div>
                 <form id="login-form">
                     <div class="form-group">
-                        <label>Username</label>
+                        <label for="username">Username</label>
                         <input type="text" id="username" placeholder="Enter username" required>
                     </div>
                     <div class="form-group">
-                        <label>Password</label>
+                        <label for="password">Password</label>
                         <input type="password" id="password" placeholder="Enter password" required>
                     </div>
                     <button type="submit" class="submit-btn">Login</button>
@@ -612,21 +621,21 @@
             <div id="blogs-tab" class="tab-content">
                 <div class="section">
                     <h3 id="blog-form-title">Add New Blog</h3>
-                    <div id="blog-message"></div>
+                    <div id="blog-message" role="alert"></div>
                     <form id="blog-form">
                         <input type="hidden" id="blog-id">
                         <div class="form-group">
-                            <label>Title *</label>
+                            <label for="blog-title">Title *</label>
                             <input type="text" id="blog-title" required>
                         </div>
                         <div class="form-group">
                             <label>Content *</label>
                             <div class="content-mode-tabs">
                                 <button type="button" class="content-mode-tab active" onclick="switchContentMode('writing')">
-                                    <span class="tab-icon">✏️</span> Writing
+                                    <span class="tab-icon" aria-hidden="true">✏️</span> Writing
                                 </button>
                                 <button type="button" class="content-mode-tab" onclick="switchContentMode('html')">
-                                    <span class="tab-icon">&lt;/&gt;</span> HTML Code
+                                    <span class="tab-icon" aria-hidden="true">&lt;/&gt;</span> HTML Code
                                 </button>
                             </div>
                             
@@ -651,24 +660,24 @@
                                     <button type="button" onclick="clearFormatting()" title="Clear Formatting">✕
                                         Clear</button>
                                 </div>
-                                <div id="blog-content" class="content-editor" contenteditable="true"></div>
+                                <div id="blog-content" class="content-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Article content"></div>
                             </div>
                             
                             <!-- HTML Mode: Raw Code Editor -->
                             <div id="html-mode" style="display: none;">
-                                <textarea id="blog-content-html" class="html-source-editor" placeholder="Paste your complete HTML code here...&#10;&#10;Supports:&#10;• Images (<img>)&#10;• Tables&#10;• Graphs & Charts&#10;• Videos&#10;• Any HTML elements"></textarea>
+                                <textarea id="blog-content-html" class="html-source-editor" aria-label="HTML source code" placeholder="Paste your complete HTML code here...&#10;&#10;Supports:&#10;• Images (<img>)&#10;• Tables&#10;• Graphs & Charts&#10;• Videos&#10;• Any HTML elements"></textarea>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Excerpt</label>
+                            <label for="blog-excerpt">Excerpt</label>
                             <input type="text" id="blog-excerpt" placeholder="Short description">
                         </div>
                         <div class="form-group">
-                            <label>Author</label>
+                            <label for="blog-author">Author</label>
                             <input type="text" id="blog-author" value="Admin">
                         </div>
                         <div class="form-group">
-                            <label>Image</label>
+                            <label for="blog-image">Image</label>
                             <input type="file" id="blog-image" accept="image/*">
                         </div>
                         <button type="submit" class="submit-btn">Save Blog</button>
@@ -687,31 +696,31 @@
             <div id="projects-tab" class="tab-content hidden">
                 <div class="section">
                     <h3 id="project-form-title">Add New Project</h3>
-                    <div id="project-message"></div>
+                    <div id="project-message" role="alert"></div>
                     <form id="project-form">
                         <input type="hidden" id="project-id">
                         <div class="form-group">
-                            <label>Project Title *</label>
+                            <label for="project-title">Project Title *</label>
                             <input type="text" id="project-title" required>
                         </div>
                         <div class="form-group">
-                            <label>Description *</label>
+                            <label for="project-description">Description *</label>
                             <textarea id="project-description" required></textarea>
                         </div>
                         <div class="form-group">
-                            <label>Technologies (comma-separated)</label>
+                            <label for="project-technologies">Technologies (comma-separated)</label>
                             <input type="text" id="project-technologies" placeholder="Python, React, Node.js">
                         </div>
                         <div class="form-group">
-                            <label>GitHub Link</label>
+                            <label for="project-github">GitHub Link</label>
                             <input type="url" id="project-github" placeholder="https://github.com/...">
                         </div>
                         <div class="form-group">
-                            <label>Live Demo Link</label>
+                            <label for="project-live">Live Demo Link</label>
                             <input type="url" id="project-live" placeholder="https://...">
                         </div>
                         <div class="form-group">
-                            <label>Project Image</label>
+                            <label for="project-image">Project Image</label>
                             <input type="file" id="project-image" accept="image/*">
                         </div>
                         <button type="submit" class="submit-btn">Save Project</button>
@@ -727,6 +736,7 @@
             </div>
         </div>
     </div>
+    </main>
 
     <script>
         const API_URL = '/api';
