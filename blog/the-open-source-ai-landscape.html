@@ -58,7 +58,7 @@
 </script>
 <a class="skip" href="#main">Skip to content</a>
 
-    <div class="page-wrapper" id="main">
+    <div class="page-wrapper">
         <header>
             <nav aria-label="Primary">
                 <div class="nav-container">
@@ -76,6 +76,7 @@
                 </div>
             </nav>
         </header>
+        <main id="main">
 
         <a href="/blog.html" class="read-more" style="display:block;margin-bottom:40px">&larr; RETURN TO ARTICLES</a>
 
@@ -103,11 +104,11 @@
 
   <div>
     <span>Field Report · Updated August 2026</span>
-    <h1>
+    <h2 style="font-size:2em;margin:0;padding-bottom:0;border-bottom:none;line-height:1;letter-spacing:-0.02em;display:block">
       Open Source AI,
       <span>Local Inference</span>,
       <span>and the Hardware Ceiling.</span>
-    </h1>
+    </h2>
     <p>
       In four months the open-weight frontier exploded from DeepSeek V4 Pro's 1.6T parameters to Kimi K3's
       2.8T — but running any of them on your own silicon exposes a brutal truth: the bottleneck is not the
@@ -815,6 +816,7 @@ curl http://localhost:11434/v1/chat/completions \
         Possible but bounded. A Jetson Orin Nano with TensorRT can sustain 100+ FPS on YOLOv8n for real-time vision; a Raspberry Pi 5 manages 5–15 FPS on the same model via CPU. For LLMs, edge deployment means sub-3B quantized models (Phi-3 Mini runs at 12+ tok/s on an iPhone A16). None of the 2026 frontier open models — Kimi K3, GLM-5.2, Qwen 3.8-Max, DeepSeek V4 Pro — are edge-deployable; thermal throttling alone collapses sustained throughput by 30%+ on compact silicon.
       </div>
     
+
   </div>
 </section>
 
@@ -822,14 +824,14 @@ curl http://localhost:11434/v1/chat/completions \
   <div>
     <div>
       <div>
-        <h4>Field Report</h4>
+        <h3 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;font-style:italic;text-transform:none;letter-spacing:normal;margin:1.8em 0 0.5em;line-height:inherit">Field Report</h3>
         <p>
           A standing reference on open-source AI, local inference, and the hardware that constrains both.
           Refreshed on every major open-model release.
         </p>
       </div>
       <div>
-        <h4>Sections</h4>
+        <h3 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;font-style:italic;text-transform:none;letter-spacing:normal;margin:1.8em 0 0.5em;line-height:inherit">Sections</h3>
         <ul>
           <li><a href="#landscape">The Landscape</a></li>
           <li><a href="#hierarchy">Frontier Hierarchy</a></li>
@@ -840,7 +842,7 @@ curl http://localhost:11434/v1/chat/completions \
         </ul>
       </div>
       <div>
-        <h4>Sources</h4>
+        <h3 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;font-style:italic;text-transform:none;letter-spacing:normal;margin:1.8em 0 0.5em;line-height:inherit">Sources</h3>
         <ul>
           <li>Moonshot AI · Kimi K3 blog</li>
           <li>Z.ai · GLM-5.2 release</li>
@@ -860,6 +862,7 @@ curl http://localhost:11434/v1/chat/completions \
 
         <a href="/blog.html" class="read-more" style="display:block;margin-top:40px">&larr; RETURN TO ARTICLES</a>
 
+        </main>
         <footer>
             <div>&copy; 2026 Ahmad Fahim</div>
             <div><a href="/projects.html">Archive</a> &middot; <a href="/blog.html">Articles</a></div>
