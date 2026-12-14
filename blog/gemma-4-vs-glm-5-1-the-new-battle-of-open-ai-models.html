@@ -58,7 +58,7 @@
 </script>
 <a class="skip" href="#main">Skip to content</a>
 
-    <div class="page-wrapper" id="main">
+    <div class="page-wrapper">
         <header>
             <nav aria-label="Primary">
                 <div class="nav-container">
@@ -76,6 +76,7 @@
                 </div>
             </nav>
         </header>
+        <main id="main">
 
         <a href="/blog.html" class="read-more" style="display:block;margin-bottom:40px">&larr; RETURN TO ARTICLES</a>
 
@@ -90,11 +91,11 @@
             <div class="blog-content">
 <div>
             <span>AI Model Comparison · 2026</span>
-            <h1>
+            <h2 style="font-size:2em;margin:0;padding-bottom:0;border-bottom:none;line-height:1;letter-spacing:-0.02em;display:block">
                 <span>Gemma 4</span>
                 <span> vs </span>
                 <span>GLM 5.1</span>
-            </h1>
+            </h2>
             <p>The definitive open-weight model comparison — benchmarks, architecture, coding, reasoning, and real-world deployment.</p>
             <div>
                 <span><span>April 2026</span> — Latest Data</span>
@@ -786,19 +787,19 @@ print(response.choices[0].message.content)</pre></code>
 
         <div>
             <div>
-                <h4>Tip 1: Match the Variant to Deployment</h4>
+                <h3 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;font-style:italic;text-transform:none;letter-spacing:normal;margin:1.8em 0 0.5em;line-height:inherit">Tip 1: Match the Variant to Deployment</h3>
                 <p>Use E2B for mobile, E4B for laptops, 26B A4B for single-GPU servers, and 31B for maximum local capability. Gemma 4's size range is a feature — use it.</p>
             </div>
             <div>
-                <h4>Tip 2: Leverage Object Detection</h4>
+                <h3 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;font-style:italic;text-transform:none;letter-spacing:normal;margin:1.8em 0 0.5em;line-height:inherit">Tip 2: Leverage Object Detection</h3>
                 <p>Gemma 4 outputs JSON bounding boxes natively. Skip dedicated vision models for UI testing, document parsing, and visual QA tasks.</p>
             </div>
             <div>
-                <h4>Tip 3: Use Reasoning Traces</h4>
+                <h3 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;font-style:italic;text-transform:none;letter-spacing:normal;margin:1.8em 0 0.5em;line-height:inherit">Tip 3: Use Reasoning Traces</h3>
                 <p>GLM 5.1 produces structured reasoning output. Parse these traces for verification, debugging, and compliance auditing.</p>
             </div>
             <div>
-                <h4>Tip 4: Quantize Aggressively for Edge</h4>
+                <h3 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;font-style:italic;text-transform:none;letter-spacing:normal;margin:1.8em 0 0.5em;line-height:inherit">Tip 4: Quantize Aggressively for Edge</h3>
                 <p>Both models support 4-bit quantization with minimal quality loss. For edge deployment, 4-bit E4B runs on 8 GB VRAM — accessible on most modern laptops.</p>
             </div>
         </div>
@@ -915,6 +916,7 @@ graph TD
 
         <a href="/blog.html" class="read-more" style="display:block;margin-top:40px">&larr; RETURN TO ARTICLES</a>
 
+        </main>
         <footer>
             <div>&copy; 2026 Ahmad Fahim</div>
             <div><a href="/projects.html">Archive</a> &middot; <a href="/blog.html">Articles</a></div>
