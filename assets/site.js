@@ -820,11 +820,12 @@ window.ppRebind = function(){
 })();
 
 /* ------------------------------------------------------------
-   A3. CONTACT FORM — posts to FORM_ENDPOINT (Formspree /
-   Web3Forms). Replace the TODO value with your endpoint to go
-   live. States are announced in the #form-status aria-live line;
-   the hidden honeypot silently discards bots.                  */
-const FORM_ENDPOINT = 'TODO';   /* e.g. https://formspree.io/f/xxxxxxxx */
+   A3. CONTACT FORM — posts to FORM_ENDPOINT (the Express
+   /api/contact route; a Formspree/Web3Forms URL works too).
+   States are announced in the #form-status aria-live line;
+   the hidden honeypot silently discards bots (mirrored to
+   the server, which drops non-empty "website" values).     */
+const FORM_ENDPOINT = '/api/contact';   /* Express endpoint; a Formspree URL (https://formspree.io/f/xxxxxxxx) works too */
 (function contactForm(){
   const form = $('#contact-form');
   if (!form) return;
@@ -851,6 +852,8 @@ const FORM_ENDPOINT = 'TODO';   /* e.g. https://formspree.io/f/xxxxxxxx */
           name: $('#sender-name').value,
           email: $('#sender-email').value,
           message: $('#sender-message').value,
+          /* honeypot mirror: server drops submissions where this is non-empty */
+          website: (trap && trap.value) ? trap.value : '',
         }),
         signal: ctl.signal,
       });
