@@ -48,3 +48,21 @@ ON CONFLICT (username)
 DO UPDATE SET password = EXCLUDED.password;
 
 -- Note: I will replace the hash above with the one generated in the next step.
+
+-- 6. Create 'contact_messages' table (portfolio contact form)
+--    RLS: anon may only INSERT (bots/spam cannot read messages back).
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+ALTER TABLE contact_messages ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "anon can insert contact messages" ON contact_messages;
+CREATE POLICY "anon can insert contact messages"
+  ON contact_messages FOR INSERT
+  TO anon
+  WITH CHECK (true);

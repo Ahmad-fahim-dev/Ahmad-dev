@@ -72,7 +72,7 @@ app.use('/api/', limiter);
 
 // Stricter Rate Limiting for Login
 const loginLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
+  windowMs: 15 * 60 * 1000,
   max: 20, // Limit each IP to 20 login requests per windowMs
   message: 'Too many login attempts from this IP, please try again after 15 minutes.'
 });
@@ -661,6 +661,54 @@ app.delete('/api/projects/:id', authenticateToken, async (req, res) => {
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', supabase: isConnected, timestamp: new Date().toISOString() });
+});
+
+// Contact form submission (from the portfolio contact form on index.html)
+// Rate limiting: covered by the general /api/ limiter above (100 req / 15 min / IP).
+const CONTACT_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+app.post('/api/contact', async (req, res) => {
+  try {
+    const body = req.body || {};
+    // Honeypot: the hidden #form-gotcha field is sent as "website".
+    // Humans never see or fill it; bots that do are silently dropped.
+    const gotcha = String(body.website || '').trim();
+    if (gotcha !== '') {
+      return res.status(201).json({ ok: true });
+    }
+
+    const name = String(body.name || '').trim();
+    const email = String(body.email || '').trim();
+    const message = String(body.message || '').trim();
+
+    if (!name || name.length > 100) {
+      return res.status(400).json({ error: 'Please provide your name (1-100 characters).' });
+    }
+    if (!CONTACT_EMAIL_RE.test(email) || email.length > 254) {
+      return res.status(400).json({ error: 'Please provide a valid email address.' });
+    }
+    if (!message || message.length > 2000) {
+      return res.status(400).json({ error: 'Please provide a message (1-2000 characters).' });
+    }
+
+    if (!isConnected) {
+      console.error('Contact form error: Supabase not connected');
+      return res.status(500).json({ error: 'Message service is unavailable right now.' });
+    }
+
+    const { error } = await supabase
+      .from('contact_messages')
+      .insert([{ name, email, message }]);
+
+    if (error) {
+      console.error('Supabase contact insert error:', error);
+      return res.status(500).json({ error: 'Could not save the message right now.' });
+    }
+
+    res.status(201).json({ ok: true });
+  } catch (error) {
+    console.error('Error handling contact submission:', error);
+    res.status(500).json({ error: 'Server error' });
+  }
 });
 
 // Export the app for use in server.js
