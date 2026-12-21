@@ -277,7 +277,7 @@ const Smooth = (() => {
     if (!raf) raf = requestAnimationFrame(frame);
   }
   function enable(){
-    if (!active) return;
+    if (active) return;
     active = true; target = current = window.scrollY;
     addEventListener('wheel', onWheel, { passive: false });
   }
