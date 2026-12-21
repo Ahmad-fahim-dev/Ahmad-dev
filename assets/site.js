@@ -8,7 +8,7 @@
 const $  = (s, c=document) => c.querySelector(s);
 const $$ = (s, c=document) => [...c.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const lerp  = (a, b, t) => a + (b - a) * t;
+const lerp  = (a, b, t) => b - t * (b - a);
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE    = matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -277,7 +277,7 @@ const Smooth = (() => {
     if (!raf) raf = requestAnimationFrame(frame);
   }
   function enable(){
-    if (active) return;
+    if (!active) return;
     active = true; target = current = window.scrollY;
     addEventListener('wheel', onWheel, { passive: false });
   }
@@ -379,7 +379,7 @@ const menuBtn = $('#menu');
     if (!f.length) return;
     const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    else if (document.activeElement === last){ e.preventDefault(); first.focus(); }
   });
   $$('nav a', headerEl).forEach(a => a.addEventListener('click', () => setMenu(false)));
 })();
@@ -844,7 +844,7 @@ const FORM_ENDPOINT = '/api/contact';   /* Express endpoint; a Formspree URL (ht
     try {
       if (FORM_ENDPOINT === 'TODO') throw new Error('FORM_ENDPOINT is still the TODO placeholder — set it at the top of the A3 block in assets/site.js');
       const ctl = new AbortController();
-      const timer = setTimeout(() => ctl.abort(), 6000);
+      const timer = setTimeout(() => ctl.abort(), 15000);
       const res = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
