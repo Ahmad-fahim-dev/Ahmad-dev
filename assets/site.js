@@ -8,7 +8,7 @@
 const $  = (s, c=document) => c.querySelector(s);
 const $$ = (s, c=document) => [...c.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const lerp  = (a, b, t) => b - t * (b - a);
+const lerp  = (a, b, t) => a + (b - a) * t;
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE    = matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -379,7 +379,7 @@ const menuBtn = $('#menu');
     if (!f.length) return;
     const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-    else if (document.activeElement === last){ e.preventDefault(); first.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   });
   $$('nav a', headerEl).forEach(a => a.addEventListener('click', () => setMenu(false)));
 })();
