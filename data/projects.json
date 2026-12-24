@@ -13,7 +13,7 @@
       "TypeScript"
     ],
     "image": "/images/projects/pdfsage.webp",
-    "imageAlt": "PDFsage document question-and-answer interface screenshot",
+    "imageAlt": "PDFSage app screenshot: workspace with the document library and an answered question about a quarterly report, with source citations from the PDF",
     "github": "https://github.com/Ahmad-fahim-dev/PDFsage-ask-from-your-uploads",
     "demo": "",
     "featured": true,
@@ -32,8 +32,8 @@
       "React",
       "FastAPI"
     ],
-    "image": "/images/projects/articlelab.webp",
-    "imageAlt": "ArticleLab multi-agent article generation dashboard screenshot",
+    "image": "/images/projects/placeholder-articlelab.svg",
+    "imageAlt": "ArticleLab screenshot placeholder — real screenshot of the multi-agent article writing system to be added",
     "github": "https://github.com/Ahmad-fahim-dev/ArticleLab-Multiagent-Article-writing-system",
     "demo": "",
     "featured": true,
@@ -51,7 +51,7 @@
       "React"
     ],
     "image": "/images/projects/clipforge.webp",
-    "imageAlt": "ClipForge AI social media automation dashboard screenshot",
+    "imageAlt": "ClipForge dashboard screenshot: dark content-automation interface with channels, videos and clips stats and pipeline status panels",
     "github": "https://github.com/Ahmad-fahim-dev/ClipForge-auto-social-engine",
     "demo": "",
     "featured": true,
@@ -69,7 +69,7 @@
       "React"
     ],
     "image": "/images/projects/keychain.webp",
-    "imageAlt": "KeyChain password manager application interface screenshot",
+    "imageAlt": "KeyChain app screenshot: password manager vault listing saved credentials for github.com and linkedin.com with masked passwords",
     "github": "https://github.com/Ahmad-fahim-dev/-Password-Manage",
     "demo": "",
     "featured": false,
@@ -86,7 +86,7 @@
       "JavaScript"
     ],
     "image": "/images/projects/youtube-downloader.webp",
-    "imageAlt": "YouTube Playlist Downloader web application interface screenshot",
+    "imageAlt": "Playlist downloader app screenshot: dark landing page with the download form and feature cards of the YouTube playlist tool",
     "github": "https://github.com/Ahmad-fahim-dev/Youtube_Playist_Dowloader",
     "demo": "",
     "featured": false,
