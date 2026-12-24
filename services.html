@@ -1,200 +1,228 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Services — Ahmad Fahim</title>
-
-    <!-- Primary Meta Tags -->
-    <meta name="title" content="Services — Ahmad Fahim">
-    <meta name="description" content="Services of Ahmad Fahim — AI and LLM application engineering, Python backend development, and data &amp; ML pipelines. How the work is run, and how to start a project.">
-    <meta name="author" content="Ahmad Fahim">
-    <meta name="theme-color" content="#e8e2d7">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ahmad-dev-two.vercel.app/services.html">
-    <meta property="og:title" content="Services — Ahmad Fahim">
-    <meta property="og:description" content="AI and LLM application engineering, Python backend development, and data &amp; ML pipelines. How the work is run, and how to start a project.">
-    <meta property="og:image" content="https://ahmad-dev-two.vercel.app/og-image.png">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://ahmad-dev-two.vercel.app/services.html">
-    <meta property="twitter:title" content="Services — Ahmad Fahim">
-    <meta property="twitter:description" content="AI and LLM application engineering, Python backend development, and data &amp; ML pipelines. How the work is run, and how to start a project.">
-    <meta property="twitter:image" content="https://ahmad-dev-two.vercel.app/og-image.png">
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://ahmad-dev-two.vercel.app/services.html">
-    <link rel="icon" href="/favicon.ico" sizes="48x48">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-    <!-- Fonts: non-render-blocking swap -->
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="/style.css">
-    <script src="/animations.js" defer></script>
-    <!-- Vercel Web Analytics -->
-    <script>
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services &#8212; Ahmad Fahim</title>
+<!-- Primary Meta Tags -->
+<meta name="title" content="Services &#8212; Ahmad Fahim">
+<meta name="description" content="Services of Ahmad Fahim &#8212; AI and LLM application engineering, Python backend development, and data &amp; ML pipelines. How the work is run, and how to start a project.">
+<meta name="author" content="Ahmad Fahim">
+<meta name="theme-color" content="#e8e2d7">
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahmad-dev-two.vercel.app/services.html">
+<meta property="og:title" content="Services &#8212; Ahmad Fahim">
+<meta property="og:description" content="AI and LLM application engineering, Python backend development, and data &amp; ML pipelines. How the work is run, and how to start a project.">
+<meta property="og:image" content="https://ahmad-dev-two.vercel.app/og-image.png">
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://ahmad-dev-two.vercel.app/services.html">
+<meta property="twitter:title" content="Services &#8212; Ahmad Fahim">
+<meta property="twitter:description" content="AI and LLM application engineering, Python backend development, and data &amp; ML pipelines. How the work is run, and how to start a project.">
+<meta property="twitter:image" content="https://ahmad-dev-two.vercel.app/og-image.png">
+<link rel="canonical" href="https://ahmad-dev-two.vercel.app/services.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Screen-reader-only helper (new-tab link hints) */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Sub-page hero: same intro animation, single column, no full-height pinning */
+#s01{padding-top:clamp(40px,7svh,80px);padding-bottom:clamp(36px,6svh,64px)}
+@media (width>=1100px){
+  #s01{height:auto;min-height:0;grid-template-rows:none;overflow:visible}
+  #s01>*{grid-area:auto}
+}
+/* Current page marker in the shared nav */
+header nav a[aria-current=page]{color:var(--acc-ink);font-weight:600}
+/* Offering: four lanyard badges instead of five */
+.badges-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* The big statement, in the voice of the cover's about page */
+.say{max-width:20em;font:650 clamp(30px,4.6vw,64px)/1.08 var(--head);letter-spacing:-.035em;text-wrap:balance;margin:8px 0 22px}
+/* Terms note sits under the binder */
+.terms-note{justify-self:start;margin-top:26px}
+/* Closing CTA */
+.svc-cta{justify-items:center;text-align:center;gap:26px}
+.svc-cta .sh{justify-content:center}
+.svc-cta .so-sign{justify-items:center;max-width:44ch}
+.svc-cta .sig{max-width:180px}
+@media (width<=1099px){.svc-cta{justify-items:start;text-align:left}}
+/* Hero side panel: fills the right half on wide screens */
+.hero-side{display:grid;gap:22px;justify-items:start;margin-top:10px}
+@media (width>=1100px){
+  #s01{grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr);column-gap:clamp(32px,4vw,72px);align-items:center}
+  #s01>.eb,#s01>h1,#s01>.tag,#s01>.proof,#s01>.row{grid-column:1}
+  #s01>.hero-side{grid-column:2;grid-row:1/span 6;align-self:center;justify-self:end;max-width:330px;margin-top:0}
+  #s01>.hero-side>*{width:100%}
+}
+</style>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- Fonts, exactly as the cover: Inter Tight / Inter / IBM Plex Mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"></noscript>
+<!-- Theme before first paint (no flash): the visitor's last choice, else the OS setting -->
+<script>try{var t=localStorage.getItem('theme');t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#0F2C23'}catch(e){document.documentElement.dataset.theme='light'}</script>
 </head>
-
 <body>
-<script>
-/* Theme before first paint: the visitor's last choice, else the OS setting */
-(function () {
-    var dark = false;
-    try {
-        dark = localStorage.getItem('theme') === 'dark' ||
-            (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches);
-    } catch (e) { }
-    if (dark) document.body.classList.add('dark-mode');
-})();
-</script>
 <a class="skip" href="#main">Skip to content</a>
 
-    <div class="page-wrapper">
-        <header>
-            <nav aria-label="Primary">
-                <div class="nav-container">
-                    <div class="nav-links">
-                        <a href="/#about">About</a>
-                        <a href="/projects.html">Work</a>
-                        <a href="/#skills">Skills</a>
-                        <a href="/services.html" class="active" aria-current="page">Services</a>
-                        <a href="/blog.html">Articles</a>
-                        <a href="/#contact">Contact</a>
-                    </div>
-                    <div class="nav-tools">
-                        <button class="theme-toggle" id="motion-toggle" type="button" aria-pressed="true">Motion: on</button>
-                        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
-                    </div>
-                </div>
-            </nav>
-        </header>
-        <main id="main">
+<div class="wall" aria-hidden="true">
+  <i data-paint="pine"></i><i data-paint="sea"></i><i data-paint="blue"></i><i data-paint="olive"></i><i data-paint="ember"></i>
+</div>
 
-        <section id="services-header" aria-labelledby="services-header-h">
-            <h1 class="huge-title" id="services-header-h">SERVICES<br>&amp; ENGAGEMENT</h1>
-            <div class="tagline-box">
-                WHAT I BUILD, HOW I WORK, AND HOW TO START A PROJECT
-            </div>
-        </section>
+<div id="boot" aria-hidden="true"><b>AF</b><i><i></i></i></div>
 
-        <div class="hr-double"></div>
+<header>
+  <a class="eb" id="brand" href="/#s01" style="text-decoration:none">AF</a><i id="prog"></i>
+  <nav id="nav" aria-label="Sections"><a href="/#about">About</a><a href="projects.html">Work</a><a href="/#skills">Skills</a><a href="services.html" aria-current="page">Services</a><a href="blog.html">Articles</a><a href="/#contact">Contact</a></nav>
+  <div class="row">
+    <button id="motion" class="sw" type="button" aria-pressed="true" title="Motion"><i aria-hidden="true"></i><span>Motion</span></button>
+    <button id="sound" class="sw" type="button" aria-pressed="false" title="Sound"><i aria-hidden="true"></i><span>Sound</span></button>
+    <a class="btn go" href="/">Portfolio 2026</a>
+    <button id="menu" class="m-only" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+  <button id="cord" class="cord" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Pull for the lights"><span class="cord-chain"></span><span class="cord-knob"></span></button>
+</header>
 
-        <section id="offering" aria-labelledby="offering-h">
-            <h2 data-label="01 — OFFERING" id="offering-h">What I offer</h2>
-            <p style="max-width:640px;margin-bottom:40px">Three disciplines, one engineer. Everything below is drawn from work already in the <a href="/projects.html">archive</a> — no invented capabilities.</p>
-            <div class="editorial-grid">
-                <article class="editorial-block">
-                    <div class="meta">AI &amp; LLM APPLICATIONS · RAG · AGENTS</div>
-                    <h3>Intelligent applications</h3>
-                    <p>Retrieval-augmented generation pipelines, multi-agent workflows, and conversational interfaces over your own documents — the shape of <a href="/project-detail.html?p=pdfsage">PDFsage</a> and <a href="/project-detail.html?p=articlelab">ArticleLab</a>: LangChain-style orchestration, semantic search, and LLMs wired into production APIs.</p>
-                </article>
-                <article class="editorial-block">
-                    <div class="meta">PYTHON BACKEND · FLASK · DJANGO · FASTAPI</div>
-                    <h3>Backend engineering</h3>
-                    <p>Python services that hold up under real use: REST APIs, authentication and encryption done properly (PBKDF2, Fernet), automation pipelines, and integration work — the discipline behind <a href="/project-detail.html?p=keychain">KeyChain</a> and the <a href="/project-detail.html?p=youtube-downloader">playlist downloader</a>.</p>
-                </article>
-            </div>
-            <div class="editorial-grid" style="margin-bottom:100px">
-                <article class="editorial-block">
-                    <div class="meta">DATA &amp; ML PIPELINES · NUMPY · PANDAS</div>
-                    <h3>Data &amp; machine learning</h3>
-                    <p>Cleaning, analysis, and model work on tabular and document data — NumPy and Pandas pipelines, Jupyter-driven exploration, and the writing that explains it, seventeen articles deep in the <a href="/blog.html">archive</a>.</p>
-                </article>
-                <article class="editorial-block">
-                    <div class="meta">WRITING &amp; DOCUMENTATION</div>
-                    <h3>Technical writing</h3>
-                    <p>Long-form technical articles that make complex AI subjects readable — research, structure, and editing as demonstrated across the seventeen pieces published in the <a href="/blog.html">article archive</a>.</p>
-                </article>
-            </div>
-        </section>
+<main id="main">
 
-        <section id="process" aria-labelledby="process-h">
-            <h2 data-label="02 — PROCESS" id="process-h">How I work</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>01 · Discover</h3>
-                    <p>A short conversation about the problem, the data you actually have, and the constraint that matters most. Written up as a one-page brief before anything is built.</p>
-                </div>
-                <div class="skill-card">
-                    <h3>02 · Design</h3>
-                    <p>The technical shape on paper: system boundaries, model or pipeline choice, and what "done" measures. Small, reviewable decisions before code.</p>
-                </div>
-                <div class="skill-card">
-                    <h3>03 · Build</h3>
-                    <p>Working software in small increments — a runnable spine first, then depth. Each increment is something you can open, question, and redirect.</p>
-                </div>
-                <div class="skill-card">
-                    <h3>04 · Ship</h3>
-                    <p>Deployment, documentation, and a walkthrough so the system can be operated without me. Source stays inspectable, as the archive shows.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="terms" aria-labelledby="terms-h">
-            <h2 data-label="03 — TERMS" id="terms-h">Engagement &amp; pricing</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>Project work</h3>
-                    <p>Fixed-scope pieces of work agreed in the brief: an RAG prototype, an API, a data pipeline. Priced per project after the discover call — no published tiers yet.</p>
-                </div>
-                <div class="skill-card">
-                    <h3>Ongoing collaboration</h3>
-                    <p>Longer arrangements where a system keeps evolving. Terms and cadence agreed individually, documented in writing before work starts.</p>
-                </div>
-            </div>
-            <!-- TODO (Ahmad): replace this card with real package tiers or rates once you decide to publish them. -->
-            <p class="editorial-block" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-muted);border:none;padding:0">Pricing note: rates are set per engagement — published packages to follow when finalized. Enquire through the contact form.</p>
-        </section>
-
-        <section id="next" aria-labelledby="next-h">
-            <h2 data-label="04 — NEXT" id="next-h">Start a project</h2>
-            <div class="about-grid">
-                <div class="about-intro">
-                    <div class="tagline-box">BRING A PROBLEM</div>
-                </div>
-                <div class="about-text">
-                    <p>The useful first step is a one-paragraph description of the problem and whatever data or system it touches. From there the discover call settles scope, and the brief does the rest.</p>
-                    <p><a class="read-more" href="/#contact">OPEN THE CONTACT FORM &rarr;</a> &nbsp; <a class="read-more" href="/projects.html">SEE THE WORK ARCHIVE &rarr;</a></p>
-                </div>
-            </div>
-        </section>
-
-        </main>
-        <footer style="flex-wrap:wrap;row-gap:12px">
-            <div>&copy; 2026 Ahmad Fahim</div>
-            <div><a href="/projects.html">Archive</a> &middot; <a href="/blog.html">Articles</a> &middot; <a href="/services.html">Services</a> &middot; <a href="/resume.html">Resume</a> &middot; <a href="/testimonials.html">Testimonials</a> &middot; <a href="/privacy.html">Privacy</a></div>
-            <div><a href="/">Back to the cover &uarr;</a></div>
-        </footer>
+  <!-- HERO &#183; same voice and intro animation as the cover -->
+  <section id="s01" class="sheet" aria-label="Introduction">
+    <span class="eb">Services &amp; engagement &#183; Portfolio 2026</span>
+    <h1 data-split>SERVICES<br>&amp; TERMS</h1>
+    <p class="tag"><b>What I build, how I work, and how to start.</b> Four ways to engage an engineer &#8212; everything drawn from work already in the archive, no invented capabilities.</p>
+    <ul class="proof">
+      <li><a href="projects.html"><b>5</b> projects in the archive</a></li>
+      <li><a href="blog.html"><b>17</b> articles written</a></li>
+      <li><a href="#offering"><b>4</b> ways to engage</a></li>
+    </ul>
+    <div class="row"><a class="btn go" href="#offering">What I offer</a><a class="btn" href="#next">Start a project</a></div>
+    <div class="hero-side rv" style="--d:.5s">
+      <p class="note" style="--note:#FFC59E;--tilt:2deg"><b>Drawn from the archive.</b><br>Every capability links to a build that proves it.</p>
+      <dl class="so-facts">
+        <dt>Ways to engage</dt><dd>Applications, backend, data, writing</dd>
+        <dt>Process</dt><dd>Discover &#183; Design &#183; Build &#183; Ship</dd>
+        <dt>First step</dt><dd>A one-paragraph problem description</dd>
+      </dl>
     </div>
+  </section>
 
-<script>
-/* Theme toggle (bound after DOM is parsed; class applied at body open) */
-(function () {
-    var themeBtn = document.getElementById('theme-toggle');
-    function syncBtn() {
-        var dark = document.body.classList.contains('dark-mode');
-        if (themeBtn) {
-            themeBtn.textContent = dark ? 'Light Mode' : 'Dark Mode';
-            themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-        }
-    }
-    syncBtn();
-    if (themeBtn) themeBtn.addEventListener('click', function () {
-        var dark = document.body.classList.toggle('dark-mode');
-        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) { }
-        syncBtn();
-    });
-})();
-</script>
+  <!-- OFFERING &#183; lanyard badges; the back of each says the proof -->
+  <section id="offering" class="sheet" aria-labelledby="off-h">
+    <div class="sh"><h2 id="off-h">What I offer</h2><span class="eb">Turn a badge over</span></div>
+    <p class="say" data-split-say>Everything I offer is drawn from work already in the archive.</p>
+    <ul class="badges badges-4">
+      <li class="badge" style="--tilt:-1.2deg;--bc:#c2410c"><div class="bd-drop">
+        <span class="bd-strap"></span><span class="bd-clip"></span>
+        <div class="bd-card">
+          <button class="bd-face bd-front" type="button" aria-pressed="false">
+            <div class="bd-art"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="r-draw" pathLength="1" d="M34 22h52v76H34z"/><path class="r-draw" pathLength="1" d="M46 44h28M46 58h28M46 72h16"/><circle class="r-pop" cx="94" cy="30" r="7"/><path class="r-flow" d="M28 96h64"/></svg></div>
+            <span class="bd-no">01 &#183; AI &amp; LLM APPLICATIONS</span>
+            <strong>Intelligent applications</strong>
+            <p class="bd-line">Retrieval-augmented pipelines, multi-agent workflows, and conversational interfaces over your own documents.</p>
+            <span class="bd-turn">Turn over <i>&#8635;</i></span>
+          </button>
+          <div class="bd-face bd-back"><b>Proof</b><ul><li><a href="project-detail.html?p=pdfsage">RAG pipelines &middot; PDFsage</a></li><li><a href="project-detail.html?p=articlelab">Multi-agent orchestration &middot; ArticleLab</a></li></ul><button class="bd-turn" type="button">&#8617; Back</button></div>
+        </div>
+      </div></li>
+      <li class="badge" style="--tilt:1deg;--bc:#3b6fd6"><div class="bd-drop">
+        <span class="bd-strap"></span><span class="bd-clip"></span>
+        <div class="bd-card">
+          <button class="bd-face bd-front" type="button" aria-pressed="false">
+            <div class="bd-art"><svg viewBox="0 0 120 120" aria-hidden="true"><rect class="r-bar" x="24" y="78" width="72" height="12" rx="4"/><rect class="r-bar" x="24" y="56" width="72" height="12" rx="4"/><rect class="r-bar" x="24" y="34" width="72" height="12" rx="4"/><path class="r-flow" d="M30 98h60"/><circle class="r-pop" cx="96" cy="98" r="5"/></svg></div>
+            <span class="bd-no">02 &#183; PYTHON BACKEND</span>
+            <strong>Backend engineering</strong>
+            <p class="bd-line">Services that hold up under real use: REST APIs, authentication, encryption, automation.</p>
+            <span class="bd-turn">Turn over <i>&#8635;</i></span>
+          </button>
+          <div class="bd-face bd-back"><b>Proof</b><ul><li><a href="project-detail.html?p=keychain">Encryption done properly &middot; KeyChain</a></li><li><a href="project-detail.html?p=youtube-downloader">Flask services in practice &middot; Playlist Downloader</a></li></ul><button class="bd-turn" type="button">&#8617; Back</button></div>
+        </div>
+      </div></li>
+      <li class="badge" style="--tilt:-.8deg;--bc:#2a9d5c"><div class="bd-drop">
+        <span class="bd-strap"></span><span class="bd-clip"></span>
+        <div class="bd-card">
+          <button class="bd-face bd-front" type="button" aria-pressed="false">
+            <div class="bd-art"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="r-pop" cx="34" cy="42" r="9"/><circle class="r-pop" cx="86" cy="42" r="9"/><circle class="r-pop" cx="60" cy="78" r="9"/><path class="r-draw" pathLength="1" d="M40 48l14 20M80 48L66 68"/></svg></div>
+            <span class="bd-no">03 &#183; DATA &amp; ML PIPELINES</span>
+            <strong>Data &amp; machine learning</strong>
+            <p class="bd-line">Cleaning, analysis, and model work on tabular and document data &#8212; measured, not guessed.</p>
+            <span class="bd-turn">Turn over <i>&#8635;</i></span>
+          </button>
+          <div class="bd-face bd-back"><b>Proof</b><ul><li><a href="project-detail.html?p=pdfsage">NumPy and Pandas pipelines &middot; PDFsage</a></li><li><a href="project-detail.html?p=clipforge">Data-driven applications &middot; ClipForge</a></li></ul><button class="bd-turn" type="button">&#8617; Back</button></div>
+        </div>
+      </div></li>
+      <li class="badge" style="--tilt:1.1deg;--bc:#d69a2a"><div class="bd-drop">
+        <span class="bd-strap"></span><span class="bd-clip"></span>
+        <div class="bd-card">
+          <button class="bd-face bd-front" type="button" aria-pressed="false">
+            <div class="bd-art"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="r-draw" pathLength="1" d="M34 88l8-28L84 18l18 18-42 42-28 10z"/><path class="r-flow" d="M24 100h72"/><circle class="r-pop" cx="102" cy="102" r="6"/></svg></div>
+            <span class="bd-no">04 &#183; WRITING</span>
+            <strong>Technical writing</strong>
+            <p class="bd-line">Long-form articles that make complex AI subjects readable &#8212; research, structure, editing.</p>
+            <span class="bd-turn">Turn over <i>&#8635;</i></span>
+          </button>
+          <div class="bd-face bd-back"><b>Proof</b><ul><li><a href="blog.html">Seventeen pieces in the article archive</a></li><li><a href="blog/the-python-advantage.html">Explaining the stack &middot; The Python Advantage</a></li></ul><button class="bd-turn" type="button">&#8617; Back</button></div>
+        </div>
+      </div></li>
+    </ul>
+  </section>
+
+  <!-- PROCESS &#183; four steps, drawn in like the cover's about icons -->
+  <section id="process" class="sheet" aria-labelledby="pr-h">
+    <div class="sh"><h2 id="pr-h">How I work</h2><span class="eb">Four steps, written down</span></div>
+    <ul id="ab-areas" class="ab-areas rv">
+      <li><svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M16 28a16 16 0 1 1 32 0a16 16 0 1 1-32 0"/><path pathLength="1" d="M42 42l12 12"/><circle cx="56" cy="56" r="3"/></svg>
+        <h3>01 &#183; Discover</h3>
+        <p>A short conversation about the problem, the data you actually have, and the constraint that matters most. Written up as a one-page brief before anything is built.</p></li>
+      <li><svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M14 50L40 24l8 8L22 58l-12 4z"/><path pathLength="1" d="M26 38l8 8"/><circle cx="52" cy="52" r="3"/></svg>
+        <h3>02 &#183; Design</h3>
+        <p>The technical shape on paper: system boundaries, model or pipeline choice, and what &#8220;done&#8221; measures. Small, reviewable decisions before code.</p></li>
+      <li><svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M8 50V16h48v34H8"/><path pathLength="1" d="M18 34l8 8 8-16"/><circle cx="48" cy="58" r="3"/></svg>
+        <h3>03 &#183; Build</h3>
+        <p>Working software in small increments &#8212; a runnable spine first, then depth. Each increment is something you can open, question, and redirect.</p></li>
+      <li><svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M32 8l16 42-16-11-16 11z"/><circle cx="56" cy="54" r="3"/></svg>
+        <h3>04 &#183; Ship</h3>
+        <p>Deployment, documentation, and a walkthrough so the system can be operated without me. Source stays inspectable, as the archive shows.</p></li>
+    </ul>
+  </section>
+
+  <!-- TERMS &#183; the binder -->
+  <section id="terms" class="sheet" aria-labelledby="te-h">
+    <div class="sh"><h2 id="te-h">Engagement &amp; pricing</h2><span class="eb">The binder</span></div>
+    <div class="binder rv">
+      <span class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <ol>
+        <li><span class="when">Fixed</span><div><b>Project work</b><p>Fixed-scope pieces of work agreed in the brief: an RAG prototype, an API, a data pipeline. Priced per project after the discover call.</p></div><a class="btn" href="/#contact">Enquire</a></li>
+        <li><span class="when">Ongoing</span><div><b>Ongoing collaboration</b><p>Longer arrangements where a system keeps evolving. Terms and cadence agreed individually, documented in writing before work starts.</p></div><a class="btn" href="/#contact">Enquire</a></li>
+      </ol>
+    </div>
+    <!-- TODO(Ahmad): replace this note with real package tiers or published rates once decided. -->
+    <p class="note terms-note rv" style="--note:#FFE27A;--tilt:-2deg"><b>Pricing note.</b> Rates are set per engagement &#8212; published packages to follow when finalized. Enquire through the contact form.</p>
+  </section>
+
+  <!-- NEXT &#183; the signature draws itself when you get here -->
+  <section id="next" class="sheet svc-cta" aria-labelledby="nx-h">
+    <div class="sh"><h2 id="nx-h">Start a project</h2></div>
+    <div class="so-sign rv">
+      <svg class="sig" viewBox="0 0 200 50" aria-hidden="true"><path pathLength="1" d="M8 34c14-22 22 14 34-4s16-16 22 2 12 10 22-6 14-10 20 4 14 8 24-6 18-4 30 6"/></svg>
+      <p>Tell me the problem you want solved. I&#8217;ll reply with how I&#8217;d start.</p>
+    </div>
+    <p class="mut rv">The useful first step is a one-paragraph description of the problem and whatever data or system it touches. From there the discover call settles scope, and the brief does the rest.</p>
+    <div class="row rv"><a class="btn go" href="/#contact">Open the contact form</a><a class="btn" href="projects.html">See the archive</a></div>
+  </section>
+
+</main>
+
+<footer><span>&#169; 2026 Ahmad Fahim</span><span><a href="about.html">About</a> &#183; <a href="projects.html">Archive</a> &#183; <a href="blog.html">Articles</a> &#183; <a href="services.html">Services</a> &#183; <a href="resume.html">Resume</a> &#183; <a href="testimonials.html">Testimonials</a> &#183; <a href="privacy.html">Privacy</a></span><a href="#s01">Back to the top &#8593;</a></footer>
+<noscript><p style="padding:24px">This page works without JavaScript too &#8212; every section is readable.</p></noscript>
+
+<script src="assets/site.js" defer></script>
 </body>
 
 </html>
