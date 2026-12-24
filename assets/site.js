@@ -53,6 +53,8 @@ function setMotion(on){
   document.documentElement.classList.toggle('live', on);
   if (motionBtn) motionBtn.setAttribute('aria-pressed', on);
   try{ localStorage.setItem('motion', on ? '1' : '0'); }catch(e){}
+  /* let the deck (and anything motion-aware) re-render its static/animated state */
+  dispatchEvent(new CustomEvent('motionchange', { detail: { on } }));
 }
 let motionOn = !REDUCED;
 try{ if (localStorage.getItem('motion') === '0') motionOn = false; }catch(e){}
@@ -416,7 +418,7 @@ const RUN = window.RUN || 160;   /* scroll-run in svh units */
     return `
       <div class="face">
         <span class="eb" style="color:var(--mute)">0${i + 1} — ${esc(CAT_LABEL[cat] || 'Project')}</span>
-        <div class="art"><div class="float"></div><img src="${esc(p.image || '')}" data-cat="${cat}" alt="${esc(p.imageAlt || p.title + ' screenshot')}" width="1280" height="853" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async"></div>
+        <div class="art"><div class="float"></div><img src="${esc(p.image || '')}" data-cat="${cat}" alt="${esc(p.imageAlt || p.title + ' screenshot')}" width="1280" height="800" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async"></div>
         <div>
           <h3 style="font-size:clamp(18px,1.6vw,24px)">${esc(p.title)}</h3>
           <p class="mut small" style="margin-top:4px">${esc(p.summary || '')}</p>
@@ -543,32 +545,70 @@ const RUN = window.RUN || 160;   /* scroll-run in svh units */
     }
   }, { passive: true });
 
-  /* per-frame driver */
-  let ticking = false;
+  /* per-frame driver.
+     MOTION GUARD: with the page's motion off (or prefers-reduced-motion),
+     the deck swaps chapters without 3D transforms — a static card, no
+     float, no mid-flight crossfade. It is the same 'static image' the
+     site shows when animation is unavailable. */
+  let ticking = false, stageNear = true;
+  const motionOK = () => !REDUCED && document.documentElement.classList.contains('mo');
   function drive(){
     ticking = false;
     if (!CH.length) return;
+    /* off-screen pause: nothing to compute while the stage is out of view */
+    if (!stageNear) return;
     const vh = innerHeight;
     const top = workSec.getBoundingClientRect().top + window.scrollY;
     const total = vh * RUN / 100;
     const p = clamp((window.scrollY - top) / total * CH.length, 0, CH.length - 0.0001);
     setChapter(Math.floor(p));
     els.bar.style.transform = `scaleX(${p / CH.length})`;
-    /* card transforms — transform-only, 60fps */
+    if (!motionOK()){
+      /* static presentation: only the active card shows, no transforms */
+      pages.forEach(page => {
+        const on = +page.dataset.i === cur;
+        page.style.transform = '';
+        page.style.opacity = on ? '' : '0';
+        page.style.zIndex = on ? '3' : '1';
+        page.classList.toggle('static', true);
+      });
+      return;
+    }
+    pages.forEach(page => page.classList.toggle('static', false));
+    /* card transforms — transform/opacity only, 60fps. Visibility is
+       discrete: exactly the current chapter's card is full-strength,
+       the receding stack rests dim at .18, and the handoff itself is
+       a short CSS crossfade — so two card texts never compete */
     pages.forEach(page => {
       const i = +page.dataset.i;
       const d = i - p;
       let t;
-      if (d <= 0)      t = `translateY(${-120 * Math.min(1, -d)}%) translateY(10%) scale(${1 - Math.min(.15, -d)})`; /* outgoing lifts away */
+      if (d <= 0){
+        /* the current card holds at rest through its chapter and only
+           lifts away just before the next handoff (last ~8% + after) */
+        const past = -d;
+        const lift = Math.max(0, past - .92) / .5;
+        t = `translateY(${-120 * Math.min(1, lift)}%) translateY(10%) scale(${1 - Math.min(.15, lift)})`;
+      }
       else if (d < .02) t = 'translateY(0) scale(1)';
       else              t = `translateZ(${-240 * Math.min(d, 2.2)}px) translateY(${-10 * Math.min(d, 2)}%) scale(${.9}) rotateX(6deg)`;
       page.style.transform = t;
-      page.style.opacity = d < -.15 ? String(Math.max(0, 1 + d)) : '';
-      page.style.zIndex = String(100 - Math.min(Math.abs(d), 2) * 10 | 0);
+      page.style.opacity = i === cur ? '1' : '.18';
+      page.style.zIndex = i === cur ? '99' : String(100 - Math.min(Math.abs(d), 2) * 10 | 0);
     });
+  }
+  /* pause the whole deck while #work is out of the viewport */
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(es => {
+      const vis = es.some(e => e.isIntersecting);
+      if (vis && !stageNear){ stageNear = true; drive(); }
+      else stageNear = vis;
+    }, { rootMargin: '25% 0px' }).observe(workSec);
   }
   addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(drive); } }, { passive: true });
   addEventListener('resize', drive);
+  /* re-evaluate when the motion switch flips */
+  addEventListener('motionchange', drive);
   load();
 })();
 
@@ -807,6 +847,7 @@ window.ppRebind = function(){
       const when = new Date(a.date + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
       return `<li class="hf-card art k-tts"><div class="hf-prev">
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8h24l8 8v40H16z" stroke-linejoin="round"/><path d="M24 26h16M24 34h16M24 42h10"/></svg>
+        <img class="hf-art" src="/images/articles/${esc(a.slug)}.webp" alt="${esc(a.coverAlt || 'Cover photo for ' + a.title)}" width="1200" height="675" loading="lazy" decoding="async">
       </div><div class="hf-body">
         <span class="hf-date">${when.toUpperCase()}</span>
         <a class="hf-id" href="blog/${esc(a.slug)}.html">${esc(a.title)}</a>

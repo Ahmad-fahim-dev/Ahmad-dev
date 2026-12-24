@@ -240,13 +240,15 @@ footer a{color:var(--ink)}
 #work{gap:18px;padding-block:28px}
 /* The cinematic scroll-run: the section is as tall as its stage (100svh)
    plus RUN viewport-heights of travel; the stage itself stays pinned. */
-.mo #work{height:calc(100svh - 62px + var(--run,160) * 1svh);align-content:start}
-.mo .chapters{position:sticky;top:62px;box-shadow:0 -24px 60px -24px #16171a52}
+/* The stage pins and keeps its RUN viewport-heights of travel in every
+   mode — that is structure, not animation; with motion off the cards
+   simply swap statically inside the same scroll run. */
+#work{height:calc(100svh - 62px + var(--run,160) * 1svh);align-content:start}
 #work h2{font-size:clamp(30px,3.6vw,48px)}
-.chapters{--pc:#ff5a1f;--room:rgb(var(--chap-rgb));height:calc(100svh - 62px);background:var(--room);min-height:520px;transition:background .9s;position:relative;overflow:hidden}
+.chapters{--pc:#ff5a1f;--room:rgb(var(--chap-rgb));height:calc(100svh - 62px);background:var(--room);min-height:520px;transition:background .9s;position:sticky;top:62px;overflow:hidden;box-shadow:0 -24px 60px -24px #16171a52}
 .chview{position:absolute;inset:0;perspective:1400px}
 .deck{width:min(560px,80vw);aspect-ratio:4/4.6;position:absolute;left:50%;top:54%;translate:-50% -50%;transform-style:preserve-3d;rotateX(8deg)}
-.deck .page{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 40px 80px -50px #16171a80;transform-origin:50% 100%;will-change:transform;backface-visibility:hidden}
+.deck .page{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 40px 80px -50px #16171a80;transform-origin:50% 100%;will-change:transform,opacity;backface-visibility:hidden;transition:opacity .5s ease}
 .deck .page .face{display:grid;grid-template-rows:auto 1fr auto;padding:26px;height:100%;gap:10px}
 .deck .page .art{border-radius:18px;background:var(--g,#eef2f6);place-items:center;display:grid;position:relative;overflow:hidden}
 .deck .page .art svg{width:56%;height:auto}
@@ -273,6 +275,22 @@ footer a{color:var(--ink)}
 #ch-sub{text-wrap:pretty;color:var(--ink-2);max-width:40ch;font-size:clamp(15px,1.25vw,18px);line-height:1.45;transition:opacity .45s}
 .hud-side{justify-items:end;gap:16px;display:grid}
 .hud-hint{--note:#ffe27a;margin-right:104px}
+
+/* WORK DECK vs HUD on wide screens: the card stack sits beside the
+   chapter text, never over it (bands tuned 1100 / 1400 / 1600px up). */
+@media (width>=1100px){
+  .deck{width:min(440px,40vw)}
+  .hud-title{max-width:min(33vw,420px)}
+  #ch-sub{max-width:30ch}
+}
+@media (width>=1400px){
+  .deck{width:min(480px,40vw)}
+  .hud-title{max-width:min(34vw,460px)}
+}
+@media (width>=1600px){
+  .deck{width:min(560px,42vw)}
+  .hud-title{max-width:min(34vw,540px)}
+}
 .ch-stages{place-self:center start;gap:6px;max-width:300px;margin:0;padding:0;list-style:none;transition:opacity .4s;display:grid}
 .ch-stages li{color:var(--mute);cursor:pointer;background:color-mix(in srgb,var(--surface) 55%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:10px;align-items:baseline;gap:10px;padding:8px 14px;font-size:15px;line-height:1.3;transition:background .25s,color .25s,transform .35s cubic-bezier(.16,1,.3,1);display:flex}
 .ch-stages li span{font:500 11px var(--mono);color:#a0a3aa}
@@ -609,16 +627,23 @@ html:not(.mo) :is(.note,.tool,.bd-card,.ch-stages li,.more-n span,.pp-card,.cert
   header nav a{border-bottom:1px solid var(--line);padding:13px 0;font-size:19px;font-weight:600}
   #s01{gap:12px;padding-top:18px}
   #s01 h1{font-size:clamp(38px,11.4vw,64px)}
-  #s01 .reveal{width:min(84%,38svh,460px);margin:-9% 0 -6.5svh;-webkit-mask-image:linear-gradient(#000 70%,#0000 87%);mask-image:linear-gradient(#000 70%,#0000 87%)}
+  #s01 .reveal{width:min(84%,38svh,460px);margin:-9% 0 -3.5svh;-webkit-mask-image:linear-gradient(#000 70%,#0000 87%);mask-image:linear-gradient(#000 70%,#0000 87%)}
   #s01 .tag{z-index:1;font-size:16px;line-height:1.45;position:relative}
   #s01 .tag b{font-size:22px}
   #s01 .proof{order:6;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;display:grid}
-  #s01 .row{order:5}
+  /* the CTA row always paints above the portrait's faded tail — never under it */
+  #s01 .row{order:5;position:relative;z-index:2;padding-top:10px}
   #s01 .row .btn{white-space:nowrap;flex:1 1 0;padding:0 12px}
   #ab-areas{grid-template-columns:minmax(0,1fr);gap:0}
   #ab-areas>li{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);grid-template-columns:44px minmax(0,1fr);align-items:center;gap:18px;padding-block:14px}
   .hud-title{max-width:100%}
   .hud-side{display:none}
+  /* the card itself already carries the title's description, so on
+     small screens the redundant HUD copy + stage strip step aside and
+     the card sits clear between the name and the note/actions */
+  #ch-sub{display:none}
+  .ch-stages{display:none}
+  .deck{width:min(70vw,270px);aspect-ratio:4/4.35;top:44%}
   #ch-name{font-size:clamp(34px,10vw,52px)}
   .ch-stages{scrollbar-width:none;place-self:start stretch;gap:6px;min-width:0;max-width:none;margin:12px -16px 0;padding:0 16px;display:flex;overflow-x:auto}
   .ch-stages li{white-space:nowrap;flex:none;padding:6px 11px;font-size:13px}
@@ -669,6 +694,23 @@ html:not(.mo) .rv{opacity:1;transform:none}
 /* Skip-to-content link (visible on keyboard focus only) */
 .skip{position:fixed;top:10px;left:10px;z-index:200;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 16px;font:600 14px var(--head);text-decoration:none;transform:translateY(-300%);transition:transform .2s}
 .skip:focus-visible{transform:none}
+
+/* ---------- 25. TECH-LOGO LAYER (official Devicon SVGs) ---------- */
+/* toolkit coins: the official logo fills the front face */
+.cert-face.front img{width:56%;height:auto;max-height:70%;display:block;margin:auto}
+/* pegboard tool tags: small logo inline before the name */
+.tool img{width:20px;height:20px;flex:none;margin-right:7px;vertical-align:-4px;border-radius:4px;background:#fff;box-shadow:0 1px 2px #16171a24;padding:1.5px}
+/* hero portrait reveal chips: tiny logo inside each pill */
+.rv-stack .chip img{width:13px;height:13px;margin:0 5px 0 -1px;border-radius:3px;background:#fff;padding:1px;vertical-align:-2px;display:inline-block}
+
+/* ---------- 26. DECK STATIC MODE (motion off / reduced motion) ----------
+   .page.static: the 3D stack is replaced by one flat card; no
+   transitions, no float — the content still swaps on scroll. */
+.deck .page.static{transition:none;animation:none;box-shadow:0 22px 48px -30px #16171a80}
+.deck .page.static[style*="opacity: 0"]{pointer-events:none}
+
+/* article card cover photos (shared by index + blog grids) */
+.hf-card.art .hf-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
 /* Carousel slide: screenshot fills the art slot; tags + project links */
 .deck .page .art img{width:100%;height:100%;object-fit:cover;display:block}
