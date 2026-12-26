@@ -37,7 +37,7 @@ app.use(helmet({
 const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:5000',
-  'https://ahmad-dev-mtwo.vercel.app',
+  'https://ahmad-dev-two.vercel.app',
   process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null
 ].filter(Boolean);
 
@@ -105,6 +105,24 @@ const dataDir = path.join(__dirname, '../data');
 const blogsFile = path.join(dataDir, 'blogs.json');
 const projectsFile = path.join(dataDir, 'projects.json');
 const adminFile = path.join(dataDir, 'admin.json');
+
+// Static fallback data (bundled into the serverless function at build time via
+// require(), so it works even when the /data folder is not in the lambda bundle).
+// Used to degrade gracefully when the Supabase project is unreachable
+// (paused, deleted, or DNS failure) instead of returning raw 500 errors.
+let staticBlogs = [];
+let staticProjects = [];
+let staticAdmin = null;
+try { staticBlogs = require('../data/blogs.json'); } catch (e) { console.log('Static blogs fallback unavailable'); }
+try { staticProjects = require('../data/projects.json'); } catch (e) { console.log('Static projects fallback unavailable'); }
+try { staticAdmin = require('../data/admin.json'); } catch (e) { console.log('Static admin fallback unavailable'); }
+
+// Detect network-level failures (deleted/paused Supabase project, DNS outage, etc.)
+const isNetworkError = (err) => {
+  const cause = err && err.cause && err.cause.code ? ` ${err.cause.code}` : '';
+  const msg = `${(err && err.message) || ''}${cause}`;
+  return /fetch failed|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|ECONNRESET|network/i.test(msg);
+};
 
 // Ensure data directory exists (Local only)
 try {
@@ -202,11 +220,18 @@ app.post('/api/admin/login', loginLimiter, async (req, res) => {
         .ilike('username', username.trim())
         .single();
 
-      if (error && error.code !== 'PGRST116') { // PGRST116 is "Row not found"
+      if (error && isNetworkError(error)) {
+        // Supabase unreachable (paused/deleted project) — fall back to the
+        // bundled admin account so the panel remains usable in read-only mode.
+        console.log('Supabase unreachable — using bundled admin fallback for login');
+        admin = staticAdmin && staticAdmin.username.toLowerCase() === username.trim().toLowerCase()
+          ? staticAdmin : null;
+      } else if (error && error.code !== 'PGRST116') { // PGRST116 is "Row not found"
         console.error('Supabase login error:', error);
         return res.status(500).json({ error: 'Database error' });
+      } else {
+        admin = data;
       }
-      admin = data;
     } else {
       admin = loadData(adminFile, null);
       if (admin && admin.username.toLowerCase() !== username.trim().toLowerCase()) admin = null;
@@ -225,6 +250,19 @@ app.post('/api/admin/login', loginLimiter, async (req, res) => {
     res.json({ token, username });
   } catch (error) {
     console.error('Login error:', error);
+    // Network-level failure (Supabase project unreachable): fall back to the
+    // bundled admin account so login still works in read-only fallback mode.
+    if (isConnected && isNetworkError(error) && staticAdmin && username && password) {
+      if (staticAdmin.username.toLowerCase() !== username.trim().toLowerCase()) {
+        return res.status(401).json({ error: 'Invalid credentials' });
+      }
+      const validPassword = await bcrypt.compare(password.trim(), staticAdmin.password);
+      if (!validPassword) {
+        return res.status(401).json({ error: 'Invalid credentials' });
+      }
+      const token = jwt.sign({ username }, JWT_SECRET, { expiresIn: '24h' });
+      return res.json({ token, username });
+    }
     res.status(500).json({ error: error.message || 'Server error' });
   }
 });
@@ -263,6 +301,10 @@ app.get('/api/blogs', async (req, res) => {
     res.json(blogs);
   } catch (error) {
     console.error('Error fetching blogs:', error);
+    if (isConnected && isNetworkError(error)) {
+      const fallback = [...staticBlogs].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      return res.set('X-Data-Source', 'static-fallback').json(fallback);
+    }
     res.status(500).json({ error: error.message || 'Server error' });
   }
 });
@@ -302,6 +344,11 @@ app.get('/api/blogs/:id', async (req, res) => {
     res.json(blog);
   } catch (error) {
     console.error('Error fetching blog:', error);
+    if (isConnected && isNetworkError(error)) {
+      const blog = staticBlogs.find(b => b.id === req.params.id || b.slug === req.params.id);
+      if (!blog) return res.status(404).json({ error: 'Blog not found' });
+      return res.set('X-Data-Source', 'static-fallback').json(blog);
+    }
     res.status(500).json({ error: error.message || 'Server error' });
   }
 });
@@ -350,6 +397,9 @@ app.post('/api/blogs', authenticateToken, upload.single('image'), async (req, re
     }
   } catch (error) {
     console.error('Error creating blog:', error);
+    if (isConnected && isNetworkError(error)) {
+      return res.status(503).json({ error: 'Database unreachable — the site is running in read-only fallback mode. Restore Supabase to enable changes.' });
+    }
     res.status(500).json({ error: error.message || 'Server error' });
   }
 });
@@ -410,6 +460,9 @@ app.put('/api/blogs/:id', authenticateToken, upload.single('image'), async (req,
     res.json(blog);
   } catch (error) {
     console.error('Error updating blog:', error);
+    if (isConnected && isNetworkError(error)) {
+      return res.status(503).json({ error: 'Database unreachable — the site is running in read-only fallback mode. Restore Supabase to enable changes.' });
+    }
     res.status(500).json({ error: error.message || 'Server error' });
   }
 });
@@ -433,6 +486,9 @@ app.delete('/api/blogs/:id', authenticateToken, async (req, res) => {
     res.json({ message: 'Blog deleted successfully' });
   } catch (error) {
     console.error('Error deleting blog:', error);
+    if (isConnected && isNetworkError(error)) {
+      return res.status(503).json({ error: 'Database unreachable — the site is running in read-only fallback mode. Restore Supabase to enable changes.' });
+    }
     res.status(500).json({ error: error.message || 'Server error' });
   }
 });
@@ -467,6 +523,10 @@ app.get('/api/projects', async (req, res) => {
     res.json(projects);
   } catch (error) {
     console.error('Error fetching projects:', error);
+    if (isConnected && isNetworkError(error)) {
+      const fallback = [...staticProjects].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      return res.set('X-Data-Source', 'static-fallback').json(fallback);
+    }
     res.status(500).json({ error: error.message || 'Server error' });
   }
 });
@@ -507,6 +567,11 @@ app.get('/api/projects/:id', async (req, res) => {
     res.json(project);
   } catch (error) {
     console.error('Error fetching project:', error);
+    if (isConnected && isNetworkError(error)) {
+      const project = staticProjects.find(p => p.id === req.params.id || p.slug === req.params.id);
+      if (!project) return res.status(404).json({ error: 'Project not found' });
+      return res.set('X-Data-Source', 'static-fallback').json(project);
+    }
     res.status(500).json({ error: error.message || 'Server error' });
   }
 });
@@ -562,6 +627,9 @@ app.post('/api/projects', authenticateToken, upload.single('image'), async (req,
     }
   } catch (error) {
     console.error('Error creating project:', error);
+    if (isConnected && isNetworkError(error)) {
+      return res.status(503).json({ error: 'Database unreachable — the site is running in read-only fallback mode. Restore Supabase to enable changes.' });
+    }
     res.status(500).json({ error: error.message || 'Server error' });
   }
 });
@@ -631,6 +699,9 @@ app.put('/api/projects/:id', authenticateToken, upload.single('image'), async (r
     res.json(project);
   } catch (error) {
     console.error('Error updating project:', error);
+    if (isConnected && isNetworkError(error)) {
+      return res.status(503).json({ error: 'Database unreachable — the site is running in read-only fallback mode. Restore Supabase to enable changes.' });
+    }
     res.status(500).json({ error: error.message || 'Server error' });
   }
 });
@@ -654,13 +725,21 @@ app.delete('/api/projects/:id', authenticateToken, async (req, res) => {
     res.json({ message: 'Project deleted successfully' });
   } catch (error) {
     console.error('Error deleting project:', error);
+    if (isConnected && isNetworkError(error)) {
+      return res.status(503).json({ error: 'Database unreachable — the site is running in read-only fallback mode. Restore Supabase to enable changes.' });
+    }
     res.status(500).json({ error: error.message || 'Server error' });
   }
 });
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'OK', supabase: isConnected, timestamp: new Date().toISOString() });
+  res.json({
+    status: 'OK',
+    supabase: isConnected,
+    staticFallback: staticBlogs.length > 0 || staticProjects.length > 0,
+    timestamp: new Date().toISOString()
+  });
 });
 
 // Contact form submission (from the portfolio contact form on index.html)
@@ -701,12 +780,18 @@ app.post('/api/contact', async (req, res) => {
 
     if (error) {
       console.error('Supabase contact insert error:', error);
+      if (isNetworkError(error)) {
+        return res.status(503).json({ error: 'Message service is temporarily unavailable (database unreachable). Please try again later.' });
+      }
       return res.status(500).json({ error: 'Could not save the message right now.' });
     }
 
     res.status(201).json({ ok: true });
   } catch (error) {
     console.error('Error handling contact submission:', error);
+    if (isConnected && isNetworkError(error)) {
+      return res.status(503).json({ error: 'Message service is temporarily unavailable (database unreachable). Please try again later.' });
+    }
     res.status(500).json({ error: 'Server error' });
   }
 });
